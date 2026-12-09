@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 平板：加大左右留白，等效把内容宽度收在 ~760dp 以内，避免整行被拉得过宽 -->
+    <dimen name="page_padding_h">96dp</dimen>
+</resources>

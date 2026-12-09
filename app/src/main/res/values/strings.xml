@@ -1,11 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Clock</string>
-    <string name="btn_1224">12/24小时制</string>
-    <string name="btn_theme">切换主题</string>
-    <string name="btn_24">24小时制</string>
-    <string name="btn_12">12小时制</string>
-    <string name="btn_night">夜间模式</string>
-    <string name="btn_day">日间模式</string>
-    <string name="label_font_size">字体大小</string>
+    <string name="app_name">时钟</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_subtitle">改动立即生效并保存</string>
+
+    <string name="label_theme">外观</string>
+    <string name="theme_auto">自动</string>
+    <string name="theme_day">日间</string>
+    <string name="theme_night">夜间</string>
+
+    <string name="label_format">时间格式</string>
+    <string name="format_24">24 小时</string>
+    <string name="format_12">12 小时</string>
+
+    <string name="label_preview">效果预览</string>
+
+    <string name="label_font">字体大小</string>
+    <string name="font_hint">滑块是目标字号上限；宽度放不下时会自动缩小</string>
+
+    <string name="label_brightness">屏幕亮度</string>
+    <string name="brightness_follow">跟随系统</string>
+
+    <string name="label_seconds">显示秒</string>
+    <string name="label_burn">防烧屏位移</string>
+    <string name="burn_hint">每分钟把内容轻微偏移 1~3dp，减轻 OLED 长期静止显示的残影</string>
+
+    <string name="toggle_on">开</string>
+    <string name="toggle_off">关</string>
+    <string name="back">返回</string>
+    <string name="menu_desc">打开设置</string>
+
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
 </resources>

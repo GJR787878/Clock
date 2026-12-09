@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  设置页：整页黑色（日间为浅色）底 + 全宽毛玻璃胶囊（手册 §3.6）。
+  选项组在平板上同样用 weight=1 等宽横排，不拉伸（手册 §3.4 / §3.7）。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF000000">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/page_padding_h"
+            android:paddingTop="48dp"
+            android:paddingEnd="@dimen/page_padding_h"
+            android:paddingBottom="32dp">
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_title"
+                android:textColor="#FFFFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/settings_subtitle"
+                android:textColor="#FFCCCCCC"
+                android:textSize="14sp" />
+
+            <!-- ===== 外观 ===== -->
+            <TextView
+                android:id="@+id/tvLabelTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/label_theme"
+                android:textColor="#FFCCCCCC"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.gjr.glassbutton.GlassCapsuleButton
+                    android:id="@+id/btnThemeAuto"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/theme_auto"
+                    app:glassCornerRadius="@dimen/corner_radius" />
+
+                <com.gjr.glassbutton.GlassCapsuleButton
+                    android:id="@+id/btnThemeDay"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/theme_day"
+                    app:glassCornerRadius="@dimen/corner_radius" />
+
+                <com.gjr.glassbutton.GlassCapsuleButton
+                    android:id="@+id/btnThemeNight"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/theme_night"
+                    app:glassCornerRadius="@dimen/corner_radius" />
+            </LinearLayout>
+
+            <!-- ===== 时间格式 ===== -->
+            <TextView
+                android:id="@+id/tvLabelFormat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/label_format"
+                android:textColor="#FFCCCCCC"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.gjr.glassbutton.GlassCapsuleButton
+                    android:id="@+id/btnFormat24"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/format_24"
+                    app:glassCornerRadius="@dimen/corner_radius" />
+
+                <com.gjr.glassbutton.GlassCapsuleButton
+                    android:id="@+id/btnFormat12"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/format_12"
+                    app:glassCornerRadius="@dimen/corner_radius" />
+            </LinearLayout>
+
+            <!-- ===== 效果预览 ===== -->
+            <TextView
+                android:id="@+id/tvLabelPreview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/label_preview"
+                android:textColor="#FFCCCCCC"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvPreview"
+                android:layout_width="match_parent"
+                android:layout_height="88dp"
+                android:layout_marginTop="8dp"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="23:59"
+                android:textColor="#FFFFFFFF"
+                android:textSize="64sp" />
+
+            <!-- ===== 字体大小 ===== -->
+            <TextView
+                android:id="@+id/tvLabelFont"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/label_font"
+                android:textColor="#FFCCCCCC"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <SeekBar
+                    android:id="@+id/seekFont"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:max="96" />
+
+                <TextView
+                    android:id="@+id/tvFontValue"
+                    android:layout_width="92dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:textColor="#FFCCCCCC"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/font_hint"
+                android:textColor="#FF8A8A8A"
+                android:textSize="12sp" />
+
+            <!-- ===== 屏幕亮度 ===== -->
+            <TextView
+                android:id="@+id/tvLabelBrightness"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/label_brightness"
+                android:textColor="#FFCCCCCC"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <SeekBar
+                    android:id="@+id/seekBright"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:max="100" />
+
+                <TextView
+                    android:id="@+id/tvBrightValue"
+                    android:layout_width="92dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:textColor="#FFCCCCCC"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- ===== 显示 ===== -->
+            <TextView
+                android:id="@+id/tvLabelSeconds"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/label_seconds"
+                android:textColor="#FFCCCCCC"
+                android:textSize="14sp" />
+
+            <com.gjr.glassbutton.GlassCapsuleButton
+                android:id="@+id/btnSeconds"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/toggle_on"
+                app:glassCornerRadius="@dimen/corner_radius" />
+
+            <TextView
+                android:id="@+id/tvLabelBurn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/label_burn"
+                android:textColor="#FFCCCCCC"
+                android:textSize="14sp" />
+
+            <com.gjr.glassbutton.GlassCapsuleButton
+                android:id="@+id/btnBurn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/toggle_on"
+                app:glassCornerRadius="@dimen/corner_radius" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/burn_hint"
+                android:textColor="#FF8A8A8A"
+                android:textSize="12sp" />
+
+            <com.gjr.glassbutton.GlassCapsuleButton
+                android:id="@+id/btnBack"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="36dp"
+                android:text="@string/back"
+                app:glassCornerRadius="@dimen/corner_radius" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

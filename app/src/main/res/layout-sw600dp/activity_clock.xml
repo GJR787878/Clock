@@ -1,130 +1,82 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- 平板（smallestScreenWidthDp >= 600）：左右重排 + 内容宽度上限 760dp + 按钮横排等宽（手册 §3.4） -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  主界面（平板，smallestScreenWidthDp >= 600，横竖屏共用）：
+  左右重排而不是拉伸——表盘在左、数字时钟在右，无滚动，一屏放下。
+  横屏平板同样命中本目录（sw600dp 限定符优先级高于 land），所以不加 layout-sw600dp-land 也能正确重排。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:keepScreenOn="true"
-    android:scrollbars="none"
-    android:background="@color/black">
+    android:background="#FF000000"
+    android:keepScreenOn="true">
 
     <LinearLayout
+        android:id="@+id/content"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:paddingStart="32dp"
-        android:paddingEnd="32dp"
-        android:paddingTop="32dp"
-        android:paddingBottom="32dp">
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/page_padding_h"
+        android:paddingTop="48dp"
+        android:paddingEnd="@dimen/page_padding_h"
+        android:paddingBottom="40dp">
+
+        <com.gjr.clock.GlassClockFaceView
+            android:id="@+id/clockFace"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
 
         <LinearLayout
-            android:layout_width="760dp"
-            android:layout_height="wrap_content"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="40dp"
+            android:layout_weight="1.3"
+            android:gravity="center"
             android:orientation="vertical">
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/tvTime"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="40dp">
-
-                <com.gjr.clock.GlassClockFaceView
-                    android:id="@+id/clockFace"
-                    android:layout_width="340dp"
-                    android:layout_height="340dp" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="40dp"
-                    android:orientation="vertical"
-                    android:gravity="center">
-
-                    <TextView
-                        android:id="@+id/tvTime"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:maxLines="1"
-                        android:textColor="@color/white"
-                        android:textSize="96sp"
-                        app:autoSizeTextType="uniform"
-                        app:autoSizeMinTextSize="32sp"
-                        app:autoSizeMaxTextSize="120sp"
-                        app:autoSizeStepGranularity="1sp" />
-
-                    <TextView
-                        android:id="@+id/tvDate"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:textColor="@color/white"
-                        android:textSize="24sp" />
-                </LinearLayout>
-            </LinearLayout>
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="00:00:00"
+                android:textColor="#FFFFFFFF"
+                android:textSize="96sp" />
 
             <TextView
-                android:id="@+id/tvFontLabel"
-                android:layout_width="match_parent"
+                android:id="@+id/tvAmPm"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="start"
-                android:text="@string/label_font_size"
-                android:textColor="@color/white"
-                android:textSize="18sp" />
+                android:layout_marginTop="4dp"
+                android:textColor="#FF9A9A9A"
+                android:textSize="22sp"
+                android:visibility="gone" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <SeekBar
-                    android:id="@+id/seekFont"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:max="88"
-                    android:progress="32" />
-
-                <TextView
-                    android:id="@+id/tvFontValue"
-                    android:layout_width="64dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:text="64"
-                    android:textColor="@color/white"
-                    android:textSize="18sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="32dp">
-
-                <com.gjr.glassbutton.GlassCapsuleButton
-                    android:id="@+id/btn1224"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="8dp"
-                    android:text="@string/btn_24"
-                    app:glassCornerRadius="28dp" />
-
-                <com.gjr.glassbutton.GlassCapsuleButton
-                    android:id="@+id/btnTheme"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="8dp"
-                    android:text="@string/btn_night"
-                    app:glassCornerRadius="28dp" />
-            </LinearLayout>
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:textColor="#FF9A9A9A"
+                android:textSize="24sp" />
         </LinearLayout>
     </LinearLayout>
-</ScrollView>
+
+    <ImageButton
+        android:id="@+id/btnMenu"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/menu_desc"
+        android:padding="12dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_menu_settings" />
+</FrameLayout>

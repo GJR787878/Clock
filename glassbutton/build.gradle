@@ -1,0 +1,18 @@
+// 玻璃拟态按钮组件库模块（源码内联，避免 CI 依赖 JitPack 外部构建）
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'com.gjr.glassbutton'
+    compileSdk 34
+
+    defaultConfig {
+        minSdk 31
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

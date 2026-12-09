@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 全局属性定义（Android 要求每个属性名只能定义一次） -->
+    <attr name="glassSelected" format="boolean" />
+    <attr name="glassCornerRadius" format="dimension" />
+
+    <!-- 玻璃胶囊按钮 -->
+    <declare-styleable name="GlassCapsuleButton">
+        <attr name="glassSelected" />
+        <attr name="glassCornerRadius" />
+    </declare-styleable>
+</resources>

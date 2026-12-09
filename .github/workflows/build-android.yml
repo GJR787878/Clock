@@ -1,7 +1,9 @@
 name: Build Android APK
+
 on:
   push:
     branches: [ main ]
+    paths-ignore: [ 'latest_version.txt' ]
     tags: [ 'v*' ]
   workflow_dispatch:
 
@@ -25,8 +27,40 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+      # 固定签名：从 Secrets 还原 keystore，保证每次构建签名一致（可覆盖升级）
+      - name: Restore keystore
+        run: |
+          if [ -n "${{ secrets.CLOCK_KEYSTORE_B64 }}" ]; then
+            echo "${{ secrets.CLOCK_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/clock.jks"
+            echo "CLOCK_KEYSTORE=$RUNNER_TEMP/clock.jks" >> "$GITHUB_ENV"
+            echo "keystore restored"
+          else
+            echo "::warning::CLOCK_KEYSTORE_B64 未配置，将使用临时 debug 签名（无法覆盖升级）"
+          fi
+        env:
+          CLOCK_STORE_PASSWORD: ${{ secrets.CLOCK_STORE_PASSWORD }}
+          CLOCK_KEY_ALIAS: ${{ secrets.CLOCK_KEY_ALIAS }}
+          CLOCK_KEY_PASSWORD: ${{ secrets.CLOCK_KEY_PASSWORD }}
+
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+        env:
+          CLOCK_STORE_PASSWORD: ${{ secrets.CLOCK_STORE_PASSWORD }}
+          CLOCK_KEY_ALIAS: ${{ secrets.CLOCK_KEY_ALIAS }}
+          CLOCK_KEY_PASSWORD: ${{ secrets.CLOCK_KEY_PASSWORD }}
+
+      # 验签断言：指纹必须等于固定 keystore 的指纹，防止签名漂移导致用户无法覆盖安装
+      - name: Verify signature
+        run: |
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$APK" || { echo "APK 未生成"; exit 1; }
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | tail -1)
+          "$APKSIGNER" verify --print-certs "$APK" | tee /tmp/certs.txt
+          if [ -n "${{ secrets.CLOCK_KEYSTORE_B64 }}" ]; then
+            grep -F "3dbb9dbdc09fc11057073fde863b720174c967cfdc5279e09f7c88a7cd9bf15e" /tmp/certs.txt \
+              || { echo "签名指纹与固定 keystore 不一致"; exit 1; }
+          fi
+          ls -l "$APK"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -35,19 +69,22 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
-      # 构建成功后发布 Release，APK 可直接下载
-      - name: Publish Release
-        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
-        continue-on-error: true
+      - name: Package APK (tag only)
+        if: startsWith(github.ref, 'refs/tags/')
+        run: cp app/build/outputs/apk/debug/app-debug.apk "Clock-${{ github.ref_name }}.apk"
+
+      - name: Publish Release (tag only)
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0
-          name: Clock v1.1.0
+          name: Clock ${{ github.ref_name }}
           body: |
-            - 新增字体大小滑块（32–120sp，实时生效并保存）
-            - 新增平板（sw600dp）重排适配：左右布局 + 760dp 内容上限 + 按钮横排
-            - 屏幕常亮加固：窗口 KEEP_SCREEN_ON + 布局 keepScreenOn 双保险
-            - 按钮统一为毛玻璃胶囊（GlassButtons v1.0.5），显示当前状态
-            - 保留 24 小时制 / 12 小时制切换
-            - 保留日间 / 夜间模式切换
-          files: app/build/outputs/apk/debug/app-debug.apk
+            - 设置全部收进右上角菜单图标（齿轮），主界面只留时钟
+            - 新增全屏沉浸：隐状态栏 / 导航栏，上滑临时调出
+            - 修复日间模式按钮不可读（组件库新增浅色玻璃配色）
+            - 修复平板布局横向溢出；新增平板左右重排
+            - 字体滑块改为「目标字号上限 + 自动收缩」，等宽数字消除秒跳字号抖动
+            - 新增自动夜间（21:00–07:00）、亮度调节、显示秒、防烧屏位移
+            - 时间/时区/语言变更监听，跨天与改时区即时刷新
+            - 固定签名（可覆盖升级），versionCode 递增
+          files: Clock-${{ github.ref_name }}.apk

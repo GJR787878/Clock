@@ -5,21 +5,38 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.util.AttributeSet;
 import android.view.View;
+
 import java.util.Calendar;
-import java.util.TimeZone;
 
+/**
+ * 指针表盘。
+ *
+ * 刻度端点与圆心在 onSizeChanged 里算一次并缓存，onDraw 里不再做三角函数
+ * （这个 App 是 24 小时常亮运行，每秒重绘一次，能省则省）。
+ */
 public class GlassClockFaceView extends View {
-    private final Paint mCirclePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint mTickPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint mHourPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint mMinPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint mSecPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint mDotPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-    private final float mDensity;
-    private final Calendar mCalendar = Calendar.getInstance();
-    private float mRadius;
-    private boolean mNight = true;
+    private static final int TICK_COUNT = 12;
+
+    private final Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint tickPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint hourPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint minutePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint secondPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint dotPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    private final float density;
+    private final Calendar calendar = Calendar.getInstance();
+
+    private final float[] tickStartX = new float[TICK_COUNT];
+    private final float[] tickStartY = new float[TICK_COUNT];
+    private final float[] tickEndX = new float[TICK_COUNT];
+    private final float[] tickEndY = new float[TICK_COUNT];
+
+    private float centerX;
+    private float centerY;
+    private float radius;
+    private boolean showSeconds = true;
 
     public GlassClockFaceView(Context context) {
         this(context, null);
@@ -31,55 +48,52 @@ public class GlassClockFaceView extends View {
 
     public GlassClockFaceView(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        mDensity = getResources().getDisplayMetrics().density;
-        initPaint();
-        applyColors();
+        density = getResources().getDisplayMetrics().density;
+        initPaints();
     }
 
-    private void initPaint() {
-        mCirclePaint.setStyle(Paint.Style.STROKE);
-        mCirclePaint.setStrokeWidth(3f * mDensity);
+    private void initPaints() {
+        ringPaint.setStyle(Paint.Style.STROKE);
+        ringPaint.setStrokeWidth(2f * density);
 
-        mTickPaint.setStrokeWidth(2f * mDensity);
-        mTickPaint.setStrokeCap(Paint.Cap.ROUND);
+        tickPaint.setStyle(Paint.Style.STROKE);
+        tickPaint.setStrokeCap(Paint.Cap.ROUND);
 
-        mHourPaint.setStrokeWidth(5f * mDensity);
-        mHourPaint.setStrokeCap(Paint.Cap.ROUND);
+        hourPaint.setStyle(Paint.Style.STROKE);
+        hourPaint.setStrokeCap(Paint.Cap.ROUND);
+        hourPaint.setStrokeWidth(5f * density);
 
-        mMinPaint.setStrokeWidth(3f * mDensity);
-        mMinPaint.setStrokeCap(Paint.Cap.ROUND);
+        minutePaint.setStyle(Paint.Style.STROKE);
+        minutePaint.setStrokeCap(Paint.Cap.ROUND);
+        minutePaint.setStrokeWidth(3f * density);
 
-        mSecPaint.setStrokeWidth(1.5f * mDensity);
-        mSecPaint.setStrokeCap(Paint.Cap.ROUND);
+        secondPaint.setStyle(Paint.Style.STROKE);
+        secondPaint.setStrokeCap(Paint.Cap.ROUND);
+        secondPaint.setStrokeWidth(1.5f * density);
 
-        mDotPaint.setStyle(Paint.Style.FILL);
+        dotPaint.setStyle(Paint.Style.FILL);
     }
 
-    private void applyColors() {
-        if (mNight) {
-            mCirclePaint.setColor(0x66FFFFFF);
-            mTickPaint.setColor(0x99FFFFFF);
-            mHourPaint.setColor(0xFFFFFFFF);
-            mMinPaint.setColor(0xFFDDDDDD);
-        } else {
-            mCirclePaint.setColor(0x66000000);
-            mTickPaint.setColor(0x99000000);
-            mHourPaint.setColor(0xFF111111);
-            mMinPaint.setColor(0xFF444444);
-        }
-        mSecPaint.setColor(0xFF0A84FF);
-        mDotPaint.setColor(0xFF0A84FF);
-    }
-
-    public void setNight(boolean night) {
-        mNight = night;
-        applyColors();
+    public void setPalette(ClockPalette palette) {
+        ringPaint.setColor(palette.dialRing);
+        tickPaint.setColor(palette.dialTick);
+        hourPaint.setColor(palette.dialHour);
+        minutePaint.setColor(palette.dialMinute);
+        secondPaint.setColor(palette.accent);
+        dotPaint.setColor(palette.accent);
         invalidate();
     }
 
-    public void updateTime(long millis) {
-        mCalendar.setTimeZone(TimeZone.getDefault());
-        mCalendar.setTimeInMillis(millis);
+    public void setShowSeconds(boolean show) {
+        if (showSeconds != show) {
+            showSeconds = show;
+            invalidate();
+        }
+    }
+
+    /** 更新时间并重绘（每次整秒调用一次） */
+    public void setTime(long millis) {
+        calendar.setTimeInMillis(millis);
         invalidate();
     }
 
@@ -88,48 +102,61 @@ public class GlassClockFaceView extends View {
         super.onSizeChanged(w, h, oldw, oldh);
         float availW = w - getPaddingLeft() - getPaddingRight();
         float availH = h - getPaddingTop() - getPaddingBottom();
-        mRadius = Math.min(availW, availH) / 2f - 8f * mDensity;
+        centerX = getPaddingLeft() + availW / 2f;
+        centerY = getPaddingTop() + availH / 2f;
+        radius = Math.min(availW, availH) / 2f - 10f * density;
+        if (radius < 0f) {
+            radius = 0f;
+        }
+
+        for (int i = 0; i < TICK_COUNT; i++) {
+            double rad = Math.toRadians(i * 30 - 90);
+            float cos = (float) Math.cos(rad);
+            float sin = (float) Math.sin(rad);
+            boolean major = (i % 3 == 0);
+            float inner = radius * (major ? 0.78f : 0.88f);
+            float outer = radius * 0.94f;
+            tickStartX[i] = centerX + cos * inner;
+            tickStartY[i] = centerY + sin * inner;
+            tickEndX[i] = centerX + cos * outer;
+            tickEndY[i] = centerY + sin * outer;
+        }
     }
 
     @Override
     protected void onDraw(Canvas canvas) {
-        float cx = getPaddingLeft() + (getWidth() - getPaddingLeft() - getPaddingRight()) / 2f;
-        float cy = getPaddingTop() + (getHeight() - getPaddingTop() - getPaddingBottom()) / 2f;
-
-        canvas.drawCircle(cx, cy, mRadius, mCirclePaint);
-        drawTicks(canvas, cx, cy);
-
-        int h = mCalendar.get(Calendar.HOUR); // 已经是 0-11
-        int m = mCalendar.get(Calendar.MINUTE);
-        int s = mCalendar.get(Calendar.SECOND);
-
-        float hourAngle = (h + m / 60f) * 30f;
-        float minAngle = (m + s / 60f) * 6f;
-        float secAngle = s * 6f;
-
-        drawHand(canvas, cx, cy, hourAngle, mRadius * 0.50f, mHourPaint);
-        drawHand(canvas, cx, cy, minAngle, mRadius * 0.70f, mMinPaint);
-        drawHand(canvas, cx, cy, secAngle, mRadius * 0.78f, mSecPaint);
-
-        canvas.drawCircle(cx, cy, 4f * mDensity, mDotPaint);
-    }
-
-    private void drawTicks(Canvas canvas, float cx, float cy) {
-        for (int i = 0; i < 12; i++) {
-            double rad = Math.toRadians(i * 30 - 90);
-            float cos = (float) Math.cos(rad);
-            float sin = (float) Math.sin(rad);
-            float inner = mRadius * (i % 3 == 0 ? 0.82f : 0.90f);
-            float outer = mRadius * 0.96f;
-            canvas.drawLine(cx + cos * inner, cy + sin * inner,
-                    cx + cos * outer, cy + sin * outer, mTickPaint);
+        if (radius < 8f * density) {
+            return;
         }
+
+        canvas.drawCircle(centerX, centerY, radius, ringPaint);
+
+        tickPaint.setStrokeWidth((radius > 140f * density ? 2.5f : 2f) * density);
+        for (int i = 0; i < TICK_COUNT; i++) {
+            canvas.drawLine(tickStartX[i], tickStartY[i], tickEndX[i], tickEndY[i], tickPaint);
+        }
+
+        int hour = calendar.get(Calendar.HOUR);       // 0~11
+        int minute = calendar.get(Calendar.MINUTE);
+        int second = calendar.get(Calendar.SECOND);
+
+        float hourAngle = (hour + minute / 60f + second / 3600f) * 30f;
+        float minuteAngle = (minute + second / 60f) * 6f;
+        float secondAngle = second * 6f;
+
+        drawHand(canvas, hourAngle, radius * 0.50f, hourPaint);
+        drawHand(canvas, minuteAngle, radius * 0.70f, minutePaint);
+        if (showSeconds) {
+            drawHand(canvas, secondAngle, radius * 0.80f, secondPaint);
+        }
+
+        canvas.drawCircle(centerX, centerY, 4f * density, dotPaint);
     }
 
-    private void drawHand(Canvas canvas, float cx, float cy, float angle, float len, Paint paint) {
+    private void drawHand(Canvas canvas, float angle, float length, Paint paint) {
         double rad = Math.toRadians(angle - 90);
-        float x2 = cx + (float) (Math.cos(rad) * len);
-        float y2 = cy + (float) (Math.sin(rad) * len);
-        canvas.drawLine(cx, cy, x2, y2, paint);
+        float x = centerX + (float) (Math.cos(rad) * length);
+        float y = centerY + (float) (Math.sin(rad) * length);
+        canvas.drawLine(centerX, centerY, x, y, paint);
     }
 }

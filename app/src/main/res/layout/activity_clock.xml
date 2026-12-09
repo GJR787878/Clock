@@ -1,101 +1,81 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  主界面（手机竖屏）：表盘与数字时钟各占一半，一屏放下，不滚动。
+  屏幕常亮由代码里的 FLAG_KEEP_SCREEN_ON + 本布局 keepScreenOn 双保险。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:keepScreenOn="true"
-    android:scrollbars="none"
-    android:background="@color/black">
+    android:background="#FF000000"
+    android:keepScreenOn="true">
 
     <LinearLayout
+        android:id="@+id/content"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical"
-        android:gravity="center"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp"
-        android:paddingTop="32dp"
+        android:paddingStart="@dimen/page_padding_h"
+        android:paddingTop="40dp"
+        android:paddingEnd="@dimen/page_padding_h"
         android:paddingBottom="32dp">
 
         <com.gjr.clock.GlassClockFaceView
             android:id="@+id/clockFace"
-            android:layout_width="200dp"
-            android:layout_height="200dp"
-            android:layout_marginBottom="20dp" />
-
-        <TextView
-            android:id="@+id/tvTime"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:maxLines="1"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp"
-            android:textColor="@color/white"
-            android:textSize="56sp"
-            app:autoSizeTextType="uniform"
-            app:autoSizeMinTextSize="24sp"
-            app:autoSizeMaxTextSize="120sp"
-            app:autoSizeStepGranularity="1sp" />
-
-        <TextView
-            android:id="@+id/tvDate"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textColor="@color/white"
-            android:textSize="20sp" />
-
-        <TextView
-            android:id="@+id/tvFontLabel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:gravity="start"
-            android:text="@string/label_font_size"
-            android:textColor="@color/white"
-            android:textSize="16sp" />
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <SeekBar
-                android:id="@+id/seekFont"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:max="88"
-                android:progress="32" />
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
 
             <TextView
-                android:id="@+id/tvFontValue"
-                android:layout_width="56dp"
+                android:id="@+id/tvTime"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="end"
-                android:text="64"
-                android:textColor="@color/white"
-                android:textSize="16sp" />
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="00:00:00"
+                android:textColor="#FFFFFFFF"
+                android:textSize="64sp" />
+
+            <TextView
+                android:id="@+id/tvAmPm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="#FF9A9A9A"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:textColor="#FF9A9A9A"
+                android:textSize="18sp" />
         </LinearLayout>
-
-        <com.gjr.glassbutton.GlassCapsuleButton
-            android:id="@+id/btn1224"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="@string/btn_24"
-            app:glassCornerRadius="28dp" />
-
-        <com.gjr.glassbutton.GlassCapsuleButton
-            android:id="@+id/btnTheme"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/btn_night"
-            app:glassCornerRadius="28dp" />
     </LinearLayout>
-</ScrollView>
+
+    <!-- 右上角菜单图标：进入设置页 -->
+    <ImageButton
+        android:id="@+id/btnMenu"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/menu_desc"
+        android:padding="11dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_menu_settings" />
+</FrameLayout>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Часы</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_subtitle">Изменения применяются и сохраняются сразу</string>
+
+    <string name="label_theme">Оформление</string>
+    <string name="theme_auto">Авто</string>
+    <string name="theme_day">День</string>
+    <string name="theme_night">Ночь</string>
+
+    <string name="label_format">Формат времени</string>
+    <string name="format_24">24 часа</string>
+    <string name="format_12">12 часов</string>
+
+    <string name="label_preview">Предпросмотр</string>
+
+    <string name="label_font">Размер шрифта</string>
+    <string name="font_hint">Ползунок задаёт целевой размер; при нехватке места шрифт уменьшается автоматически</string>
+
+    <string name="label_brightness">Яркость экрана</string>
+    <string name="brightness_follow">Как в системе</string>
+
+    <string name="label_seconds">Показывать секунды</string>
+    <string name="label_burn">Защита от выгорания</string>
+    <string name="burn_hint">Каждую минуту содержимое смещается на 1–3 dp, чтобы уменьшить выгорание OLED</string>
+
+    <string name="toggle_on">Вкл</string>
+    <string name="toggle_off">Выкл</string>
+    <string name="back">Назад</string>
+    <string name="menu_desc">Открыть настройки</string>
+
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+</resources>

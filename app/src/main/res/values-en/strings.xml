@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Clock</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Changes apply and save immediately</string>
+
+    <string name="label_theme">Appearance</string>
+    <string name="theme_auto">Auto</string>
+    <string name="theme_day">Day</string>
+    <string name="theme_night">Night</string>
+
+    <string name="label_format">Time format</string>
+    <string name="format_24">24-hour</string>
+    <string name="format_12">12-hour</string>
+
+    <string name="label_preview">Preview</string>
+
+    <string name="label_font">Font size</string>
+    <string name="font_hint">The slider sets the target size; it shrinks automatically when it no longer fits</string>
+
+    <string name="label_brightness">Screen brightness</string>
+    <string name="brightness_follow">Follow system</string>
+
+    <string name="label_seconds">Show seconds</string>
+    <string name="label_burn">Burn-in protection</string>
+    <string name="burn_hint">Shifts the content by 1-3dp every minute to reduce OLED burn-in</string>
+
+    <string name="toggle_on">On</string>
+    <string name="toggle_off">Off</string>
+    <string name="back">Back</string>
+    <string name="menu_desc">Open settings</string>
+
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 应用图标前景：白色表圈 + 时针分针（108dp 画布，内容落在 72dp 安全区内） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M24,54 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0" />
+    <path
+        android:fillColor="#FF101014"
+        android:pathData="M30,54 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M51.5,55 L51.5,37 L56.5,37 L56.5,55 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,51.5 L71,51.5 L71,56.5 L54,56.5 Z" />
+</vector>
