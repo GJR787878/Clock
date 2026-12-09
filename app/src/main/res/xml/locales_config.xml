@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  声明本应用支持的界面语言。Android 13+ 会据此在「设置 → 应用 → 语言」里列出可选语言，
+  并让应用跟随系统语言（或用户给本应用单独选的语言）自动切换文案。
+  默认 values 用英文兜底，values-zh / values-ru 分别覆盖中文与俄文。
+-->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="zh" />
+    <locale android:name="en" />
+    <locale android:name="ru" />
+</locale-config>

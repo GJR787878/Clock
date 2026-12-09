@@ -1,36 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">时钟</string>
-    <string name="settings_title">设置</string>
-    <string name="settings_subtitle">改动立即生效并保存</string>
+    <string name="app_name">Clock</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Changes apply and save immediately</string>
 
-    <string name="label_theme">外观</string>
-    <string name="theme_auto">自动</string>
-    <string name="theme_day">日间</string>
-    <string name="theme_night">夜间</string>
+    <string name="label_theme">Appearance</string>
+    <string name="theme_auto">Auto</string>
+    <string name="theme_day">Day</string>
+    <string name="theme_night">Night</string>
 
-    <string name="label_format">时间格式</string>
-    <string name="format_24">24 小时</string>
-    <string name="format_12">12 小时</string>
+    <string name="label_format">Time format</string>
+    <string name="format_24">24-hour</string>
+    <string name="format_12">12-hour</string>
 
 
 
-    <string name="label_brightness_follow">跟随系统亮度</string>
-    <string name="label_brightness_custom">自定义亮度</string>
-    <string name="brightness_follow">跟随系统</string>
-    <string name="brightness_hint">关掉跟随后拖动滑块即可调节，边拖边生效</string>
+    <string name="label_brightness_follow">Follow system brightness</string>
+    <string name="label_brightness_custom">Custom brightness</string>
+    <string name="brightness_follow">Follow system</string>
+    <string name="brightness_hint">Turn following off, then drag the slider — it applies as you drag</string>
 
-    <string name="label_seconds">显示秒</string>
-    <string name="label_burn">防烧屏位移</string>
-    <string name="burn_hint">每分钟把内容轻微偏移 1~3dp，减轻 OLED 长期静止显示的残影</string>
+    <string name="label_seconds">Show seconds</string>
+    <string name="label_burn">Burn-in protection</string>
+    <string name="burn_hint">Shifts the content by 1-3dp every minute to reduce OLED burn-in</string>
 
-    <string name="toggle_on">开</string>
-    <string name="toggle_off">关</string>
-    <string name="back">返回</string>
-    <string name="menu_desc">打开设置</string>
-    <string name="swap_desc">交换表盘与时间的位置</string>
+    <string name="toggle_on">On</string>
+    <string name="toggle_off">Off</string>
+    <string name="back">Back</string>
+    <string name="menu_desc">Open settings</string>
+    <string name="swap_desc">Swap clock and time</string>
 
     <string name="value_sp">%1$d sp</string>
     <string name="value_percent">%1$d%%</string>
-    <string name="settings_font_tip">字号：点主界面的时间即可调节，拖完 5 秒自动收起</string>
+    <string name="settings_font_tip">Font size: tap the time on the main screen and drag; it hides after 5 seconds</string>
 </resources>

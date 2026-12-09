@@ -14,8 +14,8 @@ android {
         applicationId "com.gjr.clock"
         minSdk 31
         targetSdk 34
-        versionCode 7
-        versionName "1.4.2"
+        versionCode 9
+        versionName "1.4.4"
         // 只留中/英/俄三套资源：androidx 依赖库自带几十种语言，砍掉后资源表直接瘦一圈
         resConfigs "zh", "en", "ru"
     }

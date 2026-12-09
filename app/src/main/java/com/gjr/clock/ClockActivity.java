@@ -26,6 +26,8 @@ import androidx.core.view.ViewCompat;
 
 import com.gjr.glassbutton.GlassButtonDrawable;
 
+import java.util.Locale;
+
 /**
  * 主界面：全屏沉浸的时钟。
  *
@@ -75,6 +77,9 @@ public class ClockActivity extends AppCompatActivity {
 
     private boolean controlsVisible;
 
+    /** 日期基准字号（px）：按主字号比例算出来，太长时在此基础上等比缩，不换行 */
+    private float dateBasePx;
+
     private final Runnable hideControlsTask = new Runnable() {
         @Override
         public void run() {
@@ -97,6 +102,7 @@ public class ClockActivity extends AppCompatActivity {
         public void onReceive(Context context, Intent intent) {
             // 系统时间/时区/语言变了，SimpleDateFormat 是创建时固定时区的，必须重建
             rebuildFormatter();
+            applyDateFit(settings.getFontSize());
             refresh();
         }
     };
@@ -427,7 +433,41 @@ public class ClockActivity extends AppCompatActivity {
     private void applyFontSize(int sizeSp) {
         TimeTextFitter.apply(tvTime, sizeSp);
         tvAmPm.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(12f, sizeSp * 0.18f));
-        tvDate.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(16f, sizeSp * 0.20f));
+        applyDateFit(sizeSp);
+    }
+
+    /**
+     * 日期跟随系统语言（含星期），并且始终单行、居中、不溢出：
+     * 先按主字号比例定基准，若这一行的实际宽度超出可用宽度就等比缩小，
+     * 而不是让它换行或被裁掉——换行会把「居中对着时间」破坏掉。
+     */
+    private void applyDateFit(int sizeSp) {
+        if (tvDate == null) {
+            return;
+        }
+        float scaledDensity = getResources().getDisplayMetrics().scaledDensity;
+        dateBasePx = Math.max(16f, sizeSp * 0.20f) * scaledDensity;
+        tvDate.setTextSize(TypedValue.COMPLEX_UNIT_PX, dateBasePx);
+        shrinkDateIfNeeded();
+    }
+
+    /** 日期太长时等比缩小；宽高还没测量出来就等下一次刷新 */
+    private void shrinkDateIfNeeded() {
+        if (tvDate == null || dateBasePx <= 0f) {
+            return;
+        }
+        int avail = tvDate.getWidth() - tvDate.getPaddingLeft() - tvDate.getPaddingRight();
+        if (avail <= 0) {
+            return;
+        }
+        float measured = tvDate.getPaint().measureText(String.valueOf(tvDate.getText()));
+        if (measured <= avail) {
+            tvDate.setTextSize(TypedValue.COMPLEX_UNIT_PX, dateBasePx);
+            return;
+        }
+        float minPx = 11f * getResources().getDisplayMetrics().scaledDensity;
+        tvDate.setTextSize(TypedValue.COMPLEX_UNIT_PX,
+                Math.max(minPx, dateBasePx * avail / measured));
     }
 
     /**
@@ -475,7 +515,9 @@ public class ClockActivity extends AppCompatActivity {
 
     private void rebuildFormatter() {
         if (settings == null) return;
-        formatter = new TimeFormatter(settings.is24Hour(), settings.isShowSeconds());
+        // 用资源配置里的首选语言（不是进程级 Locale）：Android 13+ 给应用单独设语言时也能对上
+        Locale appLocale = getResources().getConfiguration().getLocales().get(0);
+        formatter = new TimeFormatter(settings.is24Hour(), settings.isShowSeconds(), appLocale);
     }
 
     // ==================== 每秒刷新 ====================
@@ -495,6 +537,7 @@ public class ClockActivity extends AppCompatActivity {
         long now = System.currentTimeMillis();
         tvTime.setText(formatter.time(now));
         tvDate.setText(formatter.date(now));
+        shrinkDateIfNeeded();
 
         if (formatter.showsAmPm()) {
             tvAmPm.setVisibility(View.VISIBLE);
