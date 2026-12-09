@@ -14,8 +14,19 @@ android {
         applicationId "com.gjr.clock"
         minSdk 31
         targetSdk 34
-        versionCode 6
-        versionName "1.4.1"
+        versionCode 7
+        versionName "1.4.2"
+        // 只留中/英/俄三套资源：androidx 依赖库自带几十种语言，砍掉后资源表直接瘦一圈
+        resConfigs "zh", "en", "ru"
+    }
+
+    // 打包时剔除编译期元数据（kotlin 内置描述文件、模块版本声明），对运行没有任何影响
+    packagingOptions {
+        resources {
+            excludes += ['kotlin/**', 'DebugProbesKt.bin',
+                         'META-INF/*.kotlin_module', 'META-INF/*.version',
+                         'META-INF/androidx.*']
+        }
     }
 
     if (hasKeystore) {
@@ -37,7 +48,9 @@ android {
             }
         }
         release {
-            minifyEnabled false
+            // 体积压缩主力：R8 裁剪无用类 + 资源收缩删掉未引用的 drawable/layout
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (hasKeystore) {
                 signingConfig signingConfigs.release
@@ -53,7 +66,7 @@ android {
 
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.android.material:material:1.11.0'
+    // 不再依赖 material：全局主题改用 Theme.AppCompat，Material 库的类与资源全部省掉
     // 毛玻璃胶囊组件：源码内联为 :glassbutton 模块（含浅色背景适配）
     implementation project(':glassbutton')
 }

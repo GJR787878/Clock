@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- 固定深色基底（夜间为默认主题），日间配色在代码里按设置覆盖 -->
-    <style name="Theme.Clock" parent="Theme.MaterialComponents.NoActionBar">
+    <!-- 固定深色基底（夜间为默认主题），日间配色在代码里按设置覆盖。
+         用 AppCompat 父主题而不是 MaterialComponents：界面里没有任何 Material 控件，
+         换掉父主题就能整个丢掉 material 依赖，安装包小一大截 -->
+    <style name="Theme.Clock" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/clock_black</item>
         <item name="android:statusBarColor">@color/clock_black</item>
         <item name="android:navigationBarColor">@color/clock_black</item>

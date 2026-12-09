@@ -42,8 +42,9 @@ jobs:
           CLOCK_KEY_ALIAS: ${{ secrets.CLOCK_KEY_ALIAS }}
           CLOCK_KEY_PASSWORD: ${{ secrets.CLOCK_KEY_PASSWORD }}
 
-      - name: Build debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace
+      # 出 release 包：R8 裁剪 + 资源收缩，安装包从 11MB 降到 1MB 级别
+      - name: Build release APK
+        run: gradle assembleRelease --no-daemon --stacktrace
         env:
           CLOCK_STORE_PASSWORD: ${{ secrets.CLOCK_STORE_PASSWORD }}
           CLOCK_KEY_ALIAS: ${{ secrets.CLOCK_KEY_ALIAS }}
@@ -52,7 +53,7 @@ jobs:
       # 验签断言：指纹必须等于固定 keystore 的指纹，防止签名漂移导致用户无法覆盖安装
       - name: Verify signature
         run: |
-          APK=app/build/outputs/apk/debug/app-debug.apk
+          APK=app/build/outputs/apk/release/app-release.apk
           test -s "$APK" || { echo "APK 未生成"; exit 1; }
           APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | tail -1)
           "$APKSIGNER" verify --print-certs "$APK" | tee /tmp/certs.txt
@@ -66,12 +67,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Clock-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Package APK (tag only)
         if: startsWith(github.ref, 'refs/tags/')
-        run: cp app/build/outputs/apk/debug/app-debug.apk "Clock-${{ github.ref_name }}.apk"
+        run: cp app/build/outputs/apk/release/app-release.apk "Clock-${{ github.ref_name }}.apk"
 
       - name: Publish Release (tag only)
         if: startsWith(github.ref, 'refs/tags/')
@@ -79,6 +80,9 @@ jobs:
         with:
           name: Clock ${{ github.ref_name }}
           body: |
+            - 设置齿轮与交换箭头同尺寸、同圆形玻璃风格；三者与字号滑块同一时机出现/收起
+            - 交换箭头图标重绘（圆头双箭头）并放大
+            - release 包启用 R8 + 资源收缩，去掉未使用的 material 依赖，安装包大幅瘦身
             - 设置全部收进右上角菜单图标（齿轮），主界面只留时钟
             - 新增全屏沉浸：隐状态栏 / 导航栏，上滑临时调出
             - 修复日间模式按钮不可读（组件库新增浅色玻璃配色）

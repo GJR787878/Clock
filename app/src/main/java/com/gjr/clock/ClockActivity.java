@@ -386,12 +386,9 @@ public class ClockActivity extends AppCompatActivity {
             fontPanel.setBackground(background);
         }
 
-        if (btnSwap != null) {
-            // 圆形玻璃片托着箭头。半径用真实宽度的一半，玻璃高光才不会被超大圆角挤没
-            btnSwap.setPadding(0, 0, 0, 0);
-            applySwapCircle(0f);
-            btnSwap.post(() -> applySwapCircle(btnSwap.getMeasuredWidth() / 2f));
-        }
+        // 交换箭头与设置齿轮同一套圆形玻璃片：同尺寸、同金属描边、同高光
+        applyCircleGlass(btnSwap);
+        applyCircleGlass(btnMenu);
 
         if (seekFontInline != null) {
             ColorStateList accent = ColorStateList.valueOf(palette.accent);
@@ -405,13 +402,22 @@ public class ClockActivity extends AppCompatActivity {
         }
     }
 
-    /** 给交换箭头贴一枚圆形玻璃底；宽度还没测量出来时先用一个足够大的圆角兜底 */
-    private void applySwapCircle(float radiusPx) {
+    /** 给圆形按钮贴玻璃底；宽度还没测量出来时先用一个足够大的圆角兜底，量到之后再按真实半径重贴 */
+    private void applyCircleGlass(final ImageButton button) {
+        if (button == null) {
+            return;
+        }
+        button.setPadding(0, 0, 0, 0);
+        drawCircleGlass(button, 0f);
+        button.post(() -> drawCircleGlass(button, button.getMeasuredWidth() / 2f));
+    }
+
+    private void drawCircleGlass(ImageButton button, float radiusPx) {
         float density = getResources().getDisplayMetrics().density;
         float radius = radiusPx > 0f ? radiusPx : 999f * density;
         GlassButtonDrawable circle = new GlassButtonDrawable(radius, 1f * density, false);
         circle.setOnLight(palette.onLight);
-        btnSwap.setBackground(circle);
+        button.setBackground(circle);
     }
 
     /**
