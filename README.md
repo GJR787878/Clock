@@ -1,60 +1,108 @@
-# Clock ｜ 安卓时钟
+<p align="center">
+  <img src="docs/banner.svg" alt="Clock 常亮时钟" width="100%">
+</p>
 
-把一个旧平板变成常亮时钟：全屏沉浸、日间/夜间、24 小时制、字号可调、平板重排。
+<h1 align="center">Clock · 常亮时钟</h1>
 
-## 功能
+<p align="center">把一台闲置的旧手机或旧平板，变成床头钟、厨房钟、工位信息屏。</p>
 
-- **屏幕常亮**（硬性要求）：窗口 `FLAG_KEEP_SCREEN_ON` + 布局 `keepScreenOn` 双保险，无关闭入口
-- **全屏沉浸**：隐藏状态栏与导航栏，上滑可临时调出；旋转/切前台自动重新进入
-- **日间 / 夜间 / 自动**：自动模式按 21:00–07:00 切夜间；两套配色都做了对比度控制
-- **24 / 12 小时制**：12 小时制的「上午 / 下午」独立成行，不挤主时间串
-- **字号 24–120sp**：点主界面上的时间，时间下方浮出滑块，拖动即时生效、停手 5 秒自动收起；字号直接按滑块值渲染，宽度放不下时只压窄字宽（`setTextScaleX`），不会卡在屏幕宽度上限
-- **亮度**：「跟随系统亮度」是独立开关；关掉后滑块自定义 10–100%，边拖边生效
-- **显示秒 / 防烧屏位移**：每分钟把内容偏移 1~3dp，减轻 OLED 残影
-- **交换箭头**：和字号条同一时机出现——点时间或表盘，表盘与时间之间浮出圆形玻璃片的箭头，点一下对调位置（状态持久化）；竖屏上下换、横屏左右换
-- **平板适配**：`sw600dp` 横屏左右排布、`sw600dp-port` 竖屏上下排布，内容宽度上限 760dp，不拉伸不滚动
-- **设置入口**：右上角齿轮，和交换箭头一样是 56/64dp 圆形玻璃片、跟着字号滑块一起出现/收起；手机上打开的是二级页，平板上是从右侧滑入的面板
+<p align="center">
+  <a href="https://github.com/GJR787878/Clock/releases/latest"><img src="https://img.shields.io/github/v/release/GJR787878/Clock?label=release&color=4C8DFF" alt="release"></a>
+  <a href="https://github.com/GJR787878/Clock/blob/main/LICENSE"><img src="https://img.shields.io/github/license/GJR787878/Clock?color=4C8DFF" alt="license"></a>
+  <img src="https://img.shields.io/badge/Android-12%2B%20(API%2031)-3DDC84?logo=android&logoColor=white" alt="android">
+  <img src="https://img.shields.io/badge/APK-1.0%20MB-4C8DFF" alt="size">
+  <img src="https://img.shields.io/badge/languages-68-8A63D2" alt="languages">
+</p>
 
-## 交互
+---
 
-主界面右上角齿轮 → 设置（外观 / 时间格式 / 亮度 / 显示）。改动即时保存，回到主界面自动重读应用。
+## 下载
 
-- 手机：设置是整页二级页，返回键或页面底部「返回」退出
-- 平板：设置是右侧滑入面板（宽度固定 400dp、背景压暗），点面板外侧或「返回」关闭
-- 字号不在设置里：点主界面的时间调，避免大字号把侧拉面板撑宽
+最新版在 [Releases](https://github.com/GJR787878/Clock/releases/latest)，直接装即可，覆盖升级不需要卸载。
 
-## 技术栈
+| 项目 | 值 |
+| --- | --- |
+| 包名 | `com.gjr.clock` |
+| 最低系统 | Android 12（API 31） |
+| 体积 | 约 1.0 MB |
+| 权限 | 无（不联网、不读存储、不要定位） |
 
-原生 Android Java，只依赖 AndroidX AppCompat（已去掉 Material Components）；界面内置 68 种语言，跟随系统语言；毛玻璃胶囊按钮来自同仓 `:glassbutton` 模块（GlassButtons 源码内联，含浅色背景适配）。
+所有版本共用同一把签名证书，指纹 `3D:BB:9D:BD:C0:9F:C1:10:57:07:3F:DE:86:3B:72:01:74:C9:67:CF:DC:52:79:E0:9F:7C:88:A7:CD:9B:F1:5E`，跨版本覆盖安装不会冲突。
 
-- minSdk 31 / targetSdk 34 / compileSdk 34，AGP 8.5.2，Gradle 8.9，JDK 17
+## 特性
+
+- **屏幕常亮**：窗口 `FLAG_KEEP_SCREEN_ON` 与布局 `keepScreenOn` 双保险，没有关闭入口——这是它存在的意义
+- **全屏沉浸**：隐状态栏与导航栏，边缘上滑可临时调出，切前台自动重新进入
+- **字号就地调节**：点主界面的时间，时间下方浮出滑块，拖动即时生效，停手 5 秒收起；滑块与交换箭头常驻占位，出现时不会推挤时间、也不遮挡任何文字
+- **表盘 / 数字互换**：中间的圆形玻璃箭头一点就换位，竖屏上下换、横屏左右换，状态持久化
+- **日间 / 夜间 / 自动**：自动模式在 21:00–07:00 切夜间；两套配色都单独做了对比度
+- **24 / 12 小时制**：12 小时制的「上午 / 下午」独立成行，不挤主时间串导致字号跳变
+- **日期随语言**：用系统 FULL 日期格式，中文「2026年12月9日星期三」、英文「Tuesday, December 9, 2026」、俄文「вторник, 9 декабря 2026 г.」
+- **平板适配**：`sw600dp` 横屏左右排布、`sw600dp-port` 竖屏上下排布，内容宽度上限 760dp，设置页在平板上是右侧滑入面板
+- **防烧屏**：每分钟把内容偏移 1–3dp，减轻 OLED 长期静止的残影
+- **亮度**：可跟随系统，也可自定义 10–100%，边拖边生效
+
+## 界面语言
+
+内置 **68 种**，跟随系统语言自动切换，Android 13+ 也能在「设置 → 应用 → 时钟 → 语言」里单独指定。
+
+<details>
+<summary>展开完整语言列表</summary>
+
+中文、English、日本語、한국어、Русский、Українська、Français、Deutsch、Español、Português、Italiano、Nederlands、Polski、Čeština、Slovenčina、Magyar、Română、Български、Ελληνικά、Türkçe、العربية、فارسی、עברית、हिन्दी、বাংলা、اردو、தமிழ்、తెలుగు、മലയാളം、ಕನ್ನಡ、मराठी、ગુજરાતી、ਪੰਜਾਬੀ、नेपाली、සිංහල、ไทย、Tiếng Việt、Bahasa Indonesia、Bahasa Melayu、Filipino、ខ្មែរ、ລາວ、မြန်မာ、ქართული、Հայերեն、Azərbaycan、Қазақша、Oʻzbekcha、Кыргызча、Монгол、Kiswahili、አማርኛ、Afrikaans、Shqip、Hrvatski、Српски、Slovenščina、Lietuvių、Latviešu、Eesti、Suomi、Svenska、Norsk bokmål、Dansk、Íslenska、Català、Galego、Euskara
+
+</details>
 
 ## 构建
 
-推送 `main` 自动编译；打 `v*` tag 自动发布 Release（含 APK）。
+推送 `main` 由 GitHub Actions 自动编译，打 `v*` tag 自动发布 Release。
 
 ```bash
 gradle assembleRelease
 ```
 
-APK 产物：`app/build/outputs/apk/release/app-release.apk`（R8 裁剪 + 资源收缩，debug 包仅用于本地联调）
+产物：`app/build/outputs/apk/release/app-release.apk`。CI 从仓库 Secrets 还原固定 keystore 签名，并在打包后断言证书指纹，防止签名漂移导致用户无法覆盖升级。
 
-签名：CI 从仓库 Secrets 还原固定 keystore，debug 与 release 同签名，保证覆盖安装/升级不冲突。证书 SHA-256：
+> 本地只能构建 debug 包用于联调；正式包请走 tag 流水线，`versionCode` 每次必须递增。
+
+## 项目结构
 
 ```
-3D:BB:9D:BD:C0:9F:C1:10:57:07:3F:DE:86:3B:72:01:74:C9:67:CF:DC:52:79:E0:9F:7C:88:A7:CD:9B:F1:5E
+app/
+├── src/main/java/com/gjr/clock/
+│   ├── ClockActivity.java      主界面：时钟渲染、临时控件显隐、表盘与时间互换
+│   ├── SettingsActivity.java   设置页：手机二级页 / 平板右侧滑入面板
+│   ├── ClockSettings.java      偏好存取与取值范围
+│   ├── TimeFormatter.java      时间与日期格式化（随系统语言）
+│   ├── TimeTextFitter.java     字号严格按滑块值渲染，宽度不够只压窄字宽
+│   └── GlassClockFaceView.java 自绘玻璃表盘
+└── src/main/res/
+    ├── layout/ layout-land/ layout-sw600dp/ layout-sw600dp-port/
+    ├── values/ values-zh/ values-<67 种语言>/  文案
+    └── xml/locales_config.xml                  Android 13+ 应用语言清单
+glassbutton/                    玻璃拟态按钮组件（源码内联，含浅色背景适配）
+docs/banner.svg                 README 横幅
 ```
+
+## 几个设计取舍
+
+- **不推挤时间**：字号滑块与交换箭头常驻布局，只切 `VISIBLE/INVISIBLE`。`INVISIBLE` 仍占位，所以出现和消失都不改变布局，代价是表盘与时间之间保留一个空档。
+- **字号不设屏幕上限**：不用 `autoSize`（那是等比缩小，会被屏宽卡死在 80sp 左右），改为严格按滑块值渲染，超宽只做 `setTextScaleX` 横向压缩，等宽数字 `tnum` 消除秒跳抖动。
+- **包体**：出 `release` 包并开 R8 + 资源收缩；界面没有任何 Material 控件，主题从 `Theme.MaterialComponents` 换成 `Theme.AppCompat` 后整个 material 依赖都省了。11.3MB → 1.0MB。
+- **语言**：默认 `values` 用英文兜底，其余语言各建一个 `values-<code>`；`resConfigs` 只保留真正翻过的语言，避免依赖库里上百种语言撑大资源表。
 
 ## 版本
 
-- 1.5.0 (10)：界面语言扩展到 68 种（含默认英文与中文），全部内置翻译，系统语言是哪种就显示哪种；Android 13+ 的「应用语言」里也能逐个选；日期随语言自动换写法
-- 1.4.4 (9)：界面语言随系统自动切换——默认英文兜底，`values-zh` / `values-ru` 覆盖中文与俄文，并在 Android 13+ 声明 `localeConfig`，系统「应用语言」里可选中文/英文/俄文；日期格式化改用应用实际语言，不再读进程 Locale
-- 1.4.3 (8)：日期改用系统 FULL 日期格式，语言与写法跟随系统（中文「2026年12月9日星期三」/ 英文「Tuesday, December 9, 2026」/ 俄文「вторник, 9 декабря 2026 г.」）；日期改为满宽单行居中，始终与上方时间同轴，过长时等比缩小而不换行
-- 1.4.2 (7)：改出 release 包（R8 裁剪 + 资源收缩 + 只留中英俄资源），并去掉未使用的 material 依赖，体积从 11.3MB 降到 1MB 级别；设置齿轮改成与交换箭头同尺寸、同圆形玻璃风格，两者加字号滑块同一时机出现
-- 1.4.1 (6)：字号条、交换箭头、右上角设置齿轮改为同一时机出现（点时间/表盘呼出，停手 5 秒一起淡出）；滑块与箭头常驻占位，所以出现时不推挤时间、不遮挡任何文字；箭头图标重绘成圆头双箭头并加大，托一枚圆形玻璃底
-- 1.4.0 (5)：字号改为点时间就地调节（5 秒自动收起、即时生效）并移出设置面板；平板侧拉面板宽度钉死不再被内容撑宽；横屏补上交换箭头；设置页加字号入口提示
-- 1.3.0 (4)：字号滑块全程有效（压窄字宽而非等比缩小）；亮度「跟随系统」改为独立开关并即时生效；平板上设置改为右侧滑入面板；竖屏上下排布 + 表盘/时间交换箭头
-- 1.2.0 (3)：设置页重构 + 右上角菜单；沉浸全屏；日间配色修复；平板重排；亮度/自动夜间/防烧屏；固定签名
+| 版本 | 变更 |
+| --- | --- |
+| 1.5.0 (10) | 界面语言扩到 68 种，跟随系统语言，Android 13+ 可单独指定 |
+| 1.4.4 (9) | 界面语言随系统切换；日期改用系统 FULL 格式并单行居中 |
+| 1.4.3 (8) | 日期语言与写法跟随系统，过长等比缩小不换行 |
+| 1.4.2 (7) | 出 release 包（R8 + 资源收缩 + 去 material），体积降到 1MB 级；设置齿轮与交换箭头统一为圆形玻璃片 |
+| 1.4.1 (6) | 字号条、交换箭头、设置齿轮同一时机出现/收起，出现时不推挤、不遮字 |
+| 1.4.0 (5) | 字号改为点时间就地调节；侧拉面板宽度钉死；横屏补交换箭头 |
+| 1.3.0 (4) | 字号全程有效（压窄字宽）；亮度跟随改独立开关；平板侧拉面板；竖屏交换箭头 |
+| 1.2.0 (3) | 设置收进右上角菜单；沉浸全屏；日间配色修复；平板重排；固定签名 |
 
 ## License
 

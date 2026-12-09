@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Clock — 常亮时钟">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0F14"/>
+      <stop offset="0.55" stop-color="#101A26"/>
+      <stop offset="1" stop-color="#0B0F14"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4C8DFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#4C8DFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="28" fill="url(#bg)"/>
+  <circle cx="880" cy="150" r="230" fill="url(#glow)"/>
+
+  <!-- 表盘刻度 -->
+  <g stroke="#2E4A6B" stroke-width="3" stroke-linecap="round">
+    <line x1="880" y1="76" x2="880" y2="96"/>
+    <line x1="880" y1="204" x2="880" y2="224"/>
+    <line x1="806" y1="150" x2="826" y2="150"/>
+    <line x1="934" y1="150" x2="954" y2="150"/>
+    <line x1="828" y1="98" x2="842" y2="112"/>
+    <line x1="918" y1="188" x2="932" y2="202"/>
+    <line x1="932" y1="98" x2="918" y2="112"/>
+    <line x1="842" y1="188" x2="828" y2="202"/>
+  </g>
+  <circle cx="880" cy="150" r="86" fill="none" stroke="#1C3550" stroke-width="2"/>
+  <g stroke="#7FB2FF" stroke-width="6" stroke-linecap="round">
+    <line x1="880" y1="150" x2="880" y2="102"/>
+    <line x1="880" y1="150" x2="922" y2="172"/>
+  </g>
+  <circle cx="880" cy="150" r="7" fill="#7FB2FF"/>
+
+  <text x="88" y="132" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="64" font-weight="700" fill="#F2F6FF">Clock</text>
+  <text x="88" y="186" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="30" fill="#9DB4CF">常亮时钟 · 68 种语言 · 平板适配</text>
+  <text x="88" y="238" font-family="'Menlo','Consolas',monospace" font-size="26" fill="#4C8DFF">23:58:07</text>
+</svg>
