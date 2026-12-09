@@ -77,7 +77,34 @@
                 android:gravity="center"
                 android:textColor="#FF9A9A9A"
                 android:textSize="26sp" />
-        </LinearLayout>
+            <LinearLayout
+                android:id="@+id/fontPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="14dp"
+                android:visibility="gone">
+
+                <SeekBar
+                    android:id="@+id/seekFontInline"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:max="96" />
+
+                <TextView
+                    android:id="@+id/tvFontInlineValue"
+                    android:layout_width="64dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:textColor="#FF9A9A9A"
+                    android:textSize="13sp" />
+            </LinearLayout>
+                </LinearLayout>
     </LinearLayout>
 
     <ImageButton

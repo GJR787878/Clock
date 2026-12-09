@@ -15,6 +15,7 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.SeekBar;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -23,15 +24,23 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.core.view.ViewCompat;
 
+import com.gjr.glassbutton.GlassButtonDrawable;
+
 /**
  * 主界面：全屏沉浸的时钟。
- * 所有可调项（主题 / 格式 / 字号 / 亮度 / 秒 / 防烧屏）都收在右上角菜单图标后的设置页。
- * 竖屏时表盘与数字时间上下排布，中间的交换箭头可以把两者位置对调。
+ *
+ * 竖屏时表盘与数字时间上下排布，中间的交换箭头把两者位置对调（横屏就是把左右对调）。
+ *
+ * 字号不在设置页里：点一下时间，时间下方浮出字号滑块，拖完 5 秒自动收起。
+ * 原因是 120sp 的预览文字会把平板侧拉面板的浮动窗口撑宽。
  */
 public class ClockActivity extends AppCompatActivity {
 
     /** 每 60 秒挪一次像素，减轻 OLED 长时间静止显示的残影 */
     private static final int BURN_IN_SHIFT_INTERVAL_TICKS = 60;
+
+    /** 字号条：停止操作这么久之后自动收起 */
+    private static final long FONT_PANEL_HIDE_DELAY_MS = 5000L;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
 
@@ -50,10 +59,24 @@ public class ClockActivity extends AppCompatActivity {
     private ImageButton btnMenu;
     private GlassClockFaceView clockFace;
 
-    /** 竖屏布局才有的上下互换控件，横屏为 null */
+    /** 表盘与时间的互换按钮：竖屏上下换，横屏左右换 */
     private ImageButton btnSwap;
-    /** 数字时间那一块（时间 + 上午下午 + 日期），竖屏互换时整体搬动 */
+    /** 数字时间那一块（时间 + 上午下午 + 日期 + 字号条），互换时整体搬动 */
     private View timeBlock;
+
+    /** 点时间后浮出的字号条 */
+    private View fontPanel;
+    private SeekBar seekFontInline;
+    private TextView tvFontInlineValue;
+
+    private final Runnable hideFontPanelTask = new Runnable() {
+        @Override
+        public void run() {
+            if (fontPanel != null) {
+                fontPanel.setVisibility(View.GONE);
+            }
+        }
+    };
 
     private final Runnable ticker = new Runnable() {
         @Override
@@ -88,6 +111,7 @@ public class ClockActivity extends AppCompatActivity {
         clockFace = findViewById(R.id.clockFace);
         btnSwap = findViewById(R.id.btnSwap);
         timeBlock = findViewById(R.id.timeBlock);
+        fontPanel = findViewById(R.id.fontPanel);
 
         settings = new ClockSettings(this);
 
@@ -113,10 +137,94 @@ public class ClockActivity extends AppCompatActivity {
             });
         }
 
+        wireFontPanel();
+
         rebuildFormatter();
         registerTimeReceiver();
         hideSystemBars();
     }
+
+    // ==================== 点时间调字号 ====================
+
+    private void wireFontPanel() {
+        if (fontPanel == null) {
+            return;
+        }
+        seekFontInline = fontPanel.findViewById(R.id.seekFontInline);
+        tvFontInlineValue = fontPanel.findViewById(R.id.tvFontInlineValue);
+
+        tvTime.setOnClickListener(v -> {
+            if (fontPanel.getVisibility() == View.VISIBLE) {
+                hideFontPanelNow();
+            } else {
+                showFontPanel();
+            }
+        });
+
+        if (seekFontInline == null) {
+            return;
+        }
+        seekFontInline.setMax(ClockSettings.FONT_MAX_SP - ClockSettings.FONT_MIN_SP);
+        seekFontInline.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                if (!fromUser) {
+                    return;
+                }
+                int sizeSp = ClockSettings.FONT_MIN_SP + progress;
+                // 拖动即时生效，同时写盘，下次进来还是这个字号
+                settings.setFontSize(sizeSp);
+                applyFontSize(sizeSp);
+                updateFontInlineLabel(sizeSp);
+                scheduleFontPanelHide();
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar bar) {
+                // 正在拖，别收
+                handler.removeCallbacks(hideFontPanelTask);
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar bar) {
+                scheduleFontPanelHide();
+            }
+        });
+    }
+
+    private void showFontPanel() {
+        if (fontPanel == null) {
+            return;
+        }
+        int sizeSp = settings.getFontSize();
+        if (seekFontInline != null) {
+            // 这次 setProgress 会回调 onProgressChanged(fromUser=false)，上面已忽略
+            seekFontInline.setProgress(sizeSp - ClockSettings.FONT_MIN_SP);
+        }
+        updateFontInlineLabel(sizeSp);
+        fontPanel.setVisibility(View.VISIBLE);
+        scheduleFontPanelHide();
+    }
+
+    private void hideFontPanelNow() {
+        handler.removeCallbacks(hideFontPanelTask);
+        if (fontPanel != null) {
+            fontPanel.setVisibility(View.GONE);
+        }
+    }
+
+    private void scheduleFontPanelHide() {
+        handler.removeCallbacks(hideFontPanelTask);
+        handler.postDelayed(hideFontPanelTask, FONT_PANEL_HIDE_DELAY_MS);
+    }
+
+    private void updateFontInlineLabel(int sizeSp) {
+        if (tvFontInlineValue != null) {
+            tvFontInlineValue.setText(getString(R.string.value_sp, sizeSp));
+        }
+    }
+
+    // ==================== 生命周期 ====================
 
     @Override
     protected void onResume() {
@@ -129,12 +237,14 @@ public class ClockActivity extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         stopTicker();
+        hideFontPanelNow();
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
         stopTicker();
+        hideFontPanelNow();
         if (receiverRegistered) {
             unregisterReceiver(timeReceiver);
             receiverRegistered = false;
@@ -173,11 +283,36 @@ public class ClockActivity extends AppCompatActivity {
             btnSwap.setAlpha(palette.onLight ? 0.75f : 0.55f);
         }
 
+        applyFontPanelStyle();
+
         ClockTheme.applyWindow(this, palette);
 
         rebuildFormatter();
         applyClockOrder();
         refresh();
+    }
+
+    /** 字号条也用组件库的玻璃底，和设置页的胶囊保持同一套视觉 */
+    private void applyFontPanelStyle() {
+        if (fontPanel == null) {
+            return;
+        }
+        float density = getResources().getDisplayMetrics().density;
+        GlassButtonDrawable background =
+                new GlassButtonDrawable(28f * density, 1f * density, false);
+        background.setOnLight(palette.onLight);
+        fontPanel.setBackground(background);
+
+        if (seekFontInline != null) {
+            ColorStateList accent = ColorStateList.valueOf(palette.accent);
+            seekFontInline.setProgressTintList(accent);
+            seekFontInline.setThumbTintList(accent);
+            seekFontInline.setProgressBackgroundTintList(
+                    ColorStateList.valueOf(palette.track));
+        }
+        if (tvFontInlineValue != null) {
+            tvFontInlineValue.setTextColor(palette.textSecondary);
+        }
     }
 
     /**
@@ -191,9 +326,9 @@ public class ClockActivity extends AppCompatActivity {
     }
 
     /**
-     * 竖屏上下排布时，按设置把「表盘 / 交换箭头 / 时间块」重新挂到容器里。
+     * 按设置把「表盘 / 交换箭头 / 时间块」重新挂到容器里。
      * 三个子视图的 LayoutParams（含 weight）原样带上，重排不会丢权重。
-     * 横屏布局没有交换箭头，直接跳过。
+     * 竖屏容器是 vertical、横屏是 horizontal，箭头方向跟着容器朝向走。
      */
     private void applyClockOrder() {
         if (content == null || btnSwap == null || timeBlock == null || clockFace == null) {
@@ -219,8 +354,10 @@ public class ClockActivity extends AppCompatActivity {
             content.addView(btnSwap, lpSwap);
             content.addView(timeBlock, lpTime);
         }
-        // 箭头方向跟着翻转，暗示再点一次会换回来
-        btnSwap.setRotation(timeFirst ? 180f : 0f);
+
+        // 横屏里图标先转 90°，再按是否互换翻 180°，暗示再点一次会换回来
+        float baseRotation = content.getOrientation() == LinearLayout.HORIZONTAL ? 90f : 0f;
+        btnSwap.setRotation(baseRotation + (timeFirst ? 180f : 0f));
 
         tvTime.post(() -> TimeTextFitter.applyScale(tvTime));
     }

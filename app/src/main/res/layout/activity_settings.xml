@@ -121,69 +121,6 @@
                     app:glassCornerRadius="@dimen/corner_radius" />
             </LinearLayout>
 
-            <!-- ===== 效果预览 ===== -->
-            <TextView
-                android:id="@+id/tvLabelPreview"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="@string/label_preview"
-                android:textColor="#FFCCCCCC"
-                android:textSize="14sp" />
-
-            <TextView
-                android:id="@+id/tvPreview"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:fontFeatureSettings="tnum"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:minHeight="88dp"
-                android:text="23:59:59"
-                android:textColor="#FFFFFFFF"
-                android:textSize="64sp" />
-
-            <!-- ===== 字体大小 ===== -->
-            <TextView
-                android:id="@+id/tvLabelFont"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="@string/label_font"
-                android:textColor="#FFCCCCCC"
-                android:textSize="14sp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <SeekBar
-                    android:id="@+id/seekFont"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:max="96" />
-
-                <TextView
-                    android:id="@+id/tvFontValue"
-                    android:layout_width="92dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:textColor="#FFCCCCCC"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/font_hint"
-                android:textColor="#FF8A8A8A"
-                android:textSize="12sp" />
-
             <!-- ===== 屏幕亮度：先开关「跟随系统」，再给自定义滑块 ===== -->
             <TextView
                 android:id="@+id/tvLabelBrightnessFollow"
@@ -280,6 +217,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="@string/burn_hint"
+                android:textColor="#FF8A8A8A"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvFontTip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/settings_font_tip"
                 android:textColor="#FF8A8A8A"
                 android:textSize="12sp" />
 

@@ -13,10 +13,7 @@
     <string name="format_24">24 часа</string>
     <string name="format_12">12 часов</string>
 
-    <string name="label_preview">Предпросмотр</string>
 
-    <string name="label_font">Размер шрифта</string>
-    <string name="font_hint">Ползунок задаёт размер напрямую; если не хватает ширины, знаки сжимаются, а размер продолжает расти</string>
 
     <string name="label_brightness_follow">Яркость как в системе</string>
     <string name="label_brightness_custom">Своя яркость</string>
@@ -35,4 +32,5 @@
 
     <string name="value_sp">%1$d sp</string>
     <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Размер шрифта: нажмите на время на главном экране и потяните — через 5 секунд скроется</string>
 </resources>

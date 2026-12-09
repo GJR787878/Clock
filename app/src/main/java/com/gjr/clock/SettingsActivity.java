@@ -22,7 +22,8 @@ import java.util.List;
  * 平板（smallestScreenWidthDp >= 600）：同一个页面走浮动窗口主题，变成从右侧滑入的面板，
  * 主界面时钟留在后面并压暗，点面板外侧即可关闭——即「侧拉菜单」。
  *
- * 全部选项即时写入 SharedPreferences，主界面 onResume 重读后整体应用。
+ * 这里只放不会改变自身宽度的选项。字号（含预览）已经搬到主界面：点时间就地弹滑块，
+ * 因为 120sp 的预览文字会把浮动窗口撑宽。
  */
 public class SettingsActivity extends AppCompatActivity {
 
@@ -33,12 +34,9 @@ public class SettingsActivity extends AppCompatActivity {
 
     private TextView tvTitle;
     private TextView tvSubtitle;
-    private TextView tvPreview;
-    private TextView tvFontValue;
     private TextView tvBrightValue;
     private final List<TextView> secondaryTexts = new ArrayList<>();
 
-    private SeekBar seekFont;
     private SeekBar seekBright;
 
     private GlassCapsuleButton btnThemeAuto;
@@ -53,6 +51,9 @@ public class SettingsActivity extends AppCompatActivity {
     /** 亮度是否跟随系统（对应界面上那枚开关，关掉后才用滑块的自定义亮度） */
     private boolean followSystemBrightness;
 
+    /** 平板上面板的固定像素宽度；0 表示不是平板、不走面板形态 */
+    private int panelWidthPx;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -62,6 +63,12 @@ public class SettingsActivity extends AppCompatActivity {
         palette = ClockPalette.of(settings.resolveNight());
 
         setContentView(R.layout.activity_settings);
+
+        // 内容加进来之后再钉一次宽度：浮动窗口默认按内容包裹，
+        // 不重复设置的话窗口会跟着内容变宽（之前字号预览就是这么把面板撑开的）
+        if (panelWidthPx > 0) {
+            getWindow().setLayout(panelWidthPx, WindowManager.LayoutParams.MATCH_PARENT);
+        }
 
         bindViews();
         applyPalette();
@@ -74,21 +81,21 @@ public class SettingsActivity extends AppCompatActivity {
 
     /**
      * 平板把本页变成右侧滑入面板：宽度固定不超过 400dp、高满屏、后面压暗。
-     * 这些都是窗口级属性，必须先于 setContentView 设置才生效。
+     * 这些是窗口级属性，必须先于 setContentView 设置。
      */
     private void configureWindow() {
         if (!getResources().getBoolean(R.bool.is_tablet)) {
             return;
         }
+        panelWidthPx = Math.min(
+                Math.round(getResources().getDisplayMetrics().widthPixels * 0.42f), dp(400));
+
         Window window = getWindow();
         window.setGravity(Gravity.END);
         window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
 
-        int panelWidth = Math.min(
-                Math.round(getResources().getDisplayMetrics().widthPixels * 0.42f), dp(400));
-
         WindowManager.LayoutParams params = window.getAttributes();
-        params.width = panelWidth;
+        params.width = panelWidthPx;
         params.height = WindowManager.LayoutParams.MATCH_PARENT;
         params.dimAmount = 0.55f;
         window.setAttributes(params);
@@ -104,23 +111,18 @@ public class SettingsActivity extends AppCompatActivity {
     private void bindViews() {
         tvTitle = findViewById(R.id.tvTitle);
         tvSubtitle = findViewById(R.id.tvSubtitle);
-        tvPreview = findViewById(R.id.tvPreview);
-        tvFontValue = findViewById(R.id.tvFontValue);
         tvBrightValue = findViewById(R.id.tvBrightValue);
 
         secondaryTexts.add(tvSubtitle);
         secondaryTexts.add(findViewById(R.id.tvLabelTheme));
         secondaryTexts.add(findViewById(R.id.tvLabelFormat));
-        secondaryTexts.add(findViewById(R.id.tvLabelPreview));
-        secondaryTexts.add(findViewById(R.id.tvLabelFont));
         secondaryTexts.add(findViewById(R.id.tvLabelBrightnessFollow));
         secondaryTexts.add(findViewById(R.id.tvLabelBrightnessCustom));
         secondaryTexts.add(findViewById(R.id.tvLabelSeconds));
         secondaryTexts.add(findViewById(R.id.tvLabelBurn));
-        secondaryTexts.add(tvFontValue);
+        secondaryTexts.add(findViewById(R.id.tvFontTip));
         secondaryTexts.add(tvBrightValue);
 
-        seekFont = findViewById(R.id.seekFont);
         seekBright = findViewById(R.id.seekBright);
 
         btnThemeAuto = findViewById(R.id.btnThemeAuto);
@@ -144,17 +146,11 @@ public class SettingsActivity extends AppCompatActivity {
         capsules.add(btnBack);
 
         findViewById(R.id.root).setBackgroundColor(palette.background);
-
-        // 预览字号同样按「压窄不缩字号」的规则渲染，否则设置页看到的和主界面不一致
-        tvPreview.addOnLayoutChangeListener(
-                (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
-                        TimeTextFitter.applyScale(tvPreview));
     }
 
     /** 页面内所有颜色都跟着当前主题走（夜间纯黑底，与主界面一致） */
     private void applyPalette() {
         tvTitle.setTextColor(palette.textPrimary);
-        tvPreview.setTextColor(palette.textPrimary);
         for (TextView tv : secondaryTexts) {
             tv.setTextColor(palette.textSecondary);
         }
@@ -164,20 +160,14 @@ public class SettingsActivity extends AppCompatActivity {
         }
 
         ColorStateList accent = ColorStateList.valueOf(palette.accent);
-        ColorStateList track = ColorStateList.valueOf(palette.track);
-        for (SeekBar bar : new SeekBar[]{seekFont, seekBright}) {
-            bar.setProgressTintList(accent);
-            bar.setThumbTintList(accent);
-            bar.setProgressBackgroundTintList(track);
-        }
+        seekBright.setProgressTintList(accent);
+        seekBright.setThumbTintList(accent);
+        seekBright.setProgressBackgroundTintList(ColorStateList.valueOf(palette.track));
 
         ClockTheme.applyWindow(this, palette);
     }
 
     private void loadConfig() {
-        seekFont.setMax(ClockSettings.FONT_MAX_SP - ClockSettings.FONT_MIN_SP);
-        seekFont.setProgress(settings.getFontSize() - ClockSettings.FONT_MIN_SP);
-
         followSystemBrightness = settings.isFollowSystemBrightness();
         seekBright.setMax(ClockSettings.BRIGHTNESS_MAX - ClockSettings.BRIGHTNESS_MIN);
         seekBright.setProgress(settings.getBrightnessPercent() - ClockSettings.BRIGHTNESS_MIN);
@@ -186,9 +176,7 @@ public class SettingsActivity extends AppCompatActivity {
         updateFormatSelection();
         updateSecondsRow();
         updateBurnRow();
-        updateFontUi(settings.getFontSize());
         updateBrightnessUi();
-        updatePreview();
     }
 
     private void wireListeners() {
@@ -199,18 +187,6 @@ public class SettingsActivity extends AppCompatActivity {
         btnFormat24.setOnClickListener(v -> changeFormat(true));
         btnFormat12.setOnClickListener(v -> changeFormat(false));
 
-        seekFont.setOnSeekBarChangeListener(new SimpleSeekListener() {
-            @Override
-            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
-                updateFontUi(ClockSettings.FONT_MIN_SP + progress);
-            }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar bar) {
-                settings.setFontSize(ClockSettings.FONT_MIN_SP + bar.getProgress());
-            }
-        });
-
         btnFollowBright.setOnClickListener(v -> {
             followSystemBrightness = !followSystemBrightness;
             settings.setFollowSystemBrightness(followSystemBrightness);
@@ -219,7 +195,7 @@ public class SettingsActivity extends AppCompatActivity {
             applyBrightness();
         });
 
-        seekBright.setOnSeekBarChangeListener(new SimpleSeekListener() {
+        seekBright.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
                 if (fromUser) {
@@ -230,6 +206,14 @@ public class SettingsActivity extends AppCompatActivity {
                     // 拖动过程中即时生效，边拖边看
                     applyBrightness();
                 }
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar bar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar bar) {
             }
         });
 
@@ -263,7 +247,6 @@ public class SettingsActivity extends AppCompatActivity {
         }
         settings.set24Hour(is24Hour);
         updateFormatSelection();
-        updatePreview();
     }
 
     private void updateThemeSelection() {
@@ -291,11 +274,6 @@ public class SettingsActivity extends AppCompatActivity {
         btnBurn.setText(on ? R.string.toggle_on : R.string.toggle_off);
     }
 
-    private void updateFontUi(int sizeSp) {
-        tvFontValue.setText(getString(R.string.value_sp, sizeSp));
-        TimeTextFitter.apply(tvPreview, sizeSp);
-    }
-
     private void updateBrightnessUi() {
         btnFollowBright.setGlassSelected(followSystemBrightness);
         btnFollowBright.setText(followSystemBrightness ? R.string.toggle_on : R.string.toggle_off);
@@ -313,38 +291,17 @@ public class SettingsActivity extends AppCompatActivity {
                 ClockSettings.BRIGHTNESS_MIN + seekBright.getProgress()));
     }
 
-    private void updatePreview() {
-        // 固定用最宽的一行做预览：秒数最多、字宽最大，能反映最拥挤的情况
-        tvPreview.setText("23:59:59");
-        TimeTextFitter.applyScale(tvPreview);
-    }
-
     /** 把亮度应用到本页窗口：拖动滑块时即时可见 */
     private void applyBrightness() {
         WindowManager.LayoutParams params = getWindow().getAttributes();
         params.screenBrightness = followSystemBrightness
                 ? WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
-                : Math.max(0.1f, Math.min(1f,
-                settings.getBrightnessPercent() / 100f));
+                : Math.max(0.1f, Math.min(1f, settings.getBrightnessPercent() / 100f));
         getWindow().setAttributes(params);
-    }
 
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-        // 字号是松手才写的，拖到一半直接退出的兜底；亮度已经在拖动时实时写入
-        settings.setFontSize(ClockSettings.FONT_MIN_SP + seekFont.getProgress());
-    }
-
-    /** 只实现需要的回调，避免每处都写三个空方法 */
-    private abstract static class SimpleSeekListener implements SeekBar.OnSeekBarChangeListener {
-        @Override
-        public void onStartTrackingTouch(SeekBar seekBar) {
-        }
-
-        @Override
-        public void onStopTrackingTouch(SeekBar seekBar) {
+        // setAttributes 会把宽度一并带过去，平板上再钉一次，防止被内容带宽
+        if (panelWidthPx > 0) {
+            getWindow().setLayout(panelWidthPx, WindowManager.LayoutParams.MATCH_PARENT);
         }
     }
 }

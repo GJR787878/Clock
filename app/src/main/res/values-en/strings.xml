@@ -13,10 +13,7 @@
     <string name="format_24">24-hour</string>
     <string name="format_12">12-hour</string>
 
-    <string name="label_preview">Preview</string>
 
-    <string name="label_font">Font size</string>
-    <string name="font_hint">The slider sets the size directly; when it no longer fits, glyphs are condensed horizontally instead of shrinking</string>
 
     <string name="label_brightness_follow">Follow system brightness</string>
     <string name="label_brightness_custom">Custom brightness</string>
@@ -35,4 +32,5 @@
 
     <string name="value_sp">%1$d sp</string>
     <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Font size: tap the time on the main screen and drag; it hides after 5 seconds</string>
 </resources>

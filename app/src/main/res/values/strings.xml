@@ -13,10 +13,7 @@
     <string name="format_24">24 小时</string>
     <string name="format_12">12 小时</string>
 
-    <string name="label_preview">效果预览</string>
 
-    <string name="label_font">字体大小</string>
-    <string name="font_hint">滑块直接设定字号；宽度放不下时自动压窄字宽，字号继续变大</string>
 
     <string name="label_brightness_follow">跟随系统亮度</string>
     <string name="label_brightness_custom">自定义亮度</string>
@@ -35,4 +32,5 @@
 
     <string name="value_sp">%1$d sp</string>
     <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">字号：点主界面的时间即可调节，拖完 5 秒自动收起</string>
 </resources>
