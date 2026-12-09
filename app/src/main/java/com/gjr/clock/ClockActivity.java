@@ -29,18 +29,19 @@ import com.gjr.glassbutton.GlassButtonDrawable;
 /**
  * 主界面：全屏沉浸的时钟。
  *
- * 竖屏时表盘与数字时间上下排布，中间的交换箭头把两者位置对调（横屏就是把左右对调）。
+ * 平时屏幕上只有表盘和时间。点一下时间（或表盘），时间下方浮出「字号滑块」、
+ * 表盘与时间之间浮出「交换箭头」，停手 5 秒后一起淡出。
  *
- * 字号不在设置页里：点一下时间，时间下方浮出字号滑块，拖完 5 秒自动收起。
- * 原因是 120sp 的预览文字会把平板侧拉面板的浮动窗口撑宽。
+ * 这两个控件常驻布局、只切换 VISIBLE/INVISIBLE —— INVISIBLE 仍然占位，
+ * 所以出现和消失都不会推挤表盘与时间，也不会盖住任何文字。
  */
 public class ClockActivity extends AppCompatActivity {
 
     /** 每 60 秒挪一次像素，减轻 OLED 长时间静止显示的残影 */
     private static final int BURN_IN_SHIFT_INTERVAL_TICKS = 60;
 
-    /** 字号条：停止操作这么久之后自动收起 */
-    private static final long FONT_PANEL_HIDE_DELAY_MS = 5000L;
+    /** 临时控件：停止操作这么久之后自动收起 */
+    private static final long CONTROLS_HIDE_DELAY_MS = 5000L;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
 
@@ -59,22 +60,25 @@ public class ClockActivity extends AppCompatActivity {
     private ImageButton btnMenu;
     private GlassClockFaceView clockFace;
 
-    /** 表盘与时间的互换按钮：竖屏上下换，横屏左右换 */
+    /** 表盘与时间的互换按钮：竖屏上下换，横屏左右换；平时隐藏 */
     private ImageButton btnSwap;
     /** 数字时间那一块（时间 + 上午下午 + 日期 + 字号条），互换时整体搬动 */
     private View timeBlock;
 
-    /** 点时间后浮出的字号条 */
+    /** 时间下方的字号条，平时隐藏 */
     private View fontPanel;
     private SeekBar seekFontInline;
     private TextView tvFontInlineValue;
 
-    private final Runnable hideFontPanelTask = new Runnable() {
+    /** 设置按钮的常态透明度（日间稍高、夜间稍低），呼出/收起都以它为目标值 */
+    private float menuBaseAlpha = 0.8f;
+
+    private boolean controlsVisible;
+
+    private final Runnable hideControlsTask = new Runnable() {
         @Override
         public void run() {
-            if (fontPanel != null) {
-                fontPanel.setVisibility(View.GONE);
-            }
+            animateHideControls();
         }
     };
 
@@ -134,7 +138,15 @@ public class ClockActivity extends AppCompatActivity {
             btnSwap.setOnClickListener(v -> {
                 settings.setTimeFirst(!settings.isTimeFirst());
                 applyClockOrder();
+                // 换完继续显示，重置 5 秒倒计时，方便连着调
+                showControls();
             });
+        }
+
+        // 点时间或表盘都能呼出这组临时控件
+        tvTime.setOnClickListener(v -> toggleControls());
+        if (clockFace != null) {
+            clockFace.setOnClickListener(v -> toggleControls());
         }
 
         wireFontPanel();
@@ -144,7 +156,7 @@ public class ClockActivity extends AppCompatActivity {
         hideSystemBars();
     }
 
-    // ==================== 点时间调字号 ====================
+    // ==================== 临时控件：字号条 + 交换箭头 ====================
 
     private void wireFontPanel() {
         if (fontPanel == null) {
@@ -152,14 +164,6 @@ public class ClockActivity extends AppCompatActivity {
         }
         seekFontInline = fontPanel.findViewById(R.id.seekFontInline);
         tvFontInlineValue = fontPanel.findViewById(R.id.tvFontInlineValue);
-
-        tvTime.setOnClickListener(v -> {
-            if (fontPanel.getVisibility() == View.VISIBLE) {
-                hideFontPanelNow();
-            } else {
-                showFontPanel();
-            }
-        });
 
         if (seekFontInline == null) {
             return;
@@ -176,46 +180,121 @@ public class ClockActivity extends AppCompatActivity {
                 settings.setFontSize(sizeSp);
                 applyFontSize(sizeSp);
                 updateFontInlineLabel(sizeSp);
-                scheduleFontPanelHide();
+                scheduleControlsHide();
             }
 
             @Override
             public void onStartTrackingTouch(SeekBar bar) {
                 // 正在拖，别收
-                handler.removeCallbacks(hideFontPanelTask);
+                handler.removeCallbacks(hideControlsTask);
             }
 
             @Override
             public void onStopTrackingTouch(SeekBar bar) {
-                scheduleFontPanelHide();
+                scheduleControlsHide();
             }
         });
     }
 
-    private void showFontPanel() {
-        if (fontPanel == null) {
-            return;
+    private void toggleControls() {
+        if (controlsVisible) {
+            animateHideControls();
+        } else {
+            showControls();
         }
+    }
+
+    private void showControls() {
         int sizeSp = settings.getFontSize();
         if (seekFontInline != null) {
             // 这次 setProgress 会回调 onProgressChanged(fromUser=false)，上面已忽略
             seekFontInline.setProgress(sizeSp - ClockSettings.FONT_MIN_SP);
         }
         updateFontInlineLabel(sizeSp);
-        fontPanel.setVisibility(View.VISIBLE);
-        scheduleFontPanelHide();
+
+        controlsVisible = true;
+
+        fadeIn(fontPanel, 180, 1f);
+        // 设置齿轮和滑块、箭头同一时机出现，平时屏幕上干净得只剩时间
+        fadeIn(btnMenu, 160, menuBaseAlpha);
+        if (btnSwap != null) {
+            // 箭头带一点放大进来，比纯淡入更有指示性
+            btnSwap.animate().cancel();
+            btnSwap.setAlpha(0f);
+            btnSwap.setScaleX(0.72f);
+            btnSwap.setScaleY(0.72f);
+            btnSwap.setVisibility(View.VISIBLE);
+            btnSwap.animate()
+                    .alpha(1f)
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(200)
+                    .start();
+        }
+
+        scheduleControlsHide();
     }
 
-    private void hideFontPanelNow() {
-        handler.removeCallbacks(hideFontPanelTask);
-        if (fontPanel != null) {
-            fontPanel.setVisibility(View.GONE);
+    private void fadeIn(View view, int duration, float targetAlpha) {
+        if (view == null) {
+            return;
+        }
+        view.animate().cancel();
+        view.setAlpha(0f);
+        view.setVisibility(View.VISIBLE);
+        view.animate().alpha(targetAlpha).setDuration(duration).start();
+    }
+
+    /** 淡出后切成 INVISIBLE：仍占位，不会因为消失而让时间跳一下 */
+    private void animateHideControls() {
+        handler.removeCallbacks(hideControlsTask);
+        if (!controlsVisible) {
+            return;
+        }
+        controlsVisible = false;
+
+        fadeOut(fontPanel, 140);
+        fadeOut(btnSwap, 140);
+        fadeOut(btnMenu, 140);
+    }
+
+    private void fadeOut(final View view, int duration) {
+        if (view == null) {
+            return;
+        }
+        view.animate().cancel();
+        view.animate()
+                .alpha(0f)
+                .setDuration(duration)
+                .withEndAction(() -> {
+                    view.setVisibility(View.INVISIBLE);
+                    view.setAlpha(1f);
+                })
+                .start();
+    }
+
+    private void hideControlsNow() {
+        handler.removeCallbacks(hideControlsTask);
+        controlsVisible = false;
+        View[] views = new View[]{fontPanel, btnSwap, btnMenu};
+        for (View view : views) {
+            if (view == null) {
+                continue;
+            }
+            view.animate().cancel();
+            view.setAlpha(1f);
+            view.setScaleX(1f);
+            view.setScaleY(1f);
+            view.setVisibility(View.INVISIBLE);
+        }
+        if (btnMenu != null) {
+            btnMenu.setAlpha(menuBaseAlpha);
         }
     }
 
-    private void scheduleFontPanelHide() {
-        handler.removeCallbacks(hideFontPanelTask);
-        handler.postDelayed(hideFontPanelTask, FONT_PANEL_HIDE_DELAY_MS);
+    private void scheduleControlsHide() {
+        handler.removeCallbacks(hideControlsTask);
+        handler.postDelayed(hideControlsTask, CONTROLS_HIDE_DELAY_MS);
     }
 
     private void updateFontInlineLabel(int sizeSp) {
@@ -237,14 +316,14 @@ public class ClockActivity extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         stopTicker();
-        hideFontPanelNow();
+        hideControlsNow();
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
         stopTicker();
-        hideFontPanelNow();
+        hideControlsNow();
         if (receiverRegistered) {
             unregisterReceiver(timeReceiver);
             receiverRegistered = false;
@@ -276,14 +355,18 @@ public class ClockActivity extends AppCompatActivity {
         applyFontSize(settings.getFontSize());
         applyBrightness();
 
+        menuBaseAlpha = palette.onLight ? 0.85f : 0.75f;
         btnMenu.setImageTintList(ColorStateList.valueOf(palette.textSecondary));
-        btnMenu.setAlpha(palette.onLight ? 0.85f : 0.75f);
+        btnMenu.animate().cancel();
+        btnMenu.setAlpha(menuBaseAlpha);
+        if (!controlsVisible) {
+            btnMenu.setVisibility(View.INVISIBLE);
+        }
         if (btnSwap != null) {
             btnSwap.setImageTintList(ColorStateList.valueOf(palette.textSecondary));
-            btnSwap.setAlpha(palette.onLight ? 0.75f : 0.55f);
         }
 
-        applyFontPanelStyle();
+        applyGlassStyles();
 
         ClockTheme.applyWindow(this, palette);
 
@@ -292,16 +375,23 @@ public class ClockActivity extends AppCompatActivity {
         refresh();
     }
 
-    /** 字号条也用组件库的玻璃底，和设置页的胶囊保持同一套视觉 */
-    private void applyFontPanelStyle() {
-        if (fontPanel == null) {
-            return;
-        }
+    /** 字号条与交换箭头都用组件库的玻璃底，和设置页的胶囊保持同一套视觉 */
+    private void applyGlassStyles() {
         float density = getResources().getDisplayMetrics().density;
-        GlassButtonDrawable background =
-                new GlassButtonDrawable(28f * density, 1f * density, false);
-        background.setOnLight(palette.onLight);
-        fontPanel.setBackground(background);
+
+        if (fontPanel != null) {
+            GlassButtonDrawable background =
+                    new GlassButtonDrawable(28f * density, 1f * density, false);
+            background.setOnLight(palette.onLight);
+            fontPanel.setBackground(background);
+        }
+
+        if (btnSwap != null) {
+            // 圆形玻璃片托着箭头。半径用真实宽度的一半，玻璃高光才不会被超大圆角挤没
+            btnSwap.setPadding(0, 0, 0, 0);
+            applySwapCircle(0f);
+            btnSwap.post(() -> applySwapCircle(btnSwap.getMeasuredWidth() / 2f));
+        }
 
         if (seekFontInline != null) {
             ColorStateList accent = ColorStateList.valueOf(palette.accent);
@@ -313,6 +403,15 @@ public class ClockActivity extends AppCompatActivity {
         if (tvFontInlineValue != null) {
             tvFontInlineValue.setTextColor(palette.textSecondary);
         }
+    }
+
+    /** 给交换箭头贴一枚圆形玻璃底；宽度还没测量出来时先用一个足够大的圆角兜底 */
+    private void applySwapCircle(float radiusPx) {
+        float density = getResources().getDisplayMetrics().density;
+        float radius = radiusPx > 0f ? radiusPx : 999f * density;
+        GlassButtonDrawable circle = new GlassButtonDrawable(radius, 1f * density, false);
+        circle.setOnLight(palette.onLight);
+        btnSwap.setBackground(circle);
     }
 
     /**

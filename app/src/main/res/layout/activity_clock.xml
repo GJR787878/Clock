@@ -30,16 +30,16 @@
         <!-- 交换箭头：表盘与时间上下互换 -->
         <ImageButton
             android:id="@+id/btnSwap"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="4dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/swap_desc"
-            android:padding="12dp"
             android:scaleType="centerInside"
-            android:src="@drawable/ic_swap_vert" />
+            android:src="@drawable/ic_swap_vert"
+            android:visibility="invisible" />
 
         <LinearLayout
             android:id="@+id/timeBlock"
@@ -88,7 +88,7 @@
                 android:orientation="horizontal"
                 android:paddingStart="18dp"
                 android:paddingEnd="14dp"
-                android:visibility="gone">
+                android:visibility="invisible">
 
                 <SeekBar
                     android:id="@+id/seekFontInline"
@@ -120,5 +120,6 @@
         android:contentDescription="@string/menu_desc"
         android:padding="11dp"
         android:scaleType="centerInside"
-        android:src="@drawable/ic_menu_settings" />
+        android:src="@drawable/ic_menu_settings"
+        android:visibility="invisible" />
 </FrameLayout>
