@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  主界面（平板，smallestScreenWidthDp >= 600，横竖屏共用）：
-  左右重排而不是拉伸——表盘在左、数字时钟在右，无滚动，一屏放下。
-  横屏平板同样命中本目录（sw600dp 限定符优先级高于 land），所以不加 layout-sw600dp-land 也能正确重排。
+  主界面（平板横屏，sw600dp 且横屏）：左右重排而不是拉伸——表盘在左、数字时钟在右。
+  平板竖屏命中 layout-sw600dp-port（上下排布 + 交换箭头），两者靠 orientation 区分。
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"
@@ -17,9 +16,9 @@
         android:layout_height="match_parent"
         android:orientation="horizontal"
         android:paddingStart="@dimen/page_padding_h"
-        android:paddingTop="48dp"
+        android:paddingTop="40dp"
         android:paddingEnd="@dimen/page_padding_h"
-        android:paddingBottom="40dp">
+        android:paddingBottom="36dp">
 
         <com.gjr.clock.GlassClockFaceView
             android:id="@+id/clockFace"
@@ -28,6 +27,7 @@
             android:layout_weight="1" />
 
         <LinearLayout
+            android:id="@+id/timeBlock"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_marginStart="40dp"
@@ -72,8 +72,8 @@
         android:layout_width="52dp"
         android:layout_height="52dp"
         android:layout_gravity="top|end"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/menu_desc"
         android:padding="12dp"

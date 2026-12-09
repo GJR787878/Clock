@@ -16,10 +16,12 @@
     <string name="label_preview">效果预览</string>
 
     <string name="label_font">字体大小</string>
-    <string name="font_hint">滑块是目标字号上限；宽度放不下时会自动缩小</string>
+    <string name="font_hint">滑块直接设定字号；宽度放不下时自动压窄字宽，字号继续变大</string>
 
-    <string name="label_brightness">屏幕亮度</string>
+    <string name="label_brightness_follow">跟随系统亮度</string>
+    <string name="label_brightness_custom">自定义亮度</string>
     <string name="brightness_follow">跟随系统</string>
+    <string name="brightness_hint">关掉跟随后拖动滑块即可调节，边拖边生效</string>
 
     <string name="label_seconds">显示秒</string>
     <string name="label_burn">防烧屏位移</string>
@@ -29,6 +31,7 @@
     <string name="toggle_off">关</string>
     <string name="back">返回</string>
     <string name="menu_desc">打开设置</string>
+    <string name="swap_desc">交换表盘与时间的位置</string>
 
     <string name="value_sp">%1$d sp</string>
     <string name="value_percent">%1$d%%</string>

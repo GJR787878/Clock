@@ -16,10 +16,12 @@
     <string name="label_preview">Preview</string>
 
     <string name="label_font">Font size</string>
-    <string name="font_hint">The slider sets the target size; it shrinks automatically when it no longer fits</string>
+    <string name="font_hint">The slider sets the size directly; when it no longer fits, glyphs are condensed horizontally instead of shrinking</string>
 
-    <string name="label_brightness">Screen brightness</string>
+    <string name="label_brightness_follow">Follow system brightness</string>
+    <string name="label_brightness_custom">Custom brightness</string>
     <string name="brightness_follow">Follow system</string>
+    <string name="brightness_hint">Turn following off, then drag the slider — it applies as you drag</string>
 
     <string name="label_seconds">Show seconds</string>
     <string name="label_burn">Burn-in protection</string>
@@ -29,6 +31,7 @@
     <string name="toggle_off">Off</string>
     <string name="back">Back</string>
     <string name="menu_desc">Open settings</string>
+    <string name="swap_desc">Swap clock and time</string>
 
     <string name="value_sp">%1$d sp</string>
     <string name="value_percent">%1$d%%</string>

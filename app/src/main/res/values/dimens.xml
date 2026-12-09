@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 页面左右留白：手机 24dp；values-sw600dp 里覆盖为更大值，等效内容宽度上限 -->
+    <!-- 主界面左右留白：手机 24dp；values-sw600dp 里覆盖为更大值，等效内容宽度上限 -->
     <dimen name="page_padding_h">24dp</dimen>
+    <!-- 设置页左右留白：手机整页与平板侧拉面板共用，平板下不能跟着 page_padding_h 一起放大 -->
+    <dimen name="settings_padding_h">24dp</dimen>
     <!-- 圆角统一 28dp（组件库默认值，项目内不混用 24dp） -->
     <dimen name="corner_radius">28dp</dimen>
 </resources>

@@ -11,8 +11,10 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,11 +22,11 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.core.view.ViewCompat;
-import androidx.core.widget.TextViewCompat;
 
 /**
  * 主界面：全屏沉浸的时钟。
  * 所有可调项（主题 / 格式 / 字号 / 亮度 / 秒 / 防烧屏）都收在右上角菜单图标后的设置页。
+ * 竖屏时表盘与数字时间上下排布，中间的交换箭头可以把两者位置对调。
  */
 public class ClockActivity extends AppCompatActivity {
 
@@ -41,12 +43,17 @@ public class ClockActivity extends AppCompatActivity {
     private boolean receiverRegistered;
 
     private View root;
-    private View content;
+    private LinearLayout content;
     private TextView tvTime;
     private TextView tvDate;
     private TextView tvAmPm;
     private ImageButton btnMenu;
     private GlassClockFaceView clockFace;
+
+    /** 竖屏布局才有的上下互换控件，横屏为 null */
+    private ImageButton btnSwap;
+    /** 数字时间那一块（时间 + 上午下午 + 日期），竖屏互换时整体搬动 */
+    private View timeBlock;
 
     private final Runnable ticker = new Runnable() {
         @Override
@@ -79,6 +86,8 @@ public class ClockActivity extends AppCompatActivity {
         tvAmPm = findViewById(R.id.tvAmPm);
         btnMenu = findViewById(R.id.btnMenu);
         clockFace = findViewById(R.id.clockFace);
+        btnSwap = findViewById(R.id.btnSwap);
+        timeBlock = findViewById(R.id.timeBlock);
 
         settings = new ClockSettings(this);
 
@@ -86,11 +95,23 @@ public class ClockActivity extends AppCompatActivity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         root.setKeepScreenOn(true);
 
-        // 等宽数字：否则秒数在 1 和 8 之间切换时，autoSize 会重算字号导致整行跳动
+        // 等宽数字：秒数在 1 和 8 之间切换时不希望整行宽度跳变
         tvTime.setFontFeatureSettings("tnum");
+
+        // 宽度变化（旋转 / 换布局 / 字号变化）都要重算横向压缩比
+        tvTime.addOnLayoutChangeListener(
+                (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
+                        TimeTextFitter.applyScale(tvTime));
 
         btnMenu.setOnClickListener(v ->
                 startActivity(new Intent(ClockActivity.this, SettingsActivity.class)));
+
+        if (btnSwap != null) {
+            btnSwap.setOnClickListener(v -> {
+                settings.setTimeFirst(!settings.isTimeFirst());
+                applyClockOrder();
+            });
+        }
 
         rebuildFormatter();
         registerTimeReceiver();
@@ -147,22 +168,61 @@ public class ClockActivity extends AppCompatActivity {
 
         btnMenu.setImageTintList(ColorStateList.valueOf(palette.textSecondary));
         btnMenu.setAlpha(palette.onLight ? 0.85f : 0.75f);
+        if (btnSwap != null) {
+            btnSwap.setImageTintList(ColorStateList.valueOf(palette.textSecondary));
+            btnSwap.setAlpha(palette.onLight ? 0.75f : 0.55f);
+        }
 
         ClockTheme.applyWindow(this, palette);
 
         rebuildFormatter();
+        applyClockOrder();
         refresh();
     }
 
     /**
-     * 滑块是「目标字号上限」，实际字号取「不超过该值」且「宽度放得下」的较大值。
-     * min 跟着 max 走（0.55 倍），否则大屏上滑块大半行程无效。
+     * 字号严格按滑块值渲染，宽度放不下时只压窄字宽（见 {@link TimeTextFitter}）。
+     * 之前的 autosize 是等比缩小，上限被屏幕宽度卡在 ~80sp，滑块后半程全是死区。
      */
-    private void applyFontSize(int maxSp) {
-        int minSp = Math.max(16, Math.round(maxSp * 0.55f));
-        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
-                tvTime, minSp, maxSp, 1, TypedValue.COMPLEX_UNIT_SP);
-        tvAmPm.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(12f, maxSp * 0.18f));
+    private void applyFontSize(int sizeSp) {
+        TimeTextFitter.apply(tvTime, sizeSp);
+        tvAmPm.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(12f, sizeSp * 0.18f));
+        tvDate.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(16f, sizeSp * 0.20f));
+    }
+
+    /**
+     * 竖屏上下排布时，按设置把「表盘 / 交换箭头 / 时间块」重新挂到容器里。
+     * 三个子视图的 LayoutParams（含 weight）原样带上，重排不会丢权重。
+     * 横屏布局没有交换箭头，直接跳过。
+     */
+    private void applyClockOrder() {
+        if (content == null || btnSwap == null || timeBlock == null || clockFace == null) {
+            return;
+        }
+        if (content.getChildCount() < 3) {
+            return;
+        }
+
+        ViewGroup.LayoutParams lpClock = clockFace.getLayoutParams();
+        ViewGroup.LayoutParams lpSwap = btnSwap.getLayoutParams();
+        ViewGroup.LayoutParams lpTime = timeBlock.getLayoutParams();
+
+        boolean timeFirst = settings.isTimeFirst();
+
+        content.removeAllViews();
+        if (timeFirst) {
+            content.addView(timeBlock, lpTime);
+            content.addView(btnSwap, lpSwap);
+            content.addView(clockFace, lpClock);
+        } else {
+            content.addView(clockFace, lpClock);
+            content.addView(btnSwap, lpSwap);
+            content.addView(timeBlock, lpTime);
+        }
+        // 箭头方向跟着翻转，暗示再点一次会换回来
+        btnSwap.setRotation(timeFirst ? 180f : 0f);
+
+        tvTime.post(() -> TimeTextFitter.applyScale(tvTime));
     }
 
     private void applyBrightness() {
@@ -200,6 +260,9 @@ public class ClockActivity extends AppCompatActivity {
         } else {
             tvAmPm.setVisibility(View.GONE);
         }
+
+        // 秒数开关或 12/24 制变了，文本宽度也变了，重新算一次压缩比
+        TimeTextFitter.applyScale(tvTime);
 
         clockFace.setTime(now);
 

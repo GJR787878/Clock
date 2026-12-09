@@ -2,4 +2,6 @@
 <resources>
     <!-- 平板：加大左右留白，等效把内容宽度收在 ~760dp 以内，避免整行被拉得过宽 -->
     <dimen name="page_padding_h">96dp</dimen>
+    <!-- 侧拉面板本身只有 400dp 宽，留白必须收窄，否则内容被挤成一条 -->
+    <dimen name="settings_padding_h">28dp</dimen>
 </resources>

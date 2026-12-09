@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 主界面（手机横屏）：表盘在左，数字时钟在右 -->
+<!-- 主界面（手机横屏）：表盘在左，数字时钟在右，不做上下互换（这里没有交换箭头） -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"
     android:layout_width="match_parent"
@@ -24,6 +24,7 @@
             android:layout_weight="1" />
 
         <LinearLayout
+            android:id="@+id/timeBlock"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_marginStart="24dp"

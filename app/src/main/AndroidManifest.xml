@@ -20,12 +20,17 @@
             </intent-filter>
         </activity>
 
+        <!--
+          设置页：手机是整页二级页，平板（sw600dp）由主题覆盖成右侧滑入的浮动面板。
+          所以这里给单独主题，而不是继承 application 的主题。
+        -->
         <activity
             android:name=".SettingsActivity"
             android:configChanges="uiMode|keyboardHidden"
             android:exported="false"
             android:label="@string/settings_title"
-            android:parentActivityName=".ClockActivity" />
+            android:parentActivityName=".ClockActivity"
+            android:theme="@style/Theme.Clock.Settings" />
     </application>
 
 </manifest>

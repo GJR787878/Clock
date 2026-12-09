@@ -16,10 +16,12 @@
     <string name="label_preview">Предпросмотр</string>
 
     <string name="label_font">Размер шрифта</string>
-    <string name="font_hint">Ползунок задаёт целевой размер; при нехватке места шрифт уменьшается автоматически</string>
+    <string name="font_hint">Ползунок задаёт размер напрямую; если не хватает ширины, знаки сжимаются, а размер продолжает расти</string>
 
-    <string name="label_brightness">Яркость экрана</string>
+    <string name="label_brightness_follow">Яркость как в системе</string>
+    <string name="label_brightness_custom">Своя яркость</string>
     <string name="brightness_follow">Как в системе</string>
+    <string name="brightness_hint">Выключите следование системе и тяните ползунок — яркость меняется сразу</string>
 
     <string name="label_seconds">Показывать секунды</string>
     <string name="label_burn">Защита от выгорания</string>
@@ -29,6 +31,7 @@
     <string name="toggle_off">Выкл</string>
     <string name="back">Назад</string>
     <string name="menu_desc">Открыть настройки</string>
+    <string name="swap_desc">Поменять местами циферблат и время</string>
 
     <string name="value_sp">%1$d sp</string>
     <string name="value_percent">%1$d%%</string>
