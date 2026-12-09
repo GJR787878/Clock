@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- de -->
+<resources>
+
+    <string name="app_name">Uhr</string>
+
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_subtitle">Änderungen werden sofort übernommen und gespeichert</string>
+
+    <string name="label_theme">Darstellung</string>
+    <string name="theme_auto">Automatisch</string>
+    <string name="theme_day">Tag</string>
+    <string name="theme_night">Nacht</string>
+
+    <string name="label_format">Zeitformat</string>
+    <string name="format_24">24 Stunden</string>
+    <string name="format_12">12 Stunden</string>
+
+    <string name="label_brightness_follow">Systemhelligkeit folgen</string>
+    <string name="label_brightness_custom">Eigene Helligkeit</string>
+    <string name="brightness_follow">System folgen</string>
+    <string name="brightness_hint">Folgen ausschalten und dann den Regler ziehen: wirkt sofort beim Ziehen</string>
+
+    <string name="label_seconds">Sekunden anzeigen</string>
+    <string name="label_burn">Einbrennschutz</string>
+    <string name="burn_hint">Verschiebt den Inhalt jede Minute um 1 bis 3 dp, um OLED-Einbrennen zu verringern</string>
+
+    <string name="toggle_on">An</string>
+    <string name="toggle_off">Aus</string>
+    <string name="back">Zurück</string>
+    <string name="menu_desc">Einstellungen öffnen</string>
+    <string name="swap_desc">Uhr und Zeit tauschen</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Schriftgröße: Tippen Sie auf dem Hauptbildschirm auf die Zeit und ziehen Sie; nach 5 Sekunden wird ausgeblendet</string>
+</resources>

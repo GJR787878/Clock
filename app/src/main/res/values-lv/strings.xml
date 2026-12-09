@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- lv -->
+<resources>
+
+    <string name="app_name">Pulkstenis</string>
+
+    <string name="settings_title">Iestatījumi</string>
+    <string name="settings_subtitle">Izmaiņas tiek piemērotas un saglabātas uzreiz</string>
+
+    <string name="label_theme">Izskats</string>
+    <string name="theme_auto">Automātiski</string>
+    <string name="theme_day">Diena</string>
+    <string name="theme_night">Nakts</string>
+
+    <string name="label_format">Laika formāts</string>
+    <string name="format_24">24 stundas</string>
+    <string name="format_12">12 stundas</string>
+
+    <string name="label_brightness_follow">Sekot sistēmas spilgtumam</string>
+    <string name="label_brightness_custom">Savs spilgtums</string>
+    <string name="brightness_follow">Sekot sistēmai</string>
+    <string name="brightness_hint">Izslēdziet sekošanu un velciet slīdni: piemēro uzreiz velkot</string>
+
+    <string name="label_seconds">Rādīt sekundes</string>
+    <string name="label_burn">Aizsardzība pret izdegšanu</string>
+    <string name="burn_hint">Katru minūti pabīda saturu par 1-3 dp, lai mazinātu OLED izdegšanu</string>
+
+    <string name="toggle_on">Ieslēgts</string>
+    <string name="toggle_off">Izslēgts</string>
+    <string name="back">Atpakaļ</string>
+    <string name="menu_desc">Atvērt iestatījumus</string>
+    <string name="swap_desc">Mainīt ciparnīcu un laiku</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Teksta izmērs: pieskarieties laikam galvenajā ekrānā un velciet; panelis paslēpjas pēc 5 sekundēm</string>
+</resources>

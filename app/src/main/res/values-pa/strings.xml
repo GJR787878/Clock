@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- pa -->
+<resources>
+
+    <string name="app_name">ਘੜੀ</string>
+
+    <string name="settings_title">ਸੈਟਿੰਗਾਂ</string>
+    <string name="settings_subtitle">ਤਬਦੀਲੀਆਂ ਤੁਰੰਤ ਲਾਗੂ ਅਤੇ ਸੰਭਾਲੀਆਂ ਜਾਂਦੀਆਂ ਹਨ</string>
+
+    <string name="label_theme">ਦਿੱਖ</string>
+    <string name="theme_auto">ਆਟੋ</string>
+    <string name="theme_day">ਦਿਨ</string>
+    <string name="theme_night">ਰਾਤ</string>
+
+    <string name="label_format">ਸਮਾਂ ਫਾਰਮੈਟ</string>
+    <string name="format_24">24 ਘੰਟੇ</string>
+    <string name="format_12">12 ਘੰਟੇ</string>
+
+    <string name="label_brightness_follow">ਸਿਸਟਮ ਦੀ ਚਮਕ ਦੀ ਪਾਲਣਾ ਕਰੋ</string>
+    <string name="label_brightness_custom">ਆਪਣੀ ਚਮਕ</string>
+    <string name="brightness_follow">ਸਿਸਟਮ ਦੀ ਪਾਲਣਾ</string>
+    <string name="brightness_hint">ਪਾਲਣਾ ਬੰਦ ਕਰੋ ਅਤੇ ਸਲਾਈਡਰ ਖਿੱਚੋ: ਖਿੱਚਦੇ ਹੀ ਲਾਗੂ ਹੁੰਦਾ ਹੈ</string>
+
+    <string name="label_seconds">ਸਕਿੰਟ ਦਿਖਾਓ</string>
+    <string name="label_burn">ਬਰਨ-ਇਨ ਸੁਰੱਖਿਆ</string>
+    <string name="burn_hint">OLED ਬਰਨ-ਇਨ ਘਟਾਉਣ ਲਈ ਹਰ ਮਿੰਟ ਸਮੱਗਰੀ ਨੂੰ 1-3 dp ਖਿਸਕਾਉਂਦਾ ਹੈ</string>
+
+    <string name="toggle_on">ਚਾਲੂ</string>
+    <string name="toggle_off">ਬੰਦ</string>
+    <string name="back">ਪਿੱਛੇ</string>
+    <string name="menu_desc">ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
+    <string name="swap_desc">ਡਾਇਲ ਅਤੇ ਸਮਾਂ ਬਦਲੋ</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">ਟੈਕਸਟ ਆਕਾਰ: ਮੁੱਖ ਸਕ੍ਰੀਨ ਤੇ ਸਮੇਂ ਨੂੰ ਟੈਪ ਕਰਕੇ ਖਿੱਚੋ; 5 ਸਕਿੰਟ ਬਾਅਦ ਪੈਨਲ ਲੁਕ ਜਾਂਦਾ ਹੈ</string>
+</resources>

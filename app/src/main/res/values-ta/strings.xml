@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ta -->
+<resources>
+
+    <string name="app_name">கடிகாரம்</string>
+
+    <string name="settings_title">அமைப்புகள்</string>
+    <string name="settings_subtitle">மாற்றங்கள் உடனே பயன்படுத்தப்பட்டு சேமிக்கப்படும்</string>
+
+    <string name="label_theme">தோற்றம்</string>
+    <string name="theme_auto">தானியங்கி</string>
+    <string name="theme_day">பகல்</string>
+    <string name="theme_night">இரவு</string>
+
+    <string name="label_format">நேர வடிவம்</string>
+    <string name="format_24">24 மணி</string>
+    <string name="format_12">12 மணி</string>
+
+    <string name="label_brightness_follow">கணினி ஒளியைப் பின்பற்று</string>
+    <string name="label_brightness_custom">தனிப்பயன் ஒளி</string>
+    <string name="brightness_follow">கணினியைப் பின்பற்று</string>
+    <string name="brightness_hint">பின்பற்றுவதை அணைத்துவிட்டு ஸ்லைடரை இழுக்கவும்: இழுக்கும்போதே பயன்படும்</string>
+
+    <string name="label_seconds">வினாடிகளைக் காட்டு</string>
+    <string name="label_burn">எரிவு பாதுகாப்பு</string>
+    <string name="burn_hint">OLED எரிவைக் குறைக்க ஒவ்வொரு நிமிடமும் உள்ளடக்கத்தை 1-3 dp நகர்த்தும்</string>
+
+    <string name="toggle_on">இயக்கு</string>
+    <string name="toggle_off">அணை</string>
+    <string name="back">பின்</string>
+    <string name="menu_desc">அமைப்புகளைத் திற</string>
+    <string name="swap_desc">முகப்பையும் நேரத்தையும் மாற்று</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">எழுத்து அளவு: முதன்மைத் திரையில் நேரத்தைத் தட்டி இழுக்கவும்; 5 வினாடிகளுக்குப் பின் பேனல் மறையும்</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- te -->
+<resources>
+
+    <string name="app_name">గడియారం</string>
+
+    <string name="settings_title">సెట్టింగ్‌లు</string>
+    <string name="settings_subtitle">మార్పులు వెంటనే వర్తించి సేవ్ అవుతాయి</string>
+
+    <string name="label_theme">రూపం</string>
+    <string name="theme_auto">ఆటో</string>
+    <string name="theme_day">పగలు</string>
+    <string name="theme_night">రాత్రి</string>
+
+    <string name="label_format">సమయ ఆకృతి</string>
+    <string name="format_24">24 గంటలు</string>
+    <string name="format_12">12 గంటలు</string>
+
+    <string name="label_brightness_follow">సిస్టమ్ ప్రకాశాన్ని అనుసరించు</string>
+    <string name="label_brightness_custom">అనుకూల ప్రకాశం</string>
+    <string name="brightness_follow">సిస్టమ్‌ను అనుసరించు</string>
+    <string name="brightness_hint">అనుసరించడం ఆపి స్లైడర్‌ను లాగండి: లాగుతూనే వర్తిస్తుంది</string>
+
+    <string name="label_seconds">సెకన్లు చూపించు</string>
+    <string name="label_burn">బర్న్-ఇన్ రక్షణ</string>
+    <string name="burn_hint">OLED బర్న్-ఇన్ తగ్గించడానికి ప్రతి నిమిషం కంటెంట్‌ను 1-3 dp జరుపుతుంది</string>
+
+    <string name="toggle_on">ఆన్</string>
+    <string name="toggle_off">ఆఫ్</string>
+    <string name="back">వెనుకకు</string>
+    <string name="menu_desc">సెట్టింగ్‌లు తెరువు</string>
+    <string name="swap_desc">డయల్ మరియు సమయాన్ని మార్చు</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">అక్షర పరిమాణం: ప్రధాన స్క్రీన్‌లో సమయాన్ని తట్టి లాగండి; 5 సెకన్ల తర్వాత ప్యానెల్ మాయమవుతుంది</string>
+</resources>

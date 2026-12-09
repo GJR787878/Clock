@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- mn -->
+<resources>
+
+    <string name="app_name">Цаг</string>
+
+    <string name="settings_title">Тохиргоо</string>
+    <string name="settings_subtitle">Өөрчлөлт шууд хэрэгжиж хадгалагдана</string>
+
+    <string name="label_theme">Харагдац</string>
+    <string name="theme_auto">Автомат</string>
+    <string name="theme_day">Өдөр</string>
+    <string name="theme_night">Шөнө</string>
+
+    <string name="label_format">Цагийн формат</string>
+    <string name="format_24">24 цаг</string>
+    <string name="format_12">12 цаг</string>
+
+    <string name="label_brightness_follow">Системийн гэрэлтүүлгийг дагах</string>
+    <string name="label_brightness_custom">Өөрийн гэрэлтүүлэг</string>
+    <string name="brightness_follow">Системийг дагах</string>
+    <string name="brightness_hint">Дагахыг унтраагаад гулсуурыг чирнэ үү: чирэх үед шууд хэрэгжинэ</string>
+
+    <string name="label_seconds">Секунд харуулах</string>
+    <string name="label_burn">Дэлгэц шатахаас хамгаалах</string>
+    <string name="burn_hint">OLED шатахаас багасгахын тулд минут тутамд агуулгыг 1-3 dp зөөнө</string>
+
+    <string name="toggle_on">Асаалттай</string>
+    <string name="toggle_off">Унтраалттай</string>
+    <string name="back">Буцах</string>
+    <string name="menu_desc">Тохиргоо нээх</string>
+    <string name="swap_desc">Цамбал болон цагийг солих</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Фонтын хэмжээ: үндсэн дэлгэц дээрх цаг дээр товшоод чирнэ үү; самбар 5 секундын дараа нуугдана</string>
+</resources>

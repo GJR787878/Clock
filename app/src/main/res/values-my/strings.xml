@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- my -->
+<resources>
+
+    <string name="app_name">နာရီ</string>
+
+    <string name="settings_title">ဆက်တင်များ</string>
+    <string name="settings_subtitle">ပြောင်းလဲမှုများကို ချက်ချင်း သက်ရောက်ပြီး သိမ်းဆည်းသည်</string>
+
+    <string name="label_theme">အသွင်အပြင်</string>
+    <string name="theme_auto">အလိုအလျောက်</string>
+    <string name="theme_day">နေ့</string>
+    <string name="theme_night">ည</string>
+
+    <string name="label_format">အချိန်ပုံစံ</string>
+    <string name="format_24">24 နာရီ</string>
+    <string name="format_12">12 နာရီ</string>
+
+    <string name="label_brightness_follow">စနစ်တောက်ပမှုကို လိုက်နာ</string>
+    <string name="label_brightness_custom">စိတ်ကြိုက်တောက်ပမှု</string>
+    <string name="brightness_follow">စနစ်ကို လိုက်နာ</string>
+    <string name="brightness_hint">လိုက်နာမှုကို ပိတ်ပြီး ဆလိုက်ဒါကို ဆွဲပါ၊ ဆွဲနေစဉ် ချက်ချင်း သက်ရောက်သည်</string>
+
+    <string name="label_seconds">စက္ကန့်များ ပြ</string>
+    <string name="label_burn">မျက်နှာပြင် လောင်ကျွမ်းမှု ကာကွယ်ရေး</string>
+    <string name="burn_hint">OLED လောင်ကျွမ်းမှု လျှော့ချရန် မိနစ်တိုင်း အကြောင်းအရာကို 1-3 dp ရွှေ့သည်</string>
+
+    <string name="toggle_on">ဖွင့်</string>
+    <string name="toggle_off">ပိတ်</string>
+    <string name="back">နောက်သို့</string>
+    <string name="menu_desc">ဆက်တင်များ ဖွင့်</string>
+    <string name="swap_desc">မျက်နှာပြင်နှင့် အချိန် လဲလှယ်</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">စာလုံးအရွယ်: ပင်မမျက်နှာပြင်ရှိ အချိန်ကို နှိပ်ပြီး ဆွဲပါ၊ 5 စက္ကန့်အကြာ ပြကွက် ကွယ်သွားမည်</string>
+</resources>

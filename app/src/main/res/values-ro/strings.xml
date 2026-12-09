@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ro -->
+<resources>
+
+    <string name="app_name">Ceas</string>
+
+    <string name="settings_title">Setări</string>
+    <string name="settings_subtitle">Modificările se aplică și se salvează imediat</string>
+
+    <string name="label_theme">Aspect</string>
+    <string name="theme_auto">Automat</string>
+    <string name="theme_day">Zi</string>
+    <string name="theme_night">Noapte</string>
+
+    <string name="label_format">Format oră</string>
+    <string name="format_24">24 de ore</string>
+    <string name="format_12">12 ore</string>
+
+    <string name="label_brightness_follow">Urmează luminozitatea sistemului</string>
+    <string name="label_brightness_custom">Luminozitate personalizată</string>
+    <string name="brightness_follow">Urmează sistemul</string>
+    <string name="brightness_hint">Oprește urmărirea și trage glisorul: se aplică pe măsură ce tragi</string>
+
+    <string name="label_seconds">Arată secundele</string>
+    <string name="label_burn">Protecție împotriva arderii</string>
+    <string name="burn_hint">Deplasează conținutul cu 1-3 dp în fiecare minut pentru a reduce arderea OLED</string>
+
+    <string name="toggle_on">Pornit</string>
+    <string name="toggle_off">Oprit</string>
+    <string name="back">Înapoi</string>
+    <string name="menu_desc">Deschide setările</string>
+    <string name="swap_desc">Schimbă cadranul cu ora</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Mărimea textului: atinge ora de pe ecranul principal și trage; panoul se ascunde după 5 secunde</string>
+</resources>

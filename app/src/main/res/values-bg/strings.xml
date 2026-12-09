@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg -->
+<resources>
+
+    <string name="app_name">Часовник</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_subtitle">Промените се прилагат и запазват веднага</string>
+
+    <string name="label_theme">Изглед</string>
+    <string name="theme_auto">Автоматично</string>
+    <string name="theme_day">Ден</string>
+    <string name="theme_night">Нощ</string>
+
+    <string name="label_format">Формат на часа</string>
+    <string name="format_24">24 часа</string>
+    <string name="format_12">12 часа</string>
+
+    <string name="label_brightness_follow">Следвай яркостта на системата</string>
+    <string name="label_brightness_custom">Собствена яркост</string>
+    <string name="brightness_follow">Следвай системата</string>
+    <string name="brightness_hint">Изключете следенето и плъзнете плъзгача: прилага се веднага</string>
+
+    <string name="label_seconds">Показвай секундите</string>
+    <string name="label_burn">Защита от прогаряне</string>
+    <string name="burn_hint">Размества съдържанието с 1-3 dp всяка минута, за да намали прогарянето на OLED</string>
+
+    <string name="toggle_on">Вкл.</string>
+    <string name="toggle_off">Изкл.</string>
+    <string name="back">Назад</string>
+    <string name="menu_desc">Отвори настройки</string>
+    <string name="swap_desc">Размени циферблата и часа</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Размер на текста: докоснете часа на началния екран и плъзнете; панелът се скрива след 5 секунди</string>
+</resources>

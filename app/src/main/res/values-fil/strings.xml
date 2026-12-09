@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fil -->
+<resources>
+
+    <string name="app_name">Orasan</string>
+
+    <string name="settings_title">Mga Setting</string>
+    <string name="settings_subtitle">Agad na inilalapat at iniimbak ang mga pagbabago</string>
+
+    <string name="label_theme">Itsura</string>
+    <string name="theme_auto">Awtomatiko</string>
+    <string name="theme_day">Araw</string>
+    <string name="theme_night">Gabi</string>
+
+    <string name="label_format">Format ng oras</string>
+    <string name="format_24">24 oras</string>
+    <string name="format_12">12 oras</string>
+
+    <string name="label_brightness_follow">Sundin ang liwanag ng system</string>
+    <string name="label_brightness_custom">Custom na liwanag</string>
+    <string name="brightness_follow">Sundin ang system</string>
+    <string name="brightness_hint">Patayin ang pagsunod at hilahin ang slider: agad itong gumagana habang hinihila</string>
+
+    <string name="label_seconds">Ipakita ang segundo</string>
+    <string name="label_burn">Proteksyon sa burn-in</string>
+    <string name="burn_hint">Inililipat ang nilalaman ng 1-3 dp bawat minuto upang bawasan ang burn-in sa OLED</string>
+
+    <string name="toggle_on">Bukas</string>
+    <string name="toggle_off">Sarado</string>
+    <string name="back">Bumalik</string>
+    <string name="menu_desc">Buksan ang mga setting</string>
+    <string name="swap_desc">Palitan ang mukha ng orasan at oras</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Laki ng teksto: i-tap ang oras sa pangunahing screen at hilahin; mawawala ang panel pagkatapos ng 5 segundo</string>
+</resources>

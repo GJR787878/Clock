@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- et -->
+<resources>
+
+    <string name="app_name">Kell</string>
+
+    <string name="settings_title">Seaded</string>
+    <string name="settings_subtitle">Muudatused rakendatakse ja salvestatakse kohe</string>
+
+    <string name="label_theme">Välimus</string>
+    <string name="theme_auto">Automaatne</string>
+    <string name="theme_day">Päev</string>
+    <string name="theme_night">Öö</string>
+
+    <string name="label_format">Kellaaja vorming</string>
+    <string name="format_24">24 tundi</string>
+    <string name="format_12">12 tundi</string>
+
+    <string name="label_brightness_follow">Järgi süsteemi heledust</string>
+    <string name="label_brightness_custom">Oma heledus</string>
+    <string name="brightness_follow">Järgi süsteemi</string>
+    <string name="brightness_hint">Lülitage järgimine välja ja lohistage liugurit: rakendub kohe lohistades</string>
+
+    <string name="label_seconds">Näita sekundeid</string>
+    <string name="label_burn">Sissepõlemise kaitse</string>
+    <string name="burn_hint">Nihutab sisu iga minut 1-3 dp võrra, et vähendada OLED-i sissepõlemist</string>
+
+    <string name="toggle_on">Sees</string>
+    <string name="toggle_off">Väljas</string>
+    <string name="back">Tagasi</string>
+    <string name="menu_desc">Ava seaded</string>
+    <string name="swap_desc">Vaheta sihverplaat ja kellaaeg</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Teksti suurus: puudutage peamises ekraanis kellaaega ja lohistage; paneel peitub 5 sekundi pärast</string>
+</resources>

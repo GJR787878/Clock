@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- da -->
+<resources>
+
+    <string name="app_name">Ur</string>
+
+    <string name="settings_title">Indstillinger</string>
+    <string name="settings_subtitle">Ændringer anvendes og gemmes med det samme</string>
+
+    <string name="label_theme">Udseende</string>
+    <string name="theme_auto">Automatisk</string>
+    <string name="theme_day">Dag</string>
+    <string name="theme_night">Nat</string>
+
+    <string name="label_format">Tidsformat</string>
+    <string name="format_24">24 timer</string>
+    <string name="format_12">12 timer</string>
+
+    <string name="label_brightness_follow">Følg systemets lysstyrke</string>
+    <string name="label_brightness_custom">Egen lysstyrke</string>
+    <string name="brightness_follow">Følg systemet</string>
+    <string name="brightness_hint">Slå følgning fra, og træk i skyderen: gælder med det samme</string>
+
+    <string name="label_seconds">Vis sekunder</string>
+    <string name="label_burn">Beskyttelse mod indbrænding</string>
+    <string name="burn_hint">Flytter indholdet 1-3 dp hvert minut for at mindske indbrænding på OLED</string>
+
+    <string name="toggle_on">Til</string>
+    <string name="toggle_off">Fra</string>
+    <string name="back">Tilbage</string>
+    <string name="menu_desc">Åbn indstillinger</string>
+    <string name="swap_desc">Skift urskive og tid</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Tekststørrelse: tryk på tiden på startskærmen, og træk; panelet skjules efter 5 sekunder</string>
+</resources>

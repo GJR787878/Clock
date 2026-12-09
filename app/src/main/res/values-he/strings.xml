@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- he -->
+<resources>
+
+    <string name="app_name">שעון</string>
+
+    <string name="settings_title">הגדרות</string>
+    <string name="settings_subtitle">השינויים מוחלים ונשמרים מיד</string>
+
+    <string name="label_theme">מראה</string>
+    <string name="theme_auto">אוטומטי</string>
+    <string name="theme_day">יום</string>
+    <string name="theme_night">לילה</string>
+
+    <string name="label_format">תבנית שעה</string>
+    <string name="format_24">24 שעות</string>
+    <string name="format_12">12 שעות</string>
+
+    <string name="label_brightness_follow">מעקב אחר בהירות המערכת</string>
+    <string name="label_brightness_custom">בהירות מותאמת</string>
+    <string name="brightness_follow">מעקב אחר המערכת</string>
+    <string name="brightness_hint">כבו את המעקב וגררו את הסליידר: מוחל תוך כדי גרירה</string>
+
+    <string name="label_seconds">הצגת שניות</string>
+    <string name="label_burn">הגנה מצריבה</string>
+    <string name="burn_hint">מזיז את התוכן ב-1 עד 3 dp בכל דקה כדי לצמצם צריבת OLED</string>
+
+    <string name="toggle_on">פעיל</string>
+    <string name="toggle_off">כבוי</string>
+    <string name="back">חזרה</string>
+    <string name="menu_desc">פתיחת הגדרות</string>
+    <string name="swap_desc">החלפת לוח השעון והשעה</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">גודל טקסט: הקישו על השעה במסך הראשי וגררו; החלונית נעלמת לאחר 5 שניות</string>
+</resources>

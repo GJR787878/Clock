@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- uk -->
+<resources>
+
+    <string name="app_name">Годинник</string>
+
+    <string name="settings_title">Налаштування</string>
+    <string name="settings_subtitle">Зміни застосовуються й зберігаються одразу</string>
+
+    <string name="label_theme">Вигляд</string>
+    <string name="theme_auto">Автоматично</string>
+    <string name="theme_day">День</string>
+    <string name="theme_night">Ніч</string>
+
+    <string name="label_format">Формат часу</string>
+    <string name="format_24">24 години</string>
+    <string name="format_12">12 годин</string>
+
+    <string name="label_brightness_follow">Стежити за яскравістю системи</string>
+    <string name="label_brightness_custom">Власна яскравість</string>
+    <string name="brightness_follow">Стежити за системою</string>
+    <string name="brightness_hint">Вимкніть стеження й потягніть повзунок: діє одразу під час перетягування</string>
+
+    <string name="label_seconds">Показувати секунди</string>
+    <string name="label_burn">Захист від вигорання</string>
+    <string name="burn_hint">Зсуває вміст на 1-3 dp щохвилини, щоб зменшити вигорання OLED</string>
+
+    <string name="toggle_on">Увімкнено</string>
+    <string name="toggle_off">Вимкнено</string>
+    <string name="back">Назад</string>
+    <string name="menu_desc">Відкрити налаштування</string>
+    <string name="swap_desc">Поміняти циферблат і час</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Розмір тексту: торкніться часу на головному екрані й потягніть; панель зникає через 5 секунд</string>
+</resources>

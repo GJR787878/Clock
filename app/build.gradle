@@ -14,10 +14,10 @@ android {
         applicationId "com.gjr.clock"
         minSdk 31
         targetSdk 34
-        versionCode 9
-        versionName "1.4.4"
-        // 只留中/英/俄三套资源：androidx 依赖库自带几十种语言，砍掉后资源表直接瘦一圈
-        resConfigs "zh", "en", "ru"
+        versionCode 10
+        versionName "1.5.0"
+        // 只保留我们真正翻好的语言：androidx 依赖库自带上百种语言，砍掉后资源表直接瘦一圈
+        resConfigs "en", "zh", "af", "am", "ar", "az", "bg", "bn", "ca", "cs", "da", "de", "el", "es", "et", "eu", "fa", "fi", "fil", "fr", "gl", "gu", "he", "hi", "hr", "hu", "hy", "id", "is", "it", "ja", "ka", "kk", "km", "kn", "ko", "ky", "lo", "lt", "lv", "ml", "mn", "mr", "ms", "my", "nb", "ne", "nl", "pa", "pl", "pt", "ro", "ru", "si", "sk", "sl", "sq", "sr", "sv", "sw", "ta", "te", "th", "tr", "uk", "ur", "uz", "vi", "zh"
     }
 
     // 打包时剔除编译期元数据（kotlin 内置描述文件、模块版本声明），对运行没有任何影响

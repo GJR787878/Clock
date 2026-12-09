@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- sw -->
+<resources>
+
+    <string name="app_name">Saa</string>
+
+    <string name="settings_title">Mipangilio</string>
+    <string name="settings_subtitle">Mabadiliko yanatumika na kuhifadhiwa mara moja</string>
+
+    <string name="label_theme">Muonekano</string>
+    <string name="theme_auto">Otomatiki</string>
+    <string name="theme_day">Mchana</string>
+    <string name="theme_night">Usiku</string>
+
+    <string name="label_format">Muundo wa saa</string>
+    <string name="format_24">Saa 24</string>
+    <string name="format_12">Saa 12</string>
+
+    <string name="label_brightness_follow">Fuata mwangaza wa mfumo</string>
+    <string name="label_brightness_custom">Mwangaza maalum</string>
+    <string name="brightness_follow">Fuata mfumo</string>
+    <string name="brightness_hint">Zima ufuatiliaji kisha buruta kitelezi: hutumika mara moja unapoburuta</string>
+
+    <string name="label_seconds">Onyesha sekunde</string>
+    <string name="label_burn">Kinga ya kuungua</string>
+    <string name="burn_hint">Husogeza maudhui kwa dp 1-3 kila dakika ili kupunguza kuungua kwa OLED</string>
+
+    <string name="toggle_on">Imewaka</string>
+    <string name="toggle_off">Imezimwa</string>
+    <string name="back">Rudi</string>
+    <string name="menu_desc">Fungua mipangilio</string>
+    <string name="swap_desc">Badilisha uso wa saa na muda</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Ukubwa wa maandishi: gusa muda kwenye skrini kuu kisha buruta; paneli hufichwa baada ya sekunde 5</string>
+</resources>

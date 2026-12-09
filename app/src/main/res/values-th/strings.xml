@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- th -->
+<resources>
+
+    <string name="app_name">นาฬิกา</string>
+
+    <string name="settings_title">การตั้งค่า</string>
+    <string name="settings_subtitle">การเปลี่ยนแปลงมีผลและบันทึกทันที</string>
+
+    <string name="label_theme">รูปลักษณ์</string>
+    <string name="theme_auto">อัตโนมัติ</string>
+    <string name="theme_day">กลางวัน</string>
+    <string name="theme_night">กลางคืน</string>
+
+    <string name="label_format">รูปแบบเวลา</string>
+    <string name="format_24">24 ชั่วโมง</string>
+    <string name="format_12">12 ชั่วโมง</string>
+
+    <string name="label_brightness_follow">ตามความสว่างของระบบ</string>
+    <string name="label_brightness_custom">ความสว่างกำหนดเอง</string>
+    <string name="brightness_follow">ตามระบบ</string>
+    <string name="brightness_hint">ปิดการตามระบบแล้วลากแถบเลื่อน จะมีผลทันทีขณะลาก</string>
+
+    <string name="label_seconds">แสดงวินาที</string>
+    <string name="label_burn">ป้องกันภาพค้าง</string>
+    <string name="burn_hint">เลื่อนเนื้อหาทีละ 1-3 dp ทุกนาทีเพื่อลดการเกิดภาพค้างบน OLED</string>
+
+    <string name="toggle_on">เปิด</string>
+    <string name="toggle_off">ปิด</string>
+    <string name="back">ย้อนกลับ</string>
+    <string name="menu_desc">เปิดการตั้งค่า</string>
+    <string name="swap_desc">สลับหน้าปัดกับเวลา</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">ขนาดตัวอักษร: แตะเวลาบนหน้าจอหลักแล้วลาก แผงจะซ่อนหลัง 5 วินาที</string>
+</resources>

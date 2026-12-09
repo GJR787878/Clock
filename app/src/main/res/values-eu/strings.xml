@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- eu -->
+<resources>
+
+    <string name="app_name">Erlojua</string>
+
+    <string name="settings_title">Ezarpenak</string>
+    <string name="settings_subtitle">Aldaketak berehala aplikatu eta gordetzen dira</string>
+
+    <string name="label_theme">Itxura</string>
+    <string name="theme_auto">Automatikoa</string>
+    <string name="theme_day">Eguna</string>
+    <string name="theme_night">Gauean</string>
+
+    <string name="label_format">Ordu formatua</string>
+    <string name="format_24">24 ordu</string>
+    <string name="format_12">12 ordu</string>
+
+    <string name="label_brightness_follow">Jarraitu sistemaren distira</string>
+    <string name="label_brightness_custom">Distira pertsonalizatua</string>
+    <string name="brightness_follow">Jarraitu sistema</string>
+    <string name="brightness_hint">Desaktibatu jarraipena eta arrastatu kontrolatzailea: arrastatzean bertan aplikatzen da</string>
+
+    <string name="label_seconds">Erakutsi segundoak</string>
+    <string name="label_burn">Erreduraren aurkako babesa</string>
+    <string name="burn_hint">Edukia 1-3 dp mugitzen du minuturo OLED erredurak gutxitzeko</string>
+
+    <string name="toggle_on">Aktibatuta</string>
+    <string name="toggle_off">Desaktibatuta</string>
+    <string name="back">Atzera</string>
+    <string name="menu_desc">Ireki ezarpenak</string>
+    <string name="swap_desc">Trukatu esfera eta ordua</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Testuaren tamaina: ukitu ordua pantaila nagusian eta arrastatu; panela 5 segundoren buruan ezkutatzen da</string>
+</resources>

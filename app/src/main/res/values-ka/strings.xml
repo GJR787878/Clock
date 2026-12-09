@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ka -->
+<resources>
+
+    <string name="app_name">საათი</string>
+
+    <string name="settings_title">პარამეტრები</string>
+    <string name="settings_subtitle">ცვლილებები მაშინვე გამოიყენება და ინახება</string>
+
+    <string name="label_theme">იერი</string>
+    <string name="theme_auto">ავტომატური</string>
+    <string name="theme_day">დღე</string>
+    <string name="theme_night">ღამე</string>
+
+    <string name="label_format">დროის ფორმატი</string>
+    <string name="format_24">24 საათი</string>
+    <string name="format_12">12 საათი</string>
+
+    <string name="label_brightness_follow">სისტემის სიკაშკაშის მიყოლა</string>
+    <string name="label_brightness_custom">საკუთარი სიკაშკაშე</string>
+    <string name="brightness_follow">სისტემას მიყოლა</string>
+    <string name="brightness_hint">გამორთეთ მიყოლა და გადაათრიეთ სლაიდერი: ძალაში შედის გადათრევისას</string>
+
+    <string name="label_seconds">წამების ჩვენება</string>
+    <string name="label_burn">დაწვის დაცვა</string>
+    <string name="burn_hint">ყოველ წუთს შიგთავსს 1-3 dp-ით ცვლის OLED-ის დაწვის შესამცირებლად</string>
+
+    <string name="toggle_on">ჩართული</string>
+    <string name="toggle_off">გამორთული</string>
+    <string name="back">უკან</string>
+    <string name="menu_desc">პარამეტრების გახსნა</string>
+    <string name="swap_desc">ციფერბლატისა და დროის შეცვლა</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">ტექსტის ზომა: შეეხეთ დროს მთავარ ეკრანზე და გადაათრიეთ; პანელი 5 წამში გაიმალება</string>
+</resources>

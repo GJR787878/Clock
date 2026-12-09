@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ml -->
+<resources>
+
+    <string name="app_name">ക്ലോക്ക്</string>
+
+    <string name="settings_title">ക്രമീകരണങ്ങൾ</string>
+    <string name="settings_subtitle">മാറ്റങ്ങൾ ഉടൻ പ്രാബല്യത്തിൽ വരും, സേവ് ചെയ്യും</string>
+
+    <string name="label_theme">രൂപം</string>
+    <string name="theme_auto">സ്വയം</string>
+    <string name="theme_day">പകൽ</string>
+    <string name="theme_night">രാത്രി</string>
+
+    <string name="label_format">സമയ ഫോർമാറ്റ്</string>
+    <string name="format_24">24 മണിക്കൂർ</string>
+    <string name="format_12">12 മണിക്കൂർ</string>
+
+    <string name="label_brightness_follow">സിസ്റ്റം തെളിച്ചം പിന്തുടരുക</string>
+    <string name="label_brightness_custom">ഇഷ്ടാനുസൃത തെളിച്ചം</string>
+    <string name="brightness_follow">സിസ്റ്റം പിന്തുടരുക</string>
+    <string name="brightness_hint">പിന്തുടരൽ ഓഫാക്കി സ്ലൈഡർ വലിച്ചിടുക: വലിക്കുമ്പോൾ തന്നെ പ്രാബല്യത്തിൽ വരും</string>
+
+    <string name="label_seconds">സെക്കൻഡുകൾ കാണിക്കുക</string>
+    <string name="label_burn">ബേൺ-ഇൻ സംരക്ഷണം</string>
+    <string name="burn_hint">OLED ബേൺ-ഇൻ കുറയ്ക്കാൻ ഓരോ മിനിറ്റിലും ഉള്ളടക്കം 1-3 dp നീക്കുന്നു</string>
+
+    <string name="toggle_on">ഓൺ</string>
+    <string name="toggle_off">ഓഫ്</string>
+    <string name="back">തിരികെ</string>
+    <string name="menu_desc">ക്രമീകരണങ്ങൾ തുറക്കുക</string>
+    <string name="swap_desc">ഡയലും സമയവും പരസ്പരം മാറ്റുക</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">അക്ഷര വലുപ്പം: പ്രധാന സ്ക്രീനിലെ സമയം ടാപ്പ് ചെയ്ത് വലിച്ചിടുക; 5 സെക്കൻഡിന് ശേഷം പാനൽ മറയും</string>
+</resources>

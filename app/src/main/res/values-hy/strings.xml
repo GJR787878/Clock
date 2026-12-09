@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- hy -->
+<resources>
+
+    <string name="app_name">Ժամացույց</string>
+
+    <string name="settings_title">Կարգավորումներ</string>
+    <string name="settings_subtitle">Փոփոխությունները կիրառվում և պահվում են անմիջապես</string>
+
+    <string name="label_theme">Տեսք</string>
+    <string name="theme_auto">Ավտոմատ</string>
+    <string name="theme_day">Ցերեկ</string>
+    <string name="theme_night">Գիշեր</string>
+
+    <string name="label_format">Ժամի ձևաչափ</string>
+    <string name="format_24">24 ժամ</string>
+    <string name="format_12">12 ժամ</string>
+
+    <string name="label_brightness_follow">Հետևել համակարգի պայծառությանը</string>
+    <string name="label_brightness_custom">Սեփական պայծառություն</string>
+    <string name="brightness_follow">Հետևել համակարգին</string>
+    <string name="brightness_hint">Անջատեք հետևելը և քաշեք սահիչը․ կիրառվում է քաշելիս</string>
+
+    <string name="label_seconds">Ցույց տալ վայրկյանները</string>
+    <string name="label_burn">Այրվելուց պաշտպանություն</string>
+    <string name="burn_hint">Ամեն րոպե բովանդակությունը տեղափոխում է 1-3 dp՝ OLED-ի այրումը նվազեցնելու համար</string>
+
+    <string name="toggle_on">Միացված</string>
+    <string name="toggle_off">Անջատված</string>
+    <string name="back">Հետ</string>
+    <string name="menu_desc">Բացել կարգավորումները</string>
+    <string name="swap_desc">Փոխել ցուցատախտակն ու ժամը</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Տեքստի չափը․ հպեք ժամին գլխավոր էկրանին և քաշեք․ վահանակը կթաքնվի 5 վայրկյանից</string>
+</resources>

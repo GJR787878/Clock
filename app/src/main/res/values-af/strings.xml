@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- af -->
+<resources>
+
+    <string name="app_name">Horlosie</string>
+
+    <string name="settings_title">Instellings</string>
+    <string name="settings_subtitle">Wysigings word dadelik toegepas en gestoor</string>
+
+    <string name="label_theme">Voorkoms</string>
+    <string name="theme_auto">Outomaties</string>
+    <string name="theme_day">Dag</string>
+    <string name="theme_night">Nag</string>
+
+    <string name="label_format">Tydformaat</string>
+    <string name="format_24">24 uur</string>
+    <string name="format_12">12 uur</string>
+
+    <string name="label_brightness_follow">Volg stelselhelderheid</string>
+    <string name="label_brightness_custom">Eie helderheid</string>
+    <string name="brightness_follow">Volg stelsel</string>
+    <string name="brightness_hint">Skakel volg af en sleep die skuifbalk: dit geld dadelik terwyl jy sleep</string>
+
+    <string name="label_seconds">Wys sekondes</string>
+    <string name="label_burn">Brandskermbeskerming</string>
+    <string name="burn_hint">Skuif die inhoud 1-3 dp elke minuut om OLED-inbranding te verminder</string>
+
+    <string name="toggle_on">Aan</string>
+    <string name="toggle_off">Af</string>
+    <string name="back">Terug</string>
+    <string name="menu_desc">Maak instellings oop</string>
+    <string name="swap_desc">Ruil wyserplaat en tyd</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Teksgrootte: tik op die tyd op die hoofdskerm en sleep; die paneel verdwyn ná 5 sekondes</string>
+</resources>

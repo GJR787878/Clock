@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- az -->
+<resources>
+
+    <string name="app_name">Saat</string>
+
+    <string name="settings_title">Parametrlər</string>
+    <string name="settings_subtitle">Dəyişikliklər dərhal tətbiq olunur və yadda saxlanılır</string>
+
+    <string name="label_theme">Görünüş</string>
+    <string name="theme_auto">Avtomatik</string>
+    <string name="theme_day">Gündüz</string>
+    <string name="theme_night">Gecə</string>
+
+    <string name="label_format">Saat formatı</string>
+    <string name="format_24">24 saat</string>
+    <string name="format_12">12 saat</string>
+
+    <string name="label_brightness_follow">Sistem parlaqlığına uy</string>
+    <string name="label_brightness_custom">Fərdi parlaqlıq</string>
+    <string name="brightness_follow">Sistemə uy</string>
+    <string name="brightness_hint">Uyğunluğu söndürüb sürüşdürücünü dartın: dartdıqca dərhal tətbiq olunur</string>
+
+    <string name="label_seconds">Saniyələri göstər</string>
+    <string name="label_burn">Yanma qorunması</string>
+    <string name="burn_hint">OLED yanmasını azaltmaq üçün hər dəqiqə məzmunu 1-3 dp sürüşdürür</string>
+
+    <string name="toggle_on">Aktiv</string>
+    <string name="toggle_off">Deaktiv</string>
+    <string name="back">Geri</string>
+    <string name="menu_desc">Parametrləri aç</string>
+    <string name="swap_desc">Siferblatı və vaxtı dəyiş</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Şrift ölçüsü: əsas ekranda vaxta toxunub dartın; panel 5 saniyə sonra gizlənir</string>
+</resources>

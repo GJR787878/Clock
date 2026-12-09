@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- kk -->
+<resources>
+
+    <string name="app_name">Сағат</string>
+
+    <string name="settings_title">Параметрлер</string>
+    <string name="settings_subtitle">Өзгерістер дереу қолданылады және сақталады</string>
+
+    <string name="label_theme">Көрініс</string>
+    <string name="theme_auto">Автоматты</string>
+    <string name="theme_day">Күндіз</string>
+    <string name="theme_night">Түнде</string>
+
+    <string name="label_format">Уақыт пішімі</string>
+    <string name="format_24">24 сағат</string>
+    <string name="format_12">12 сағат</string>
+
+    <string name="label_brightness_follow">Жүйе жарықтығына сәйкес</string>
+    <string name="label_brightness_custom">Өз жарықтығы</string>
+    <string name="brightness_follow">Жүйеге сәйкес</string>
+    <string name="brightness_hint">Сәйкестікті өшіріп, жүгірткіні сүйреңіз: сүйреген кезде бірден қолданылады</string>
+
+    <string name="label_seconds">Секундтарды көрсету</string>
+    <string name="label_burn">Күйіп қалудан қорғау</string>
+    <string name="burn_hint">OLED күйіп қалуын азайту үшін әр минут сайын мазмұнды 1-3 dp жылжытады</string>
+
+    <string name="toggle_on">Қосулы</string>
+    <string name="toggle_off">Өшірулі</string>
+    <string name="back">Артқа</string>
+    <string name="menu_desc">Параметрлерді ашу</string>
+    <string name="swap_desc">Циферблат пен уақытты ауыстыру</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Қаріп өлшемі: негізгі экрандағы уақытты түртіп, сүйреңіз; панель 5 секундтан кейін жасырылады</string>
+</resources>

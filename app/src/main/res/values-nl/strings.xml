@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- nl -->
+<resources>
+
+    <string name="app_name">Klok</string>
+
+    <string name="settings_title">Instellingen</string>
+    <string name="settings_subtitle">Wijzigingen worden direct toegepast en opgeslagen</string>
+
+    <string name="label_theme">Weergave</string>
+    <string name="theme_auto">Automatisch</string>
+    <string name="theme_day">Dag</string>
+    <string name="theme_night">Nacht</string>
+
+    <string name="label_format">Tijdnotatie</string>
+    <string name="format_24">24 uur</string>
+    <string name="format_12">12 uur</string>
+
+    <string name="label_brightness_follow">Systeemhelderheid volgen</string>
+    <string name="label_brightness_custom">Eigen helderheid</string>
+    <string name="brightness_follow">Systeem volgen</string>
+    <string name="brightness_hint">Zet volgen uit en sleep de regelaar: het werkt direct tijdens het slepen</string>
+
+    <string name="label_seconds">Seconden tonen</string>
+    <string name="label_burn">Inbrandbeveiliging</string>
+    <string name="burn_hint">Verschuift de inhoud elke minuut 1 tot 3 dp om OLED-inbranden te beperken</string>
+
+    <string name="toggle_on">Aan</string>
+    <string name="toggle_off">Uit</string>
+    <string name="back">Terug</string>
+    <string name="menu_desc">Instellingen openen</string>
+    <string name="swap_desc">Klok en tijd wisselen</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Tekstgrootte: tik op de tijd op het hoofdscherm en sleep; na 5 seconden wordt het paneel verborgen</string>
+</resources>

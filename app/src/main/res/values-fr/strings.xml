@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fr -->
+<resources>
+
+    <string name="app_name">Horloge</string>
+
+    <string name="settings_title">Réglages</string>
+    <string name="settings_subtitle">Les modifications s\'appliquent et sont enregistrées immédiatement</string>
+
+    <string name="label_theme">Apparence</string>
+    <string name="theme_auto">Auto</string>
+    <string name="theme_day">Jour</string>
+    <string name="theme_night">Nuit</string>
+
+    <string name="label_format">Format de l\'heure</string>
+    <string name="format_24">24 heures</string>
+    <string name="format_12">12 heures</string>
+
+    <string name="label_brightness_follow">Suivre la luminosité du système</string>
+    <string name="label_brightness_custom">Luminosité personnalisée</string>
+    <string name="brightness_follow">Suivre le système</string>
+    <string name="brightness_hint">Désactivez le suivi puis faites glisser le curseur : l\'effet est immédiat</string>
+
+    <string name="label_seconds">Afficher les secondes</string>
+    <string name="label_burn">Protection anti-marquage</string>
+    <string name="burn_hint">Décale le contenu de 1 à 3 dp chaque minute pour limiter le marquage OLED</string>
+
+    <string name="toggle_on">Activé</string>
+    <string name="toggle_off">Désactivé</string>
+    <string name="back">Retour</string>
+    <string name="menu_desc">Ouvrir les réglages</string>
+    <string name="swap_desc">Permuter l\'horloge et l\'heure</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Taille du texte : touchez l\'heure sur l\'écran principal puis faites glisser ; le panneau se masque après 5 secondes</string>
+</resources>

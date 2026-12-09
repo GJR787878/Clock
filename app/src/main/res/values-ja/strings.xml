@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ja -->
+<resources>
+
+    <string name="app_name">クロック</string>
+
+    <string name="settings_title">設定</string>
+    <string name="settings_subtitle">変更はすぐに適用され保存されます</string>
+
+    <string name="label_theme">外観</string>
+    <string name="theme_auto">自動</string>
+    <string name="theme_day">昼</string>
+    <string name="theme_night">夜</string>
+
+    <string name="label_format">時刻の表示形式</string>
+    <string name="format_24">24時間</string>
+    <string name="format_12">12時間</string>
+
+    <string name="label_brightness_follow">システムの明るさに合わせる</string>
+    <string name="label_brightness_custom">明るさを手動で調整</string>
+    <string name="brightness_follow">システムに合わせる</string>
+    <string name="brightness_hint">合わせるのをオフにしたうえでスライダーを動かすと、動かしながら反映されます</string>
+
+    <string name="label_seconds">秒を表示</string>
+    <string name="label_burn">焼き付き防止</string>
+    <string name="burn_hint">1分ごとに表示を1〜3dpずらして、OLEDの焼き付きを抑えます</string>
+
+    <string name="toggle_on">オン</string>
+    <string name="toggle_off">オフ</string>
+    <string name="back">戻る</string>
+    <string name="menu_desc">設定を開く</string>
+    <string name="swap_desc">時計と時刻を入れ替える</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">文字サイズ：メイン画面の時刻をタップしてドラッグ。5秒で自動的に隠れます</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- nb -->
+<resources>
+
+    <string name="app_name">Klokke</string>
+
+    <string name="settings_title">Innstillinger</string>
+    <string name="settings_subtitle">Endringer brukes og lagres med en gang</string>
+
+    <string name="label_theme">Utseende</string>
+    <string name="theme_auto">Automatisk</string>
+    <string name="theme_day">Dag</string>
+    <string name="theme_night">Natt</string>
+
+    <string name="label_format">Tidsformat</string>
+    <string name="format_24">24 timer</string>
+    <string name="format_12">12 timer</string>
+
+    <string name="label_brightness_follow">Følg systemets lysstyrke</string>
+    <string name="label_brightness_custom">Egen lysstyrke</string>
+    <string name="brightness_follow">Følg systemet</string>
+    <string name="brightness_hint">Slå av følging og dra glidebryteren: gjelder med en gang mens du drar</string>
+
+    <string name="label_seconds">Vis sekunder</string>
+    <string name="label_burn">Skjermbeskyttelse mot innbrenning</string>
+    <string name="burn_hint">Flytter innholdet 1-3 dp hvert minutt for å redusere innbrenning på OLED</string>
+
+    <string name="toggle_on">På</string>
+    <string name="toggle_off">Av</string>
+    <string name="back">Tilbake</string>
+    <string name="menu_desc">Åpne innstillinger</string>
+    <string name="swap_desc">Bytt urskive og tid</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Tekststørrelse: trykk på tiden på hovedskjermen og dra; panelet skjules etter 5 sekunder</string>
+</resources>

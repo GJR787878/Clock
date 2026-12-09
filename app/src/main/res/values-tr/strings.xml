@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tr -->
+<resources>
+
+    <string name="app_name">Saat</string>
+
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_subtitle">Değişiklikler hemen uygulanır ve kaydedilir</string>
+
+    <string name="label_theme">Görünüm</string>
+    <string name="theme_auto">Otomatik</string>
+    <string name="theme_day">Gündüz</string>
+    <string name="theme_night">Gece</string>
+
+    <string name="label_format">Saat biçimi</string>
+    <string name="format_24">24 saat</string>
+    <string name="format_12">12 saat</string>
+
+    <string name="label_brightness_follow">Sistem parlaklığını izle</string>
+    <string name="label_brightness_custom">Özel parlaklık</string>
+    <string name="brightness_follow">Sistemi izle</string>
+    <string name="brightness_hint">İzlemeyi kapatın ve kaydırıcıyı sürükleyin: sürüklerken hemen uygulanır</string>
+
+    <string name="label_seconds">Saniyeleri göster</string>
+    <string name="label_burn">Yanma koruması</string>
+    <string name="burn_hint">OLED yanmasını azaltmak için içeriği her dakika 1-3 dp kaydırır</string>
+
+    <string name="toggle_on">Açık</string>
+    <string name="toggle_off">Kapalı</string>
+    <string name="back">Geri</string>
+    <string name="menu_desc">Ayarları aç</string>
+    <string name="swap_desc">Kadran ile saati değiştir</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Yazı boyutu: ana ekrandaki saate dokunup sürükleyin; 5 saniye sonra gizlenir</string>
+</resources>

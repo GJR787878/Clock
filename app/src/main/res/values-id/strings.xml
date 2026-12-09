@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- id -->
+<resources>
+
+    <string name="app_name">Jam</string>
+
+    <string name="settings_title">Setelan</string>
+    <string name="settings_subtitle">Perubahan langsung diterapkan dan disimpan</string>
+
+    <string name="label_theme">Tampilan</string>
+    <string name="theme_auto">Otomatis</string>
+    <string name="theme_day">Siang</string>
+    <string name="theme_night">Malam</string>
+
+    <string name="label_format">Format waktu</string>
+    <string name="format_24">24 jam</string>
+    <string name="format_12">12 jam</string>
+
+    <string name="label_brightness_follow">Ikuti kecerahan sistem</string>
+    <string name="label_brightness_custom">Kecerahan khusus</string>
+    <string name="brightness_follow">Ikuti sistem</string>
+    <string name="brightness_hint">Matikan ikuti sistem lalu geser penggeser: langsung berlaku saat digeser</string>
+
+    <string name="label_seconds">Tampilkan detik</string>
+    <string name="label_burn">Perlindungan burn-in</string>
+    <string name="burn_hint">Menggeser konten 1-3 dp setiap menit untuk mengurangi burn-in OLED</string>
+
+    <string name="toggle_on">Aktif</string>
+    <string name="toggle_off">Nonaktif</string>
+    <string name="back">Kembali</string>
+    <string name="menu_desc">Buka setelan</string>
+    <string name="swap_desc">Tukar tampilan jam dan waktu</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Ukuran teks: ketuk waktu di layar utama lalu geser; panel hilang setelah 5 detik</string>
+</resources>

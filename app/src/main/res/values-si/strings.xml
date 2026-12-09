@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- si -->
+<resources>
+
+    <string name="app_name">ඔරලෝසුව</string>
+
+    <string name="settings_title">සැකසීම්</string>
+    <string name="settings_subtitle">වෙනස්කම් වහාම යෙදෙන අතර සුරැකේ</string>
+
+    <string name="label_theme">පෙනුම</string>
+    <string name="theme_auto">ස්වයංක්‍රීය</string>
+    <string name="theme_day">දිවා</string>
+    <string name="theme_night">රාත්‍රී</string>
+
+    <string name="label_format">වේලා ආකෘතිය</string>
+    <string name="format_24">පැය 24</string>
+    <string name="format_12">පැය 12</string>
+
+    <string name="label_brightness_follow">පද්ධති දීප්තිය අනුගමනය කරන්න</string>
+    <string name="label_brightness_custom">අභිරුචි දීප්තිය</string>
+    <string name="brightness_follow">පද්ධතිය අනුගමනය කරන්න</string>
+    <string name="brightness_hint">අනුගමනය නවත්වා ස්ලයිඩරය අදින්න: අදින විටම යෙදේ</string>
+
+    <string name="label_seconds">තත්පර පෙන්වන්න</string>
+    <string name="label_burn">තිර දැවීම් ආරක්ෂණය</string>
+    <string name="burn_hint">OLED දැවීම අඩු කිරීමට සෑම විනාඩියකම අන්තර්ගතය 1-3 dp මාරු කරයි</string>
+
+    <string name="toggle_on">සක්‍රිය</string>
+    <string name="toggle_off">අක්‍රිය</string>
+    <string name="back">ආපසු</string>
+    <string name="menu_desc">සැකසීම් විවෘත කරන්න</string>
+    <string name="swap_desc">ඩයලය සහ වේලාව මාරු කරන්න</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">පෙළ ප්‍රමාණය: මුල් තිරයේ වේලාව තට්ටු කර අදින්න; තත්පර 5 කින් පැනලය සැඟවේ</string>
+</resources>

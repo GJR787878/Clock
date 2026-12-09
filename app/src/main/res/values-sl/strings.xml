@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- sl -->
+<resources>
+
+    <string name="app_name">Ura</string>
+
+    <string name="settings_title">Nastavitve</string>
+    <string name="settings_subtitle">Spremembe se uporabijo in shranijo takoj</string>
+
+    <string name="label_theme">Videz</string>
+    <string name="theme_auto">Samodejno</string>
+    <string name="theme_day">Dan</string>
+    <string name="theme_night">Noč</string>
+
+    <string name="label_format">Oblika časa</string>
+    <string name="format_24">24 ur</string>
+    <string name="format_12">12 ur</string>
+
+    <string name="label_brightness_follow">Sledi svetlosti sistema</string>
+    <string name="label_brightness_custom">Lastna svetlost</string>
+    <string name="brightness_follow">Sledi sistemu</string>
+    <string name="brightness_hint">Izklopite sledenje in povlecite drsnik: uporabi se med vlečenjem</string>
+
+    <string name="label_seconds">Prikaži sekunde</string>
+    <string name="label_burn">Zaščita pred vtisom</string>
+    <string name="burn_hint">Premakne vsebino za 1-3 dp vsako minuto, da zmanjša vtis na zaslonu OLED</string>
+
+    <string name="toggle_on">Vklopljeno</string>
+    <string name="toggle_off">Izklopljeno</string>
+    <string name="back">Nazaj</string>
+    <string name="menu_desc">Odpri nastavitve</string>
+    <string name="swap_desc">Zamenjaj številčnico in čas</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Velikost besedila: dotaknite se časa na glavnem zaslonu in povlecite; plošča se skrije po 5 sekundah</string>
+</resources>

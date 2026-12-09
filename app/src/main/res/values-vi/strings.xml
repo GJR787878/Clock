@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- vi -->
+<resources>
+
+    <string name="app_name">Đồng hồ</string>
+
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_subtitle">Thay đổi được áp dụng và lưu ngay</string>
+
+    <string name="label_theme">Giao diện</string>
+    <string name="theme_auto">Tự động</string>
+    <string name="theme_day">Ban ngày</string>
+    <string name="theme_night">Ban đêm</string>
+
+    <string name="label_format">Định dạng giờ</string>
+    <string name="format_24">24 giờ</string>
+    <string name="format_12">12 giờ</string>
+
+    <string name="label_brightness_follow">Theo độ sáng hệ thống</string>
+    <string name="label_brightness_custom">Độ sáng tùy chỉnh</string>
+    <string name="brightness_follow">Theo hệ thống</string>
+    <string name="brightness_hint">Tắt chế độ theo hệ thống rồi kéo thanh trượt: áp dụng ngay khi kéo</string>
+
+    <string name="label_seconds">Hiện giây</string>
+    <string name="label_burn">Chống lưu ảnh</string>
+    <string name="burn_hint">Dịch nội dung 1-3 dp mỗi phút để giảm lưu ảnh trên OLED</string>
+
+    <string name="toggle_on">Bật</string>
+    <string name="toggle_off">Tắt</string>
+    <string name="back">Quay lại</string>
+    <string name="menu_desc">Mở cài đặt</string>
+    <string name="swap_desc">Hoán đổi mặt đồng hồ và giờ</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Cỡ chữ: chạm vào giờ trên màn hình chính rồi kéo; bảng sẽ ẩn sau 5 giây</string>
+</resources>

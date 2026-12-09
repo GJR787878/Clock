@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gl -->
+<resources>
+
+    <string name="app_name">Reloxo</string>
+
+    <string name="settings_title">Axustes</string>
+    <string name="settings_subtitle">Os cambios aplícanse e gárdanse ao instante</string>
+
+    <string name="label_theme">Aparencia</string>
+    <string name="theme_auto">Automático</string>
+    <string name="theme_day">Día</string>
+    <string name="theme_night">Noite</string>
+
+    <string name="label_format">Formato da hora</string>
+    <string name="format_24">24 horas</string>
+    <string name="format_12">12 horas</string>
+
+    <string name="label_brightness_follow">Seguir o brillo do sistema</string>
+    <string name="label_brightness_custom">Brillo personalizado</string>
+    <string name="brightness_follow">Seguir o sistema</string>
+    <string name="brightness_hint">Desactiva o seguimento e arrastra o control: aplícase mentres arrastras</string>
+
+    <string name="label_seconds">Amosar os segundos</string>
+    <string name="label_burn">Protección contra queimaduras</string>
+    <string name="burn_hint">Despraz o contido 1-3 dp cada minuto para reducir as queimaduras do OLED</string>
+
+    <string name="toggle_on">Activado</string>
+    <string name="toggle_off">Desactivado</string>
+    <string name="back">Atrás</string>
+    <string name="menu_desc">Abrir axustes</string>
+    <string name="swap_desc">Intercambiar a esfera e a hora</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Tamaño do texto: toca a hora na pantalla principal e arrastra; o panel ocúltase aos 5 segundos</string>
+</resources>

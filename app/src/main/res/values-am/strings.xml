@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- am -->
+<resources>
+
+    <string name="app_name">ሰዓት</string>
+
+    <string name="settings_title">ቅንብሮች</string>
+    <string name="settings_subtitle">ለውጦች ወዲያውኑ ይተገበራሉ እና ይቀመጣሉ</string>
+
+    <string name="label_theme">አቀራረብ</string>
+    <string name="theme_auto">ራስ-ሰር</string>
+    <string name="theme_day">ቀን</string>
+    <string name="theme_night">ሌሊት</string>
+
+    <string name="label_format">የሰዓት ቅርጸት</string>
+    <string name="format_24">24 ሰዓት</string>
+    <string name="format_12">12 ሰዓት</string>
+
+    <string name="label_brightness_follow">የስርዓቱን ብሩህነት ተከተል</string>
+    <string name="label_brightness_custom">የራስ ብሩህነት</string>
+    <string name="brightness_follow">ስርዓቱን ተከተል</string>
+    <string name="brightness_hint">መከተልን አጥፍተው ተንሸራታቹን ይጎትቱ፦ በሚጎትቱበት ጊዜ ወዲያውኑ ይተገበራል</string>
+
+    <string name="label_seconds">ሰከንዶችን አሳይ</string>
+    <string name="label_burn">የማያ ገጽ መቃጠል መከላከያ</string>
+    <string name="burn_hint">የOLED መቃጠልን ለመቀነስ በየደቂቃው ይዘቱን 1-3 dp ያንቀሳቅሳል</string>
+
+    <string name="toggle_on">በርቷል</string>
+    <string name="toggle_off">ጠፍቷል</string>
+    <string name="back">ተመለስ</string>
+    <string name="menu_desc">ቅንብሮችን ክፈት</string>
+    <string name="swap_desc">የፊት ሰዓቱንና ሰዓቱን ቀያይር</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">የጽሑፍ መጠን፦ በዋናው ማያ ገጽ ላይ ሰዓቱን ነክተው ይጎትቱ፤ ፓነሉ ከ5 ሰከንድ በኋላ ይደበቃል</string>
+</resources>

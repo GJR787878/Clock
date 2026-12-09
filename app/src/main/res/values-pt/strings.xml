@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- pt -->
+<resources>
+
+    <string name="app_name">Relógio</string>
+
+    <string name="settings_title">Configurações</string>
+    <string name="settings_subtitle">As alterações são aplicadas e salvas na hora</string>
+
+    <string name="label_theme">Aparência</string>
+    <string name="theme_auto">Automático</string>
+    <string name="theme_day">Dia</string>
+    <string name="theme_night">Noite</string>
+
+    <string name="label_format">Formato da hora</string>
+    <string name="format_24">24 horas</string>
+    <string name="format_12">12 horas</string>
+
+    <string name="label_brightness_follow">Seguir o brilho do sistema</string>
+    <string name="label_brightness_custom">Brilho personalizado</string>
+    <string name="brightness_follow">Seguir o sistema</string>
+    <string name="brightness_hint">Desligue a opção de seguir e arraste o controle: aplica enquanto arrasta</string>
+
+    <string name="label_seconds">Mostrar segundos</string>
+    <string name="label_burn">Proteção contra burn-in</string>
+    <string name="burn_hint">Desloca o conteúdo de 1 a 3 dp a cada minuto para reduzir o burn-in do OLED</string>
+
+    <string name="toggle_on">Ativado</string>
+    <string name="toggle_off">Desativado</string>
+    <string name="back">Voltar</string>
+    <string name="menu_desc">Abrir configurações</string>
+    <string name="swap_desc">Trocar mostrador e hora</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Tamanho do texto: toque na hora da tela principal e arraste; o painel some após 5 segundos</string>
+</resources>

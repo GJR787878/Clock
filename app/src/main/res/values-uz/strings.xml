@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- uz -->
+<resources>
+
+    <string name="app_name">Soat</string>
+
+    <string name="settings_title">Sozlamalar</string>
+    <string name="settings_subtitle">O\'zgarishlar darhol qo\'llanadi va saqlanadi</string>
+
+    <string name="label_theme">Ko\'rinish</string>
+    <string name="theme_auto">Avtomatik</string>
+    <string name="theme_day">Kunduz</string>
+    <string name="theme_night">Tunda</string>
+
+    <string name="label_format">Vaqt formati</string>
+    <string name="format_24">24 soat</string>
+    <string name="format_12">12 soat</string>
+
+    <string name="label_brightness_follow">Tizim yorqinligiga ergashish</string>
+    <string name="label_brightness_custom">O\'z yorqinligi</string>
+    <string name="brightness_follow">Tizimga ergashish</string>
+    <string name="brightness_hint">Ergashishni o\'chirib, slayderni torting: tortish paytida darhol qo\'llanadi</string>
+
+    <string name="label_seconds">Soniyalarni ko\'rsatish</string>
+    <string name="label_burn">Kuyishdan himoya</string>
+    <string name="burn_hint">OLED kuyishini kamaytirish uchun har daqiqada tarkibni 1-3 dp siljitadi</string>
+
+    <string name="toggle_on">Yoqilgan</string>
+    <string name="toggle_off">O\'chirilgan</string>
+    <string name="back">Orqaga</string>
+    <string name="menu_desc">Sozlamalarni ochish</string>
+    <string name="swap_desc">Siferblat va vaqtni almashtirish</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Shrift o\'lchami: asosiy ekranda vaqtga tegib torting; panel 5 soniyadan keyin yashiriladi</string>
+</resources>

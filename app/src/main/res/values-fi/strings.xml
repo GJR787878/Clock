@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fi -->
+<resources>
+
+    <string name="app_name">Kello</string>
+
+    <string name="settings_title">Asetukset</string>
+    <string name="settings_subtitle">Muutokset otetaan käyttöön ja tallennetaan heti</string>
+
+    <string name="label_theme">Ulkoasu</string>
+    <string name="theme_auto">Automaattinen</string>
+    <string name="theme_day">Päivä</string>
+    <string name="theme_night">Yö</string>
+
+    <string name="label_format">Aikamuoto</string>
+    <string name="format_24">24 tuntia</string>
+    <string name="format_12">12 tuntia</string>
+
+    <string name="label_brightness_follow">Seuraa järjestelmän kirkkautta</string>
+    <string name="label_brightness_custom">Oma kirkkaus</string>
+    <string name="brightness_follow">Seuraa järjestelmää</string>
+    <string name="brightness_hint">Poista seuranta käytöstä ja vedä liukusäädintä: vaikuttaa heti vetäessä</string>
+
+    <string name="label_seconds">Näytä sekunnit</string>
+    <string name="label_burn">Palamissuojaus</string>
+    <string name="burn_hint">Siirtää sisältöä 1-3 dp joka minuutti vähentääkseen OLED-palamista</string>
+
+    <string name="toggle_on">Päällä</string>
+    <string name="toggle_off">Pois</string>
+    <string name="back">Takaisin</string>
+    <string name="menu_desc">Avaa asetukset</string>
+    <string name="swap_desc">Vaihda kellotaulu ja aika</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Tekstin koko: napauta kellonaikaa pääruudulla ja vedä; paneeli piiloutuu 5 sekunnin kuluttua</string>
+</resources>

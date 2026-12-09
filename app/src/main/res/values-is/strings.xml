@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- is -->
+<resources>
+
+    <string name="app_name">Klukka</string>
+
+    <string name="settings_title">Stillingar</string>
+    <string name="settings_subtitle">Breytingar gilda og vistast strax</string>
+
+    <string name="label_theme">Útlit</string>
+    <string name="theme_auto">Sjálfvirkt</string>
+    <string name="theme_day">Dagur</string>
+    <string name="theme_night">Nótt</string>
+
+    <string name="label_format">Tímasnið</string>
+    <string name="format_24">24 klukkustundir</string>
+    <string name="format_12">12 klukkustundir</string>
+
+    <string name="label_brightness_follow">Fylgja birtustigi kerfis</string>
+    <string name="label_brightness_custom">Eigið birtustig</string>
+    <string name="brightness_follow">Fylgja kerfi</string>
+    <string name="brightness_hint">Slökktu á fylgni og dragðu sleðann: gildir strax við drátt</string>
+
+    <string name="label_seconds">Sýna sekúndur</string>
+    <string name="label_burn">Vörn gegn innbrennsli</string>
+    <string name="burn_hint">Færir efnið 1-3 dp á mínútu til að draga úr innbrennsli á OLED</string>
+
+    <string name="toggle_on">Kveikt</string>
+    <string name="toggle_off">Slökkt</string>
+    <string name="back">Til baka</string>
+    <string name="menu_desc">Opna stillingar</string>
+    <string name="swap_desc">Skipta um skífu og tíma</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Stærð texta: ýttu á tímann á aðalskjánum og dragðu; spjaldið hverfur eftir 5 sekúndur</string>
+</resources>

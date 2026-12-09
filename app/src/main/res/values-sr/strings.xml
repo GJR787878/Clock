@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- sr -->
+<resources>
+
+    <string name="app_name">Сат</string>
+
+    <string name="settings_title">Подешавања</string>
+    <string name="settings_subtitle">Промене се примењују и чувају одмах</string>
+
+    <string name="label_theme">Изглед</string>
+    <string name="theme_auto">Аутоматски</string>
+    <string name="theme_day">Дан</string>
+    <string name="theme_night">Ноћ</string>
+
+    <string name="label_format">Формат времена</string>
+    <string name="format_24">24 сата</string>
+    <string name="format_12">12 сати</string>
+
+    <string name="label_brightness_follow">Прати осветљеност система</string>
+    <string name="label_brightness_custom">Сопствена осветљеност</string>
+    <string name="brightness_follow">Прати систем</string>
+    <string name="brightness_hint">Искључите праћење и повуците клизач: примењује се током повлачења</string>
+
+    <string name="label_seconds">Прикажи секунде</string>
+    <string name="label_burn">Заштита од исписа</string>
+    <string name="burn_hint">Помиче садржај 1-3 dp сваког минута ради смањења исписа на OLED-у</string>
+
+    <string name="toggle_on">Укључено</string>
+    <string name="toggle_off">Искључено</string>
+    <string name="back">Назад</string>
+    <string name="menu_desc">Отвори подешавања</string>
+    <string name="swap_desc">Замени бројчаник и време</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Величина текста: додирните време на главном екрану и повуците; панел се скрива после 5 секунди</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ms -->
+<resources>
+
+    <string name="app_name">Jam</string>
+
+    <string name="settings_title">Tetapan</string>
+    <string name="settings_subtitle">Perubahan digunakan dan disimpan serta-merta</string>
+
+    <string name="label_theme">Penampilan</string>
+    <string name="theme_auto">Auto</string>
+    <string name="theme_day">Siang</string>
+    <string name="theme_night">Malam</string>
+
+    <string name="label_format">Format masa</string>
+    <string name="format_24">24 jam</string>
+    <string name="format_12">12 jam</string>
+
+    <string name="label_brightness_follow">Ikut kecerahan sistem</string>
+    <string name="label_brightness_custom">Kecerahan tersuai</string>
+    <string name="brightness_follow">Ikut sistem</string>
+    <string name="brightness_hint">Matikan ikut sistem kemudian leret gelangsar: berkesan serta-merta semasa meleret</string>
+
+    <string name="label_seconds">Tunjuk saat</string>
+    <string name="label_burn">Perlindungan burn-in</string>
+    <string name="burn_hint">Mengalih kandungan 1-3 dp setiap minit untuk mengurangkan burn-in OLED</string>
+
+    <string name="toggle_on">Hidup</string>
+    <string name="toggle_off">Mati</string>
+    <string name="back">Kembali</string>
+    <string name="menu_desc">Buka tetapan</string>
+    <string name="swap_desc">Tukar muka jam dan masa</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Saiz teks: ketik masa pada skrin utama kemudian leret; panel tersembunyi selepas 5 saat</string>
+</resources>

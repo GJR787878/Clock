@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- hr -->
+<resources>
+
+    <string name="app_name">Sat</string>
+
+    <string name="settings_title">Postavke</string>
+    <string name="settings_subtitle">Promjene se primjenjuju i spremaju odmah</string>
+
+    <string name="label_theme">Izgled</string>
+    <string name="theme_auto">Automatski</string>
+    <string name="theme_day">Dan</string>
+    <string name="theme_night">Noć</string>
+
+    <string name="label_format">Format vremena</string>
+    <string name="format_24">24 sata</string>
+    <string name="format_12">12 sati</string>
+
+    <string name="label_brightness_follow">Slijedi svjetlinu sustava</string>
+    <string name="label_brightness_custom">Vlastita svjetlina</string>
+    <string name="brightness_follow">Slijedi sustav</string>
+    <string name="brightness_hint">Isključite praćenje i povucite klizač: primjenjuje se tijekom povlačenja</string>
+
+    <string name="label_seconds">Prikaži sekunde</string>
+    <string name="label_burn">Zaštita od ispisa</string>
+    <string name="burn_hint">Pomiče sadržaj 1-3 dp svake minute kako bi smanjio ispis na OLED-u</string>
+
+    <string name="toggle_on">Uključeno</string>
+    <string name="toggle_off">Isključeno</string>
+    <string name="back">Natrag</string>
+    <string name="menu_desc">Otvori postavke</string>
+    <string name="swap_desc">Zamijeni brojčanik i vrijeme</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Veličina teksta: dodirnite vrijeme na glavnom zaslonu i povucite; ploča se skriva nakon 5 sekundi</string>
+</resources>

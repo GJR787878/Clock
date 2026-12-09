@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ar -->
+<resources>
+
+    <string name="app_name">الساعة</string>
+
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_subtitle">تُطبَّق التغييرات وتُحفظ فورًا</string>
+
+    <string name="label_theme">المظهر</string>
+    <string name="theme_auto">تلقائي</string>
+    <string name="theme_day">نهاري</string>
+    <string name="theme_night">ليلي</string>
+
+    <string name="label_format">تنسيق الوقت</string>
+    <string name="format_24">24 ساعة</string>
+    <string name="format_12">12 ساعة</string>
+
+    <string name="label_brightness_follow">اتّباع سطوع النظام</string>
+    <string name="label_brightness_custom">سطوع مخصص</string>
+    <string name="brightness_follow">اتّباع النظام</string>
+    <string name="brightness_hint">أوقف الاتّباع ثم اسحب شريط التمرير: يُطبَّق أثناء السحب</string>
+
+    <string name="label_seconds">إظهار الثواني</string>
+    <string name="label_burn">الحماية من الاحتراق</string>
+    <string name="burn_hint">يُزيح المحتوى من 1 إلى 3 dp كل دقيقة للحدّ من احتراق شاشة OLED</string>
+
+    <string name="toggle_on">مفعّل</string>
+    <string name="toggle_off">متوقف</string>
+    <string name="back">رجوع</string>
+    <string name="menu_desc">فتح الإعدادات</string>
+    <string name="swap_desc">تبديل الميناء والوقت</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">حجم الخط: انقر على الوقت في الشاشة الرئيسية واسحب؛ تختفي اللوحة بعد 5 ثوانٍ</string>
+</resources>

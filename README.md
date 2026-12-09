@@ -25,7 +25,7 @@
 
 ## 技术栈
 
-原生 Android Java，只依赖 AndroidX AppCompat（已去掉 Material Components）；界面支持中文/英文/俄文，跟随系统语言；毛玻璃胶囊按钮来自同仓 `:glassbutton` 模块（GlassButtons 源码内联，含浅色背景适配）。
+原生 Android Java，只依赖 AndroidX AppCompat（已去掉 Material Components）；界面内置 68 种语言，跟随系统语言；毛玻璃胶囊按钮来自同仓 `:glassbutton` 模块（GlassButtons 源码内联，含浅色背景适配）。
 
 - minSdk 31 / targetSdk 34 / compileSdk 34，AGP 8.5.2，Gradle 8.9，JDK 17
 
@@ -47,6 +47,7 @@ APK 产物：`app/build/outputs/apk/release/app-release.apk`（R8 裁剪 + 资�
 
 ## 版本
 
+- 1.5.0 (10)：界面语言扩展到 68 种（含默认英文与中文），全部内置翻译，系统语言是哪种就显示哪种；Android 13+ 的「应用语言」里也能逐个选；日期随语言自动换写法
 - 1.4.4 (9)：界面语言随系统自动切换——默认英文兜底，`values-zh` / `values-ru` 覆盖中文与俄文，并在 Android 13+ 声明 `localeConfig`，系统「应用语言」里可选中文/英文/俄文；日期格式化改用应用实际语言，不再读进程 Locale
 - 1.4.3 (8)：日期改用系统 FULL 日期格式，语言与写法跟随系统（中文「2026年12月9日星期三」/ 英文「Tuesday, December 9, 2026」/ 俄文「вторник, 9 декабря 2026 г.」）；日期改为满宽单行居中，始终与上方时间同轴，过长时等比缩小而不换行
 - 1.4.2 (7)：改出 release 包（R8 裁剪 + 资源收缩 + 只留中英俄资源），并去掉未使用的 material 依赖，体积从 11.3MB 降到 1MB 级别；设置齿轮改成与交换箭头同尺寸、同圆形玻璃风格，两者加字号滑块同一时机出现

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- hi -->
+<resources>
+
+    <string name="app_name">घड़ी</string>
+
+    <string name="settings_title">सेटिंग</string>
+    <string name="settings_subtitle">बदलाव तुरंत लागू और सहेजे जाते हैं</string>
+
+    <string name="label_theme">दिखावट</string>
+    <string name="theme_auto">स्वचालित</string>
+    <string name="theme_day">दिन</string>
+    <string name="theme_night">रात</string>
+
+    <string name="label_format">समय प्रारूप</string>
+    <string name="format_24">24 घंटे</string>
+    <string name="format_12">12 घंटे</string>
+
+    <string name="label_brightness_follow">सिस्टम की चमक का पालन करें</string>
+    <string name="label_brightness_custom">कस्टम चमक</string>
+    <string name="brightness_follow">सिस्टम का पालन करें</string>
+    <string name="brightness_hint">पालन बंद करें और स्लाइडर खींचें: खींचते ही लागू होगा</string>
+
+    <string name="label_seconds">सेकंड दिखाएँ</string>
+    <string name="label_burn">बर्न-इन सुरक्षा</string>
+    <string name="burn_hint">OLED बर्न-इन कम करने के लिए हर मिनट सामग्री को 1-3 dp खिसकाता है</string>
+
+    <string name="toggle_on">चालू</string>
+    <string name="toggle_off">बंद</string>
+    <string name="back">वापस</string>
+    <string name="menu_desc">सेटिंग खोलें</string>
+    <string name="swap_desc">घड़ी और समय की जगह बदलें</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">टेक्स्ट आकार: मुख्य स्क्रीन पर समय को टैप करके खींचें; 5 सेकंड बाद पैनल छिप जाता है</string>
+</resources>

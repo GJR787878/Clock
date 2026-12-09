@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gu -->
+<resources>
+
+    <string name="app_name">ઘડિયાળ</string>
+
+    <string name="settings_title">સેટિંગ્સ</string>
+    <string name="settings_subtitle">ફેરફારો તરત લાગુ થાય છે અને સાચવાય છે</string>
+
+    <string name="label_theme">દેખાવ</string>
+    <string name="theme_auto">સ્વયં</string>
+    <string name="theme_day">દિવસ</string>
+    <string name="theme_night">રાત</string>
+
+    <string name="label_format">સમય ફોર્મેટ</string>
+    <string name="format_24">24 કલાક</string>
+    <string name="format_12">12 કલાક</string>
+
+    <string name="label_brightness_follow">સિસ્ટમની તેજસ્વિતા અનુસરો</string>
+    <string name="label_brightness_custom">કસ્ટમ તેજસ્વિતા</string>
+    <string name="brightness_follow">સિસ્ટમ અનુસરો</string>
+    <string name="brightness_hint">અનુસરણ બંધ કરો અને સ્લાઇડર ખેંચો: ખેંચતાની સાથે જ લાગુ થાય</string>
+
+    <string name="label_seconds">સેકન્ડ બતાવો</string>
+    <string name="label_burn">બર્ન-ઇન સુરક્ષા</string>
+    <string name="burn_hint">OLED બર્ન-ઇન ઘટાડવા દર મિનિટે સામગ્રી 1-3 dp ખસેડે છે</string>
+
+    <string name="toggle_on">ચાલુ</string>
+    <string name="toggle_off">બંધ</string>
+    <string name="back">પાછળ</string>
+    <string name="menu_desc">સેટિંગ્સ ખોલો</string>
+    <string name="swap_desc">ડાયલ અને સમય અદલાબદલી કરો</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">ટેક્સ્ટ સાઇઝ: મુખ્ય સ્ક્રીન પર સમય પર ટેપ કરીને ખેંચો; 5 સેકન્ડ પછી પેનલ છુપાય છે</string>
+</resources>

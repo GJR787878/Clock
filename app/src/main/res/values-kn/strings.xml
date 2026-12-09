@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- kn -->
+<resources>
+
+    <string name="app_name">ಗಡಿಯಾರ</string>
+
+    <string name="settings_title">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="settings_subtitle">ಬದಲಾವಣೆಗಳು ತಕ್ಷಣ ಅನ್ವಯವಾಗಿ ಉಳಿಸಲ್ಪಡುತ್ತವೆ</string>
+
+    <string name="label_theme">ನೋಟ</string>
+    <string name="theme_auto">ಸ್ವಯಂ</string>
+    <string name="theme_day">ಹಗಲು</string>
+    <string name="theme_night">ರಾತ್ರಿ</string>
+
+    <string name="label_format">ಸಮಯ ಸ್ವರೂಪ</string>
+    <string name="format_24">24 ಗಂಟೆ</string>
+    <string name="format_12">12 ಗಂಟೆ</string>
+
+    <string name="label_brightness_follow">ಸಿಸ್ಟಂ ಪ್ರಕಾಶವನ್ನು ಅನುಸರಿಸು</string>
+    <string name="label_brightness_custom">ಕಸ್ಟಮ್ ಪ್ರಕಾಶ</string>
+    <string name="brightness_follow">ಸಿಸ್ಟಂ ಅನುಸರಿಸು</string>
+    <string name="brightness_hint">ಅನುಸರಣೆ ನಿಲ್ಲಿಸಿ ಸ್ಲೈಡರ್ ಎಳೆಯಿರಿ: ಎಳೆಯುವಾಗಲೇ ಅನ್ವಯವಾಗುತ್ತದೆ</string>
+
+    <string name="label_seconds">ಸೆಕೆಂಡುಗಳನ್ನು ತೋರಿಸು</string>
+    <string name="label_burn">ಬರ್ನ್-ಇನ್ ರಕ್ಷಣೆ</string>
+    <string name="burn_hint">OLED ಬರ್ನ್-ಇನ್ ಕಡಿಮೆ ಮಾಡಲು ಪ್ರತಿ ನಿಮಿಷ ವಿಷಯವನ್ನು 1-3 dp ಜರುಗಿಸುತ್ತದೆ</string>
+
+    <string name="toggle_on">ಆನ್</string>
+    <string name="toggle_off">ಆಫ್</string>
+    <string name="back">ಹಿಂದೆ</string>
+    <string name="menu_desc">ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
+    <string name="swap_desc">ಡಯಲ್ ಮತ್ತು ಸಮಯ ಬದಲಿಸು</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">ಪಠ್ಯ ಗಾತ್ರ: ಮುಖ್ಯ ಪರದೆಯಲ್ಲಿ ಸಮಯವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಎಳೆಯಿರಿ; 5 ಸೆಕೆಂಡುಗಳ ನಂತರ ಪ್ಯಾನೆಲ್ ಮರೆಯಾಗುತ್ತದೆ</string>
+</resources>

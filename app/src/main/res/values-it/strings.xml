@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- it -->
+<resources>
+
+    <string name="app_name">Orologio</string>
+
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_subtitle">Le modifiche si applicano e vengono salvate subito</string>
+
+    <string name="label_theme">Aspetto</string>
+    <string name="theme_auto">Automatico</string>
+    <string name="theme_day">Giorno</string>
+    <string name="theme_night">Notte</string>
+
+    <string name="label_format">Formato ora</string>
+    <string name="format_24">24 ore</string>
+    <string name="format_12">12 ore</string>
+
+    <string name="label_brightness_follow">Segui la luminosità di sistema</string>
+    <string name="label_brightness_custom">Luminosità personalizzata</string>
+    <string name="brightness_follow">Segui il sistema</string>
+    <string name="brightness_hint">Disattiva la funzione di inseguimento e trascina il cursore: si applica subito</string>
+
+    <string name="label_seconds">Mostra i secondi</string>
+    <string name="label_burn">Protezione da burn-in</string>
+    <string name="burn_hint">Sposta il contenuto di 1-3 dp ogni minuto per ridurre il burn-in dell\'OLED</string>
+
+    <string name="toggle_on">Attivo</string>
+    <string name="toggle_off">Disattivo</string>
+    <string name="back">Indietro</string>
+    <string name="menu_desc">Apri impostazioni</string>
+    <string name="swap_desc">Scambia quadrante e ora</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Dimensione testo: tocca l\'ora nella schermata principale e trascina; il pannello scompare dopo 5 secondi</string>
+</resources>

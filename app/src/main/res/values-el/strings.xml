@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- el -->
+<resources>
+
+    <string name="app_name">Ρολόι</string>
+
+    <string name="settings_title">Ρυθμίσεις</string>
+    <string name="settings_subtitle">Οι αλλαγές εφαρμόζονται και αποθηκεύονται αμέσως</string>
+
+    <string name="label_theme">Εμφάνιση</string>
+    <string name="theme_auto">Αυτόματο</string>
+    <string name="theme_day">Ημέρα</string>
+    <string name="theme_night">Νύχτα</string>
+
+    <string name="label_format">Μορφή ώρας</string>
+    <string name="format_24">24 ώρες</string>
+    <string name="format_12">12 ώρες</string>
+
+    <string name="label_brightness_follow">Ακολούθηση φωτεινότητας συστήματος</string>
+    <string name="label_brightness_custom">Προσαρμοσμένη φωτεινότητα</string>
+    <string name="brightness_follow">Ακολούθηση συστήματος</string>
+    <string name="brightness_hint">Απενεργοποιήστε την ακολούθηση και σύρετε το ρυθμιστικό: εφαρμόζεται άμεσα</string>
+
+    <string name="label_seconds">Εμφάνιση δευτερολέπτων</string>
+    <string name="label_burn">Προστασία από burn-in</string>
+    <string name="burn_hint">Μετατοπίζει το περιεχόμενο 1-3 dp κάθε λεπτό για λιγότερο burn-in OLED</string>
+
+    <string name="toggle_on">Ενεργό</string>
+    <string name="toggle_off">Ανενεργό</string>
+    <string name="back">Πίσω</string>
+    <string name="menu_desc">Άνοιγμα ρυθμίσεων</string>
+    <string name="swap_desc">Εναλλαγή καντράν και ώρας</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Μέγεθος κειμένου: πατήστε την ώρα στην κύρια οθόνη και σύρετε· ο πίνακας κρύβεται μετά από 5 δευτερόλεπτα</string>
+</resources>

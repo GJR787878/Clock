@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- lt -->
+<resources>
+
+    <string name="app_name">Laikrodis</string>
+
+    <string name="settings_title">Nustatymai</string>
+    <string name="settings_subtitle">Pakeitimai pritaikomi ir išsaugomi iš karto</string>
+
+    <string name="label_theme">Išvaizda</string>
+    <string name="theme_auto">Automatiškai</string>
+    <string name="theme_day">Diena</string>
+    <string name="theme_night">Naktis</string>
+
+    <string name="label_format">Laiko formatas</string>
+    <string name="format_24">24 valandos</string>
+    <string name="format_12">12 valandų</string>
+
+    <string name="label_brightness_follow">Sekti sistemos ryškumą</string>
+    <string name="label_brightness_custom">Savas ryškumas</string>
+    <string name="brightness_follow">Sekti sistemą</string>
+    <string name="brightness_hint">Išjunkite sekimą ir tempkite slankiklį: taikoma iš karto tempiant</string>
+
+    <string name="label_seconds">Rodyti sekundes</string>
+    <string name="label_burn">Apsauga nuo išdegimo</string>
+    <string name="burn_hint">Kas minutę pastumia turinį 1-3 dp, kad sumažintų OLED išdegimą</string>
+
+    <string name="toggle_on">Įjungta</string>
+    <string name="toggle_off">Išjungta</string>
+    <string name="back">Atgal</string>
+    <string name="menu_desc">Atidaryti nustatymus</string>
+    <string name="swap_desc">Sukeisti ciferblatą ir laiką</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Teksto dydis: bakstelėkite laiką pagrindiniame ekrane ir tempkite; skydelis pasislepia po 5 sekundžių</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- lo -->
+<resources>
+
+    <string name="app_name">ໂມງ</string>
+
+    <string name="settings_title">ການຕັ້ງຄ່າ</string>
+    <string name="settings_subtitle">ການປ່ຽນແປງຈະຖືກນຳໃຊ້ ແລະ ບັນທຶກທັນທີ</string>
+
+    <string name="label_theme">ຮູບລັກສະນະ</string>
+    <string name="theme_auto">ອັດຕະໂນມັດ</string>
+    <string name="theme_day">ກາງເວັນ</string>
+    <string name="theme_night">ກາງຄືນ</string>
+
+    <string name="label_format">ຮູບແບບເວລາ</string>
+    <string name="format_24">24 ຊົ່ວໂມງ</string>
+    <string name="format_12">12 ຊົ່ວໂມງ</string>
+
+    <string name="label_brightness_follow">ຕາມຄວາມສະຫວ່າງຂອງລະບົບ</string>
+    <string name="label_brightness_custom">ຄວາມສະຫວ່າງກຳນົດເອງ</string>
+    <string name="brightness_follow">ຕາມລະບົບ</string>
+    <string name="brightness_hint">ປິດການຕາມ ແລ້ວລາກແຖບເລື່ອນ: ມີຜົນທັນທີເມື່ອລາກ</string>
+
+    <string name="label_seconds">ສະແດງວິນາທີ</string>
+    <string name="label_burn">ປ້ອງກັນພາບຕິດ</string>
+    <string name="burn_hint">ເລື່ອນເນື້ອຫາ 1-3 dp ທຸກນາທີ ເພື່ອຫຼຸດພາບຕິດເທິງ OLED</string>
+
+    <string name="toggle_on">ເປີດ</string>
+    <string name="toggle_off">ປິດ</string>
+    <string name="back">ກັບຄືນ</string>
+    <string name="menu_desc">ເປີດການຕັ້ງຄ່າ</string>
+    <string name="swap_desc">ສະຫຼັບໜ້າປັດ ແລະ ເວລາ</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">ຂະໜາດຕົວອັກສອນ: ແຕະເວລາຢູ່ໜ້າຈໍຫຼັກ ແລ້ວລາກ; ແຜງຈະຊ່ອນຫຼັງ 5 ວິນາທີ</string>
+</resources>

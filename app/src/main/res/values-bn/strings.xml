@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bn -->
+<resources>
+
+    <string name="app_name">ঘড়ি</string>
+
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_subtitle">পরিবর্তন সাথে সাথে প্রযোজ্য ও সংরক্ষিত হয়</string>
+
+    <string name="label_theme">চেহারা</string>
+    <string name="theme_auto">স্বয়ংক্রিয়</string>
+    <string name="theme_day">দিন</string>
+    <string name="theme_night">রাত</string>
+
+    <string name="label_format">সময়ের বিন্যাস</string>
+    <string name="format_24">২৪ ঘণ্টা</string>
+    <string name="format_12">১২ ঘণ্টা</string>
+
+    <string name="label_brightness_follow">সিস্টেমের উজ্জ্বলতা অনুসরণ</string>
+    <string name="label_brightness_custom">কাস্টম উজ্জ্বলতা</string>
+    <string name="brightness_follow">সিস্টেম অনুসরণ</string>
+    <string name="brightness_hint">অনুসরণ বন্ধ করে স্লাইডার টানুন: টানার সময়ই প্রযোজ্য</string>
+
+    <string name="label_seconds">সেকেন্ড দেখান</string>
+    <string name="label_burn">বার্ন-ইন সুরক্ষা</string>
+    <string name="burn_hint">OLED বার্ন-ইন কমাতে প্রতি মিনিটে বিষয়বস্তু ১-৩ dp সরায়</string>
+
+    <string name="toggle_on">চালু</string>
+    <string name="toggle_off">বন্ধ</string>
+    <string name="back">ফিরে যান</string>
+    <string name="menu_desc">সেটিংস খুলুন</string>
+    <string name="swap_desc">ডায়াল ও সময় অদলবদল</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">লেখার আকার: মূল স্ক্রিনে সময়ে ট্যাপ করে টানুন; ৫ সেকেন্ড পরে প্যানেল লুকিয়ে যায়</string>
+</resources>

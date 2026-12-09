@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ur -->
+<resources>
+
+    <string name="app_name">گھڑی</string>
+
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_subtitle">تبدیلیاں فوراً لاگو اور محفوظ ہوتی ہیں</string>
+
+    <string name="label_theme">ظاہری شکل</string>
+    <string name="theme_auto">خودکار</string>
+    <string name="theme_day">دن</string>
+    <string name="theme_night">رات</string>
+
+    <string name="label_format">وقت کی شکل</string>
+    <string name="format_24">24 گھنٹے</string>
+    <string name="format_12">12 گھنٹے</string>
+
+    <string name="label_brightness_follow">سسٹم کی روشنی کی پیروی</string>
+    <string name="label_brightness_custom">اپنی روشنی</string>
+    <string name="brightness_follow">سسٹم کی پیروی</string>
+    <string name="brightness_hint">پیروی بند کریں اور سلائیڈر کھینچیں: کھینچتے ہی لاگو ہوگا</string>
+
+    <string name="label_seconds">سیکنڈ دکھائیں</string>
+    <string name="label_burn">برن اِن سے حفاظت</string>
+    <string name="burn_hint">OLED برن اِن کم کرنے کے لیے ہر منٹ مواد کو 1-3 dp ہٹاتا ہے</string>
+
+    <string name="toggle_on">آن</string>
+    <string name="toggle_off">آف</string>
+    <string name="back">واپس</string>
+    <string name="menu_desc">ترتیبات کھولیں</string>
+    <string name="swap_desc">ڈائل اور وقت کی جگہ بدلیں</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">متن کا سائز: مرکزی اسکرین پر وقت کو تھپتھپا کر کھینچیں؛ 5 سیکنڈ بعد پینل چھپ جاتا ہے</string>
+</resources>

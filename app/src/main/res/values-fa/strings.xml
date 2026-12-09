@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fa -->
+<resources>
+
+    <string name="app_name">ساعت</string>
+
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_subtitle">تغییرات فوراً اعمال و ذخیره می‌شوند</string>
+
+    <string name="label_theme">ظاهر</string>
+    <string name="theme_auto">خودکار</string>
+    <string name="theme_day">روز</string>
+    <string name="theme_night">شب</string>
+
+    <string name="label_format">قالب زمان</string>
+    <string name="format_24">24 ساعته</string>
+    <string name="format_12">12 ساعته</string>
+
+    <string name="label_brightness_follow">پیروی از روشنایی سیستم</string>
+    <string name="label_brightness_custom">روشنایی دلخواه</string>
+    <string name="brightness_follow">پیروی از سیستم</string>
+    <string name="brightness_hint">پیروی را خاموش کنید و لغزنده را بکشید: همان لحظه اعمال می‌شود</string>
+
+    <string name="label_seconds">نمایش ثانیه‌ها</string>
+    <string name="label_burn">محافظت از سوختگی</string>
+    <string name="burn_hint">برای کاهش سوختگی OLED، هر دقیقه محتوا را 1 تا 3 dp جابه‌جا می‌کند</string>
+
+    <string name="toggle_on">روشن</string>
+    <string name="toggle_off">خاموش</string>
+    <string name="back">بازگشت</string>
+    <string name="menu_desc">باز کردن تنظیمات</string>
+    <string name="swap_desc">جابه‌جایی صفحه و زمان</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">اندازه متن: روی زمان در صفحه اصلی بزنید و بکشید؛ پنل پس از 5 ثانیه پنهان می‌شود</string>
+</resources>

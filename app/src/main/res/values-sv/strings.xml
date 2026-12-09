@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- sv -->
+<resources>
+
+    <string name="app_name">Klocka</string>
+
+    <string name="settings_title">Inställningar</string>
+    <string name="settings_subtitle">Ändringar tillämpas och sparas direkt</string>
+
+    <string name="label_theme">Utseende</string>
+    <string name="theme_auto">Automatisk</string>
+    <string name="theme_day">Dag</string>
+    <string name="theme_night">Natt</string>
+
+    <string name="label_format">Tidsformat</string>
+    <string name="format_24">24 timmar</string>
+    <string name="format_12">12 timmar</string>
+
+    <string name="label_brightness_follow">Följ systemets ljusstyrka</string>
+    <string name="label_brightness_custom">Egen ljusstyrka</string>
+    <string name="brightness_follow">Följ systemet</string>
+    <string name="brightness_hint">Stäng av följning och dra reglaget: gäller direkt medan du drar</string>
+
+    <string name="label_seconds">Visa sekunder</string>
+    <string name="label_burn">Skärmskydd</string>
+    <string name="burn_hint">Flyttar innehållet 1-3 dp varje minut för att minska inbränning på OLED</string>
+
+    <string name="toggle_on">På</string>
+    <string name="toggle_off">Av</string>
+    <string name="back">Tillbaka</string>
+    <string name="menu_desc">Öppna inställningar</string>
+    <string name="swap_desc">Byt urtavla och tid</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Textstorlek: tryck på tiden på huvudskärmen och dra; panelen döljs efter 5 sekunder</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ca -->
+<resources>
+
+    <string name="app_name">Rellotge</string>
+
+    <string name="settings_title">Configuració</string>
+    <string name="settings_subtitle">Els canvis s\'apliquen i es desen a l\'instant</string>
+
+    <string name="label_theme">Aparença</string>
+    <string name="theme_auto">Automàtic</string>
+    <string name="theme_day">Dia</string>
+    <string name="theme_night">Nit</string>
+
+    <string name="label_format">Format de l\'hora</string>
+    <string name="format_24">24 hores</string>
+    <string name="format_12">12 hores</string>
+
+    <string name="label_brightness_follow">Segueix la brillantor del sistema</string>
+    <string name="label_brightness_custom">Brillantor personalitzada</string>
+    <string name="brightness_follow">Segueix el sistema</string>
+    <string name="brightness_hint">Desactiva el seguiment i arrossega el control: s\'aplica mentre arrossegues</string>
+
+    <string name="label_seconds">Mostra els segons</string>
+    <string name="label_burn">Protecció contra cremades</string>
+    <string name="burn_hint">Desplaça el contingut 1-3 dp cada minut per reduir les cremades de l\'OLED</string>
+
+    <string name="toggle_on">Activat</string>
+    <string name="toggle_off">Desactivat</string>
+    <string name="back">Enrere</string>
+    <string name="menu_desc">Obre la configuració</string>
+    <string name="swap_desc">Intercanvia l\'esfera i l\'hora</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Mida del text: toca l\'hora a la pantalla principal i arrossega; el panell s\'amaga al cap de 5 segons</string>
+</resources>

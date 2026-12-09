@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- cs -->
+<resources>
+
+    <string name="app_name">Hodiny</string>
+
+    <string name="settings_title">Nastavení</string>
+    <string name="settings_subtitle">Změny se použijí a uloží okamžitě</string>
+
+    <string name="label_theme">Vzhled</string>
+    <string name="theme_auto">Automaticky</string>
+    <string name="theme_day">Den</string>
+    <string name="theme_night">Noc</string>
+
+    <string name="label_format">Formát času</string>
+    <string name="format_24">24 hodin</string>
+    <string name="format_12">12 hodin</string>
+
+    <string name="label_brightness_follow">Podle jasu systému</string>
+    <string name="label_brightness_custom">Vlastní jas</string>
+    <string name="brightness_follow">Podle systému</string>
+    <string name="brightness_hint">Vypněte sledování a přetáhněte posuvník: projeví se při tažení</string>
+
+    <string name="label_seconds">Zobrazovat sekundy</string>
+    <string name="label_burn">Ochrana proti vypálení</string>
+    <string name="burn_hint">Posouvá obsah o 1-3 dp každou minutu, aby omezilo vypálení OLED</string>
+
+    <string name="toggle_on">Zapnuto</string>
+    <string name="toggle_off">Vypnuto</string>
+    <string name="back">Zpět</string>
+    <string name="menu_desc">Otevřít nastavení</string>
+    <string name="swap_desc">Prohodit ciferník a čas</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Velikost textu: klepněte na čas na hlavní obrazovce a táhněte; panel se po 5 sekundách skryje</string>
+</resources>

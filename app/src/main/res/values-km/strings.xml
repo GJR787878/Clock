@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- km -->
+<resources>
+
+    <string name="app_name">នាឡិកា</string>
+
+    <string name="settings_title">ការកំណត់</string>
+    <string name="settings_subtitle">ការផ្លាស់ប្ដូរត្រូវបានអនុវត្ត និងរក្សាទុកភ្លាមៗ</string>
+
+    <string name="label_theme">រាង</string>
+    <string name="theme_auto">ស្វ័យប្រវត្តិ</string>
+    <string name="theme_day">ថ្ងៃ</string>
+    <string name="theme_night">យប់</string>
+
+    <string name="label_format">ទម្រង់ពេលវេលា</string>
+    <string name="format_24">24 ម៉ោង</string>
+    <string name="format_12">12 ម៉ោង</string>
+
+    <string name="label_brightness_follow">ធ្វើតាមពន្លឺប្រព័ន្ធ</string>
+    <string name="label_brightness_custom">ពន្លឺផ្ទាល់ខ្លួន</string>
+    <string name="brightness_follow">ធ្វើតាមប្រព័ន្ធ</string>
+    <string name="brightness_hint">បិទការធ្វើតាម រួចអូសគ្រាប់រំកិល៖ មានប្រសិទ្ធភាពភ្លាមពេលអូស</string>
+
+    <string name="label_seconds">បង្ហាញវិនាទី</string>
+    <string name="label_burn">ការពារការដុតអេក្រង់</string>
+    <string name="burn_hint">រំកិលខ្លឹមសារ 1-3 dp ជារៀងរាល់នាទី ដើម្បីបន្ថយការដុតអេក្រង់ OLED</string>
+
+    <string name="toggle_on">បើក</string>
+    <string name="toggle_off">បិទ</string>
+    <string name="back">ត្រឡប់</string>
+    <string name="menu_desc">បើកការកំណត់</string>
+    <string name="swap_desc">ប្ដូរមុខនាឡិកា និងពេលវេលា</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">ទំហំអក្សរ៖ ប៉ះពេលវេលានៅអេក្រង់មេ រួចអូស៖ ផ្ទាំងនឹងបិទបន្ទាប់ពី 5 វិនាទី</string>
+</resources>

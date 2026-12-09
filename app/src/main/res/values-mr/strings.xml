@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- mr -->
+<resources>
+
+    <string name="app_name">घड्याळ</string>
+
+    <string name="settings_title">सेटिंग्ज</string>
+    <string name="settings_subtitle">बदल त्वरित लागू होतात आणि जतन होतात</string>
+
+    <string name="label_theme">स्वरूप</string>
+    <string name="theme_auto">स्वयं</string>
+    <string name="theme_day">दिवस</string>
+    <string name="theme_night">रात्र</string>
+
+    <string name="label_format">वेळ स्वरूप</string>
+    <string name="format_24">24 तास</string>
+    <string name="format_12">12 तास</string>
+
+    <string name="label_brightness_follow">सिस्टमची तेजस्विता फॉलो करा</string>
+    <string name="label_brightness_custom">कस्टम तेजस्विता</string>
+    <string name="brightness_follow">सिस्टम फॉलो करा</string>
+    <string name="brightness_hint">फॉलो बंद करा आणि स्लाइडर ओढा: ओढताच लागू होते</string>
+
+    <string name="label_seconds">सेकंद दाखवा</string>
+    <string name="label_burn">बर्न-इन संरक्षण</string>
+    <string name="burn_hint">OLED बर्न-इन कमी करण्यासाठी दर मिनिटाला सामग्री 1-3 dp सरकवते</string>
+
+    <string name="toggle_on">चालू</string>
+    <string name="toggle_off">बंद</string>
+    <string name="back">मागे</string>
+    <string name="menu_desc">सेटिंग्ज उघडा</string>
+    <string name="swap_desc">डायल आणि वेळ जागा बदला</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">मजकूर आकार: मुख्य स्क्रीनवरील वेळेवर टॅप करून ओढा; 5 सेकंदांनंतर पॅनेल लपते</string>
+</resources>

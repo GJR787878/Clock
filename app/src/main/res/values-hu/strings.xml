@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- hu -->
+<resources>
+
+    <string name="app_name">Óra</string>
+
+    <string name="settings_title">Beállítások</string>
+    <string name="settings_subtitle">A módosítások azonnal életbe lépnek és mentődnek</string>
+
+    <string name="label_theme">Megjelenés</string>
+    <string name="theme_auto">Automatikus</string>
+    <string name="theme_day">Nappal</string>
+    <string name="theme_night">Éjszaka</string>
+
+    <string name="label_format">Időformátum</string>
+    <string name="format_24">24 óra</string>
+    <string name="format_12">12 óra</string>
+
+    <string name="label_brightness_follow">Rendszer fényerejének követése</string>
+    <string name="label_brightness_custom">Egyéni fényerő</string>
+    <string name="brightness_follow">Rendszer követése</string>
+    <string name="brightness_hint">Kapcsold ki a követést, majd húzd a csúszkát: húzás közben azonnal érvényesül</string>
+
+    <string name="label_seconds">Másodpercek megjelenítése</string>
+    <string name="label_burn">Beégésvédelem</string>
+    <string name="burn_hint">Percenként 1-3 dp-vel eltolja a tartalmat az OLED beégés csökkentésére</string>
+
+    <string name="toggle_on">Be</string>
+    <string name="toggle_off">Ki</string>
+    <string name="back">Vissza</string>
+    <string name="menu_desc">Beállítások megnyitása</string>
+    <string name="swap_desc">Számlap és idő felcserélése</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Szövegméret: koppints a főképernyő időpontjára és húzd; a panel 5 másodperc után eltűnik</string>
+</resources>

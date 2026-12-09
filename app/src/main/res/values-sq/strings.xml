@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- sq -->
+<resources>
+
+    <string name="app_name">Orë</string>
+
+    <string name="settings_title">Cilësimet</string>
+    <string name="settings_subtitle">Ndryshimet zbatohen dhe ruhen menjëherë</string>
+
+    <string name="label_theme">Pamja</string>
+    <string name="theme_auto">Automatik</string>
+    <string name="theme_day">Ditë</string>
+    <string name="theme_night">Natë</string>
+
+    <string name="label_format">Formati i orës</string>
+    <string name="format_24">24 orë</string>
+    <string name="format_12">12 orë</string>
+
+    <string name="label_brightness_follow">Ndjek ndriçimin e sistemit</string>
+    <string name="label_brightness_custom">Ndriçim i personalizuar</string>
+    <string name="brightness_follow">Ndjek sistemin</string>
+    <string name="brightness_hint">Fike ndjekjen dhe tërhiq rrëshqitësin: zbatohet menjëherë gjatë tërheqjes</string>
+
+    <string name="label_seconds">Shfaq sekondat</string>
+    <string name="label_burn">Mbrojtje nga djegia</string>
+    <string name="burn_hint">Zhvendos përmbajtjen 1-3 dp çdo minutë për të reduktuar djegien e OLED</string>
+
+    <string name="toggle_on">Aktiv</string>
+    <string name="toggle_off">Joaktiv</string>
+    <string name="back">Kthehu</string>
+    <string name="menu_desc">Hap cilësimet</string>
+    <string name="swap_desc">Ndërro numrin dhe orën</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="value_percent">%1$d%%</string>
+    <string name="settings_font_tip">Madhësia e tekstit: trokit orën në ekranin kryesor dhe tërhiq; paneli fshihet pas 5 sekondash</string>
+</resources>
