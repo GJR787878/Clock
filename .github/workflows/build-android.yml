@@ -5,6 +5,9 @@ on:
     branches: [ main ]
     paths-ignore: [ 'latest_version.txt' ]
     tags: [ 'v*' ]
+  # PR 只做编译校验：没有 Secrets 时自动退回 debug 签名，不会发布任何东西
+  pull_request:
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
