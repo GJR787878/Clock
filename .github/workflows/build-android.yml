@@ -77,21 +77,23 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         run: cp app/build/outputs/apk/release/app-release.apk "Clock-${{ github.ref_name }}.apk"
 
+      - name: Extract release notes (tag only)
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          # 发布说明从 CHANGELOG.md 里取，避免每次发版都手改 workflow
+          VER="${GITHUB_REF_NAME#v}"
+          awk -v v="$VER" '
+            index($0, "## " v " ")==1 {p=1; print; next}
+            p && index($0, "## ")==1 {exit}
+            p {print}
+          ' CHANGELOG.md > /tmp/release_notes.md
+          test -s /tmp/release_notes.md || echo "## v$VER" > /tmp/release_notes.md
+          cat /tmp/release_notes.md
+
       - name: Publish Release (tag only)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           name: Clock ${{ github.ref_name }}
-          body: |
-            - 设置齿轮与交换箭头同尺寸、同圆形玻璃风格；三者与字号滑块同一时机出现/收起
-            - 交换箭头图标重绘（圆头双箭头）并放大
-            - release 包启用 R8 + 资源收缩，去掉未使用的 material 依赖，安装包大幅瘦身
-            - 设置全部收进右上角菜单图标（齿轮），主界面只留时钟
-            - 新增全屏沉浸：隐状态栏 / 导航栏，上滑临时调出
-            - 修复日间模式按钮不可读（组件库新增浅色玻璃配色）
-            - 修复平板布局横向溢出；新增平板左右重排
-            - 字体滑块改为「目标字号上限 + 自动收缩」，等宽数字消除秒跳字号抖动
-            - 新增自动夜间（21:00–07:00）、亮度调节、显示秒、防烧屏位移
-            - 时间/时区/语言变更监听，跨天与改时区即时刷新
-            - 固定签名（可覆盖升级），versionCode 递增
+          body_path: /tmp/release_notes.md
           files: Clock-${{ github.ref_name }}.apk
