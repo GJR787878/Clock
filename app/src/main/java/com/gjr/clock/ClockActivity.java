@@ -25,6 +25,7 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.core.view.ViewCompat;
 
 import com.gjr.glassbutton.GlassButtonDrawable;
+import com.gjr.glassbutton.GlassLiquidSurfaceDrawable;
 
 import java.util.Locale;
 
@@ -386,10 +387,7 @@ public class ClockActivity extends AppCompatActivity {
         float density = getResources().getDisplayMetrics().density;
 
         if (fontPanel != null) {
-            GlassButtonDrawable background =
-                    new GlassButtonDrawable(28f * density, 1f * density, false);
-            background.setOnLight(palette.onLight);
-            fontPanel.setBackground(background);
+            fontPanel.setBackground(glassBackground(28f * density, density));
         }
 
         // 交换箭头与设置齿轮同一套圆形玻璃片：同尺寸、同金属描边、同高光
@@ -421,9 +419,28 @@ public class ClockActivity extends AppCompatActivity {
     private void drawCircleGlass(ImageButton button, float radiusPx) {
         float density = getResources().getDisplayMetrics().density;
         float radius = radiusPx > 0f ? radiusPx : 999f * density;
-        GlassButtonDrawable circle = new GlassButtonDrawable(radius, 1f * density, false);
-        circle.setOnLight(palette.onLight);
-        button.setBackground(circle);
+        button.setBackground(glassBackground(radius, density));
+    }
+
+    /**
+     * 主界面控件的玻璃底板。
+     *
+     * 夜间换成组件库的液态玻璃表面（渐变玻璃 + 顶面受光 + 底部内阴影 + 斜向亮边），
+     * 和设置页的卡片同一套；日间仍走浅色胶囊底，因为那套亮边是为深色底设计的。
+     */
+    private android.graphics.drawable.Drawable glassBackground(float radiusPx, float density) {
+        if (!palette.onLight) {
+            GlassLiquidSurfaceDrawable surface = new GlassLiquidSurfaceDrawable(radiusPx);
+            surface.setGradientColors(0xE0555560, 0x88303034);
+            surface.setTintColor(0x33FFFFFF);
+            surface.setTranslucency(1f);
+            surface.setAccentColor(palette.accent);
+            surface.setLensEnabled(false);
+            return surface;
+        }
+        GlassButtonDrawable light = new GlassButtonDrawable(radiusPx, 1f * density, false);
+        light.setOnLight(true);
+        return light;
     }
 
     /**

@@ -3,14 +3,19 @@ package com.gjr.clock;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.RadioGroup;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.gjr.glassbutton.GlassButtonDrawable;
 import com.gjr.glassbutton.GlassCapsuleButton;
+import com.gjr.glassbutton.GlassLiquidSurfaceDrawable;
+import com.gjr.glassbutton.GlassRadioButton;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +29,11 @@ import java.util.List;
  *
  * 这里只放不会改变自身宽度的选项。字号（含预览）已经搬到主界面：点时间就地弹滑块，
  * 因为 120sp 的预览文字会把浮动窗口撑宽。
+ *
+ * 结构上用组件库的两样东西：
+ *   1. 每个分组套一层圆角玻璃卡（{@link GlassButtonDrawable} 拉大圆角当底板）；
+ *   2. 主题 / 时间格式这类「多选一」用 {@link RadioGroup} + {@link GlassRadioButton}，
+ *      选中态由组件库画（加粗描边 + 强调色文字），不再手工维护选中样式。
  */
 public class SettingsActivity extends AppCompatActivity {
 
@@ -31,6 +41,8 @@ public class SettingsActivity extends AppCompatActivity {
     private ClockPalette palette;
 
     private final List<GlassCapsuleButton> capsules = new ArrayList<>();
+    private final List<GlassRadioButton> radios = new ArrayList<>();
+    private final List<View> cards = new ArrayList<>();
 
     private TextView tvTitle;
     private TextView tvSubtitle;
@@ -39,14 +51,21 @@ public class SettingsActivity extends AppCompatActivity {
 
     private SeekBar seekBright;
 
-    private GlassCapsuleButton btnThemeAuto;
-    private GlassCapsuleButton btnThemeDay;
-    private GlassCapsuleButton btnThemeNight;
-    private GlassCapsuleButton btnFormat24;
-    private GlassCapsuleButton btnFormat12;
+    private RadioGroup rgTheme;
+    private RadioGroup rgFormat;
+
+    private GlassRadioButton btnThemeAuto;
+    private GlassRadioButton btnThemeDay;
+    private GlassRadioButton btnThemeNight;
+    private GlassRadioButton btnFormat24;
+    private GlassRadioButton btnFormat12;
+
     private GlassCapsuleButton btnFollowBright;
     private GlassCapsuleButton btnSeconds;
     private GlassCapsuleButton btnBurn;
+
+    /** 代码回填选中态时置位，避免 onCheckedChanged 再反过来触发写入与重建 */
+    private boolean suppressGroupCallback;
 
     /** 亮度是否跟随系统（对应界面上那枚开关，关掉后才用滑块的自定义亮度） */
     private boolean followSystemBrightness;
@@ -125,6 +144,9 @@ public class SettingsActivity extends AppCompatActivity {
 
         seekBright = findViewById(R.id.seekBright);
 
+        rgTheme = findViewById(R.id.rgTheme);
+        rgFormat = findViewById(R.id.rgFormat);
+
         btnThemeAuto = findViewById(R.id.btnThemeAuto);
         btnThemeDay = findViewById(R.id.btnThemeDay);
         btnThemeNight = findViewById(R.id.btnThemeNight);
@@ -135,15 +157,21 @@ public class SettingsActivity extends AppCompatActivity {
         btnBurn = findViewById(R.id.btnBurn);
         GlassCapsuleButton btnBack = findViewById(R.id.btnBack);
 
-        capsules.add(btnThemeAuto);
-        capsules.add(btnThemeDay);
-        capsules.add(btnThemeNight);
-        capsules.add(btnFormat24);
-        capsules.add(btnFormat12);
+        radios.add(btnThemeAuto);
+        radios.add(btnThemeDay);
+        radios.add(btnThemeNight);
+        radios.add(btnFormat24);
+        radios.add(btnFormat12);
+
         capsules.add(btnFollowBright);
         capsules.add(btnSeconds);
         capsules.add(btnBurn);
         capsules.add(btnBack);
+
+        cards.add(findViewById(R.id.cardAppearance));
+        cards.add(findViewById(R.id.cardFormat));
+        cards.add(findViewById(R.id.cardBrightness));
+        cards.add(findViewById(R.id.cardDisplay));
 
         findViewById(R.id.root).setBackgroundColor(palette.background);
     }
@@ -158,6 +186,16 @@ public class SettingsActivity extends AppCompatActivity {
         for (GlassCapsuleButton button : capsules) {
             button.setGlassOnLight(palette.onLight);
         }
+        for (GlassRadioButton radio : radios) {
+            radio.setGlassOnLight(palette.onLight);
+        }
+
+        // 分组卡片：拉大圆角的玻璃底，和胶囊同一套配色，只是更淡
+        float density = getResources().getDisplayMetrics().density;
+        for (View card : cards) {
+            card.setBackground(createCardBackground(density));
+            card.setPadding(dp(16), dp(16), dp(16), dp(16));
+        }
 
         ColorStateList accent = ColorStateList.valueOf(palette.accent);
         seekBright.setProgressTintList(accent);
@@ -165,6 +203,29 @@ public class SettingsActivity extends AppCompatActivity {
         seekBright.setProgressBackgroundTintList(ColorStateList.valueOf(palette.track));
 
         ClockTheme.applyWindow(this, palette);
+    }
+
+    /**
+     * 分组卡片底板。
+     *
+     * 夜间走组件库的液态玻璃表面：渐变玻璃 + 顶部受光 + 底部内阴影 + 斜向亮边，
+     * 比单层半透明填色更像一块真正的玻璃；日间仍用浅色胶囊底（液态玻璃那套亮边
+     * 是按深色底设计的，白底上会看不见，所以不硬套）。
+     */
+    private android.graphics.drawable.Drawable createCardBackground(float density) {
+        if (!palette.onLight) {
+            GlassLiquidSurfaceDrawable surface = new GlassLiquidSurfaceDrawable(20f * density);
+            surface.setGradientColors(0xE04A4A52, 0x882C2C30);
+            surface.setTintColor(0x33FFFFFF);
+            surface.setTranslucency(1f);
+            surface.setAccentColor(palette.accent);
+            // 卡片背后是纯色，采样模糊没有信息量，只会白白多一次离屏绘制
+            surface.setLensEnabled(false);
+            return surface;
+        }
+        GlassButtonDrawable background = new GlassButtonDrawable(20f * density, 1f * density, false);
+        background.setOnLight(true);
+        return background;
     }
 
     private void loadConfig() {
@@ -180,12 +241,29 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void wireListeners() {
-        btnThemeAuto.setOnClickListener(v -> changeTheme(ClockSettings.THEME_AUTO));
-        btnThemeDay.setOnClickListener(v -> changeTheme(ClockSettings.THEME_DAY));
-        btnThemeNight.setOnClickListener(v -> changeTheme(ClockSettings.THEME_NIGHT));
+        rgTheme.setOnCheckedChangeListener((group, checkedId) -> {
+            if (suppressGroupCallback) {
+                return;
+            }
+            if (checkedId == R.id.btnThemeAuto) {
+                changeTheme(ClockSettings.THEME_AUTO);
+            } else if (checkedId == R.id.btnThemeDay) {
+                changeTheme(ClockSettings.THEME_DAY);
+            } else if (checkedId == R.id.btnThemeNight) {
+                changeTheme(ClockSettings.THEME_NIGHT);
+            }
+        });
 
-        btnFormat24.setOnClickListener(v -> changeFormat(true));
-        btnFormat12.setOnClickListener(v -> changeFormat(false));
+        rgFormat.setOnCheckedChangeListener((group, checkedId) -> {
+            if (suppressGroupCallback) {
+                return;
+            }
+            if (checkedId == R.id.btnFormat24) {
+                changeFormat(true);
+            } else if (checkedId == R.id.btnFormat12) {
+                changeFormat(false);
+            }
+        });
 
         btnFollowBright.setOnClickListener(v -> {
             followSystemBrightness = !followSystemBrightness;
@@ -251,15 +329,17 @@ public class SettingsActivity extends AppCompatActivity {
 
     private void updateThemeSelection() {
         int mode = settings.getThemeMode();
-        btnThemeAuto.setGlassSelected(mode == ClockSettings.THEME_AUTO);
-        btnThemeDay.setGlassSelected(mode == ClockSettings.THEME_DAY);
-        btnThemeNight.setGlassSelected(mode == ClockSettings.THEME_NIGHT);
+        suppressGroupCallback = true;
+        rgTheme.check(mode == ClockSettings.THEME_NIGHT
+                ? R.id.btnThemeNight
+                : (mode == ClockSettings.THEME_DAY ? R.id.btnThemeDay : R.id.btnThemeAuto));
+        suppressGroupCallback = false;
     }
 
     private void updateFormatSelection() {
-        boolean is24Hour = settings.is24Hour();
-        btnFormat24.setGlassSelected(is24Hour);
-        btnFormat12.setGlassSelected(!is24Hour);
+        suppressGroupCallback = true;
+        rgFormat.check(settings.is24Hour() ? R.id.btnFormat24 : R.id.btnFormat12);
+        suppressGroupCallback = false;
     }
 
     private void updateSecondsRow() {

@@ -79,7 +79,7 @@ app/                              application module (Java, no Kotlin, no Compos
     res/values/                   English fallback
     res/values-<68 locales>/      translations
     res/xml/locales_config.xml    per-app language list for Android 13+
-glassbutton/                      glass capsule button, inlined as a library module
+glassbutton/                      GlassButtons component library, inlined (10 classes)
 docs/banner.svg                   README banner
 ```
 
@@ -88,6 +88,7 @@ docs/banner.svg                   README banner
 - **Nothing pushes the time around.** The size slider and the swap arrow are always in the layout, toggled between `VISIBLE` and `INVISIBLE`. `INVISIBLE` still occupies space, so showing and hiding never re-lays out — the cost is a permanent gap between the face and the time.
 - **No screen-imposed size ceiling.** `autoSize` is proportional shrinking and gets stuck around 80sp on a phone, so the time is rendered exactly at the slider value; when it is too wide, only the glyph width is compressed with `setTextScaleX`. Tabular figures (`tnum`) stop the seconds from jittering.
 - **Package size.** Release builds run R8 with resource shrinking, and the UI uses no Material widgets: switching the theme from `Theme.MaterialComponents` to `Theme.AppCompat` removed the whole Material dependency. 11.3 MB → 1.0 MB.
+- **Component library.** `glassbutton/` is the current Java implementation of [GlassButtons](https://github.com/GJR787878/GlassButtons) — liquid-glass surface, AGSL lens refraction, glass dialog / radio / nav bar — vendored in-tree so CI never depends on JitPack. Clock adds one branch upstream does not have: a light-mode palette (`setGlassOnLight`), because upstream's highlights and text colours assume a dark backdrop and vanish on white.
 - **Languages.** The default `values` is English and every other locale gets its own `values-<code>`; `resConfigs` lists only the languages actually translated, because the AndroidX libraries ship hundreds of locales that would otherwise bloat the resource table.
 
 ## Verification

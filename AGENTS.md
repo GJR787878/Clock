@@ -15,7 +15,7 @@
 | `.../GlassClockFaceView.java` | 自绘玻璃表盘（Canvas） |
 | `app/src/main/res/layout*` | `layout` / `layout-land` / `layout-sw600dp` / `layout-sw600dp-port`，四处必须同步改 |
 | `app/src/main/res/values*` | `values` 为英文兜底，`values-<code>` 为各语言 |
-| `glassbutton/` | 玻璃胶囊按钮库模块（`GlassCapsuleButton` / `GlassButtonDrawable` / `GlassButtonStyle`） |
+| `glassbutton/` | GlassButtons 组件库的源码内联副本（10 个类：胶囊、液态玻璃表面、AGSL 透镜、玻璃对话框 / 单选 / 导航栏） |
 | `docs/` | `banner.svg` + 项目介绍（`overview.md` / `overview.en.md`） |
 | `latest_version.txt` | CI 更新用，改动它不会触发构建（`paths-ignore`） |
 
@@ -38,7 +38,8 @@
 6. **字号严格按滑块值**。不许改回 `autoSize`；超宽只允许 `setTextScaleX` 横向压缩。
 7. **布局不许因临时控件显隐而重排**。字号滑块与交换箭头必须常驻并只在 `VISIBLE` / `INVISIBLE` 之间切换。
 8. **四种布局目录同步改**。`layout` / `layout-land` / `layout-sw600dp` / `layout-sw600dp-port` 里同一控件 id 必须一致，否则运行时 `findViewById` 拿到 null。
-9. **文档同步**。改特性要同时改 `README.md`、`README.zh-CN.md`、`CHANGELOG.md`；两份 README 结构必须一致，只是语言不同。
+9. **浅色分支不能丢**。上游 GlassButtons 的配色只有深色一套（亮边与白字按深色底设计），Clock 在 `GlassButtonDrawable` / `GlassCapsuleButton` / `GlassRadioButton` 上补了 `setGlassOnLight`；同步上游代码时必须把这条分支并回去，否则日间白底上按钮文字会消失。
+10. **文档同步**。改特性要同时改 `README.md`、`README.zh-CN.md`、`CHANGELOG.md`；两份 README 结构必须一致，只是语言不同。
 
 ## 4. 发包前自查
 

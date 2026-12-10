@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  设置页：整页纯色底（夜间即纯黑）+ 全宽毛玻璃胶囊（手册 §3.6）。
+  设置页：整页底色 + 一组玻璃卡片（手册 §3.6）。
+  每个分组是一张圆角玻璃卡：标题 + 控件都在卡里，卡与卡之间留 16dp。
+  单选型的选项（主题、时间格式）用 RadioGroup + GlassRadioButton：
+  语义上本来就是「多选一」，选中态由组件库自己画（加粗描边 + 强调色文字）。
   手机是一整页二级页；平板同一份布局放进右侧滑入面板，所以左右留白用
   settings_padding_h 而不是 page_padding_h（后者在平板上更大，会把面板内容挤死）。
 -->
@@ -14,6 +17,7 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:clipToPadding="false"
         android:fillViewport="true"
         android:scrollbars="none">
 
@@ -45,186 +49,220 @@
                 android:textSize="14sp" />
 
             <!-- ===== 外观 ===== -->
-            <TextView
-                android:id="@+id/tvLabelTheme"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_theme"
-                android:textColor="#FFCCCCCC"
-                android:textSize="14sp" />
-
             <LinearLayout
+                android:id="@+id/cardAppearance"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:layout_marginTop="24dp"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-                <com.gjr.glassbutton.GlassCapsuleButton
-                    android:id="@+id/btnThemeAuto"
-                    android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/tvLabelTheme"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/theme_auto"
-                    app:glassCornerRadius="@dimen/corner_radius" />
+                    android:text="@string/label_theme"
+                    android:textColor="#FFCCCCCC"
+                    android:textSize="14sp" />
 
-                <com.gjr.glassbutton.GlassCapsuleButton
-                    android:id="@+id/btnThemeDay"
-                    android:layout_width="0dp"
+                <RadioGroup
+                    android:id="@+id/rgTheme"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_weight="1"
-                    android:text="@string/theme_day"
-                    app:glassCornerRadius="@dimen/corner_radius" />
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
 
-                <com.gjr.glassbutton.GlassCapsuleButton
-                    android:id="@+id/btnThemeNight"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_weight="1"
-                    android:text="@string/theme_night"
-                    app:glassCornerRadius="@dimen/corner_radius" />
+                    <com.gjr.glassbutton.GlassRadioButton
+                        android:id="@+id/btnThemeAuto"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/theme_auto"
+                        app:glassCornerRadius="@dimen/corner_radius" />
+
+                    <com.gjr.glassbutton.GlassRadioButton
+                        android:id="@+id/btnThemeDay"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="@string/theme_day"
+                        app:glassCornerRadius="@dimen/corner_radius" />
+
+                    <com.gjr.glassbutton.GlassRadioButton
+                        android:id="@+id/btnThemeNight"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="@string/theme_night"
+                        app:glassCornerRadius="@dimen/corner_radius" />
+                </RadioGroup>
             </LinearLayout>
 
             <!-- ===== 时间格式 ===== -->
-            <TextView
-                android:id="@+id/tvLabelFormat"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_format"
-                android:textColor="#FFCCCCCC"
-                android:textSize="14sp" />
-
             <LinearLayout
+                android:id="@+id/cardFormat"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-                <com.gjr.glassbutton.GlassCapsuleButton
-                    android:id="@+id/btnFormat24"
-                    android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/tvLabelFormat"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/format_24"
-                    app:glassCornerRadius="@dimen/corner_radius" />
+                    android:text="@string/label_format"
+                    android:textColor="#FFCCCCCC"
+                    android:textSize="14sp" />
 
-                <com.gjr.glassbutton.GlassCapsuleButton
-                    android:id="@+id/btnFormat12"
-                    android:layout_width="0dp"
+                <RadioGroup
+                    android:id="@+id/rgFormat"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_weight="1"
-                    android:text="@string/format_12"
-                    app:glassCornerRadius="@dimen/corner_radius" />
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <com.gjr.glassbutton.GlassRadioButton
+                        android:id="@+id/btnFormat24"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/format_24"
+                        app:glassCornerRadius="@dimen/corner_radius" />
+
+                    <com.gjr.glassbutton.GlassRadioButton
+                        android:id="@+id/btnFormat12"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="@string/format_12"
+                        app:glassCornerRadius="@dimen/corner_radius" />
+                </RadioGroup>
             </LinearLayout>
 
             <!-- ===== 屏幕亮度：先开关「跟随系统」，再给自定义滑块 ===== -->
-            <TextView
-                android:id="@+id/tvLabelBrightnessFollow"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_brightness_follow"
-                android:textColor="#FFCCCCCC"
-                android:textSize="14sp" />
-
-            <com.gjr.glassbutton.GlassCapsuleButton
-                android:id="@+id/btnFollowBright"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/toggle_on"
-                app:glassCornerRadius="@dimen/corner_radius" />
-
-            <TextView
-                android:id="@+id/tvLabelBrightnessCustom"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="@string/label_brightness_custom"
-                android:textColor="#FFCCCCCC"
-                android:textSize="14sp" />
-
             <LinearLayout
+                android:id="@+id/cardBrightness"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <SeekBar
-                    android:id="@+id/seekBright"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:max="90" />
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:padding="16dp">
 
                 <TextView
-                    android:id="@+id/tvBrightValue"
-                    android:layout_width="92dp"
+                    android:id="@+id/tvLabelBrightnessFollow"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="end"
+                    android:text="@string/label_brightness_follow"
                     android:textColor="#FFCCCCCC"
                     android:textSize="14sp" />
+
+                <com.gjr.glassbutton.GlassCapsuleButton
+                    android:id="@+id/btnFollowBright"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/toggle_on"
+                    app:glassCornerRadius="@dimen/corner_radius" />
+
+                <TextView
+                    android:id="@+id/tvLabelBrightnessCustom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/label_brightness_custom"
+                    android:textColor="#FFCCCCCC"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <SeekBar
+                        android:id="@+id/seekBright"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:max="90" />
+
+                    <TextView
+                        android:id="@+id/tvBrightValue"
+                        android:layout_width="92dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="end"
+                        android:textColor="#FFCCCCCC"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/brightness_hint"
+                    android:textColor="#FF8A8A8A"
+                    android:textSize="12sp" />
             </LinearLayout>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/brightness_hint"
-                android:textColor="#FF8A8A8A"
-                android:textSize="12sp" />
-
             <!-- ===== 显示 ===== -->
-            <TextView
-                android:id="@+id/tvLabelSeconds"
+            <LinearLayout
+                android:id="@+id/cardDisplay"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_seconds"
-                android:textColor="#FFCCCCCC"
-                android:textSize="14sp" />
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <com.gjr.glassbutton.GlassCapsuleButton
-                android:id="@+id/btnSeconds"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/toggle_on"
-                app:glassCornerRadius="@dimen/corner_radius" />
+                <TextView
+                    android:id="@+id/tvLabelSeconds"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_seconds"
+                    android:textColor="#FFCCCCCC"
+                    android:textSize="14sp" />
 
-            <TextView
-                android:id="@+id/tvLabelBurn"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_burn"
-                android:textColor="#FFCCCCCC"
-                android:textSize="14sp" />
+                <com.gjr.glassbutton.GlassCapsuleButton
+                    android:id="@+id/btnSeconds"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/toggle_on"
+                    app:glassCornerRadius="@dimen/corner_radius" />
 
-            <com.gjr.glassbutton.GlassCapsuleButton
-                android:id="@+id/btnBurn"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/toggle_on"
-                app:glassCornerRadius="@dimen/corner_radius" />
+                <TextView
+                    android:id="@+id/tvLabelBurn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/label_burn"
+                    android:textColor="#FFCCCCCC"
+                    android:textSize="14sp" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="@string/burn_hint"
-                android:textColor="#FF8A8A8A"
-                android:textSize="12sp" />
+                <com.gjr.glassbutton.GlassCapsuleButton
+                    android:id="@+id/btnBurn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/toggle_on"
+                    app:glassCornerRadius="@dimen/corner_radius" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/burn_hint"
+                    android:textColor="#FF8A8A8A"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvFontTip"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="16dp"
                 android:text="@string/settings_font_tip"
                 android:textColor="#FF8A8A8A"
                 android:textSize="12sp" />
@@ -233,7 +271,7 @@
                 android:id="@+id/btnBack"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="36dp"
+                android:layout_marginTop="28dp"
                 android:text="@string/back"
                 app:glassCornerRadius="@dimen/corner_radius" />
         </LinearLayout>

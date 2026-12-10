@@ -79,7 +79,7 @@ app/                              应用模块（Java，无 Kotlin、无 Compose
     res/values/                   英文兜底
     res/values-<68 种语言>/       各语言文案
     res/xml/locales_config.xml    Android 13+ 应用语言清单
-glassbutton/                      玻璃胶囊按钮，源码内联为库模块
+glassbutton/                      GlassButtons 组件库，源码内联（10 个类）
 docs/banner.svg                   README 横幅
 ```
 
@@ -88,6 +88,7 @@ docs/banner.svg                   README 横幅
 - **不推挤时间**：字号滑块与交换箭头常驻布局，只在 `VISIBLE` / `INVISIBLE` 之间切换。`INVISIBLE` 仍占位，所以出现和消失都不改变布局，代价是表盘与时间之间保留一个空档。
 - **字号不设屏幕上限**：不用 `autoSize`（那是等比缩小，会被屏宽卡在 80sp 左右），改为严格按滑块值渲染，超宽只做 `setTextScaleX` 横向压缩；等宽数字（`tnum`）消除秒跳抖动。
 - **包体**：release 开 R8 + 资源收缩；界面没有任何 Material 控件，主题从 `Theme.MaterialComponents` 换成 `Theme.AppCompat` 后整个 material 依赖都省了。11.3 MB → 1.0 MB。
+- **组件库**：`glassbutton/` 就是 [GlassButtons](https://github.com/GJR787878/GlassButtons) 当前的 Java 实现——液态玻璃表面、AGSL 透镜折射、玻璃对话框 / 单选 / 导航栏——源码内联，CI 不依赖 JitPack。Clock 在它上面补了一条上游没有的浅色分支（`setGlassOnLight`）：上游的亮边和文字色是按深色底设计的，白底上会看不见。
 - **语言**：默认 `values` 用英文兜底，其余语言各建一个 `values-<code>`；`resConfigs` 只列真正翻过的语言，避免 AndroidX 库里上百种语言撑大资源表。
 
 ## 验证

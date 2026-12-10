@@ -1,5 +1,18 @@
 # 更新日志
 
+## 1.6.0 (12)
+
+### 组件库
+- `glassbutton/` 整体换成 GlassButtons 上游的当前实现：新增液态玻璃表面（`GlassLiquidSurfaceDrawable`）、AGSL 透镜折射（`GlassLensShader`）、玻璃对话框（`GlassDialog`）、玻璃单选（`GlassRadioButton`）、玻璃导航栏（`GlassNavBar` / `GlassLiquidNavBar`），合计 10 个类
+- 保留 Clock 自己的浅色分支（`setGlassOnLight` / `onLight` 配色）：上游那套亮边与文字是按深色底设计的，日间白底上会看不见，这部分上游没有，不能丢
+- `GlassRadioButton` 补上浅色适配，选中态用强调色文字 + 加粗描边
+
+### 界面
+- 设置页从「一整页胶囊列表」改为分组玻璃卡片：外观 / 时间格式 / 屏幕亮度 / 显示 各一张卡
+- 主题与时间格式改用 `RadioGroup` + `GlassRadioButton`：语义上本来就是多选一，选中样式交给组件库，不再手工维护
+- 夜间的主界面控件与设置卡片改用液态玻璃底板（渐变玻璃 + 顶面受光 + 底部内阴影 + 斜向亮边）；日间继续用浅色玻璃底
+- 卡片与控件都不开背景采样：背后是纯色，模糊没有信息量，只会白白多一次离屏绘制并耗电
+
 ## 1.5.1 (11)
 
 无可感知的功能变化，这次只动文档和出包流程。
